@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from "next";
 
+import { SOCIAL_PREVIEW, iconsMetadata } from "@/config/metadata";
 import { siteConfig } from "@/config/site";
-import { LANGUAGE } from "@/i18n";
+import { LANGUAGE, LOCALE } from "@/i18n";
 
 import "./globals.css";
 
@@ -10,6 +11,23 @@ export const metadata: Metadata = {
   // Pages set a short `title` (e.g. "About"); the template appends the brand name.
   title: { default: siteConfig.name, template: `%s | ${siteConfig.name}` },
   description: siteConfig.description,
+  icons: iconsMetadata,
+  // Link previews when the site is shared. Image URLs become absolute via `metadataBase`.
+  // No `url` here: each shared page keeps its own address in the preview.
+  openGraph: {
+    type: "website",
+    siteName: siteConfig.name,
+    title: siteConfig.name,
+    description: siteConfig.description,
+    locale: LOCALE.replace("-", "_"),
+    images: [SOCIAL_PREVIEW],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteConfig.name,
+    description: siteConfig.description,
+    images: [SOCIAL_PREVIEW],
+  },
 };
 
 export const viewport: Viewport = {

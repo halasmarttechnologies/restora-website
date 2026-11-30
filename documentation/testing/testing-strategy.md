@@ -48,6 +48,10 @@ Tests live in each workspace's `tests/` directory, mirroring `src/`.
 - `frontend/tests/app/book-page.test.tsx`: booking form in `<main>`, booking reason
   preselected, service and length filled in from the URL, unknown lengths and services
   ignored.
+- `frontend/tests/app/metadata.test.ts`: favicon (.ico with 16/32/48 px), PNG and Apple icons
+  declared and present at their declared sizes, `/favicon.ico` rewrite, web manifest with
+  regular and maskable icons; link preview 1200×630 with alt text, `summary_large_image`, no
+  site-wide `og:url`, preview image loadable by other sites (CORP).
 - `frontend/tests/i18n/i18n.test.ts`: date format for the locale, page language, messages with
   values.
 - `frontend/tests/app/services-page.test.tsx`: `/services` heading in `<main>` on a light page,

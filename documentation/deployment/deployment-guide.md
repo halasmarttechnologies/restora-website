@@ -36,6 +36,11 @@ Environment variables: none are required. `NEXT_PUBLIC_SITE_URL` is optional; wi
 site URL falls back to Vercel's `VERCEL_PROJECT_PRODUCTION_URL` (see `src/config/site.ts`).
 Set it to the custom domain once one is connected.
 
+Link previews (WhatsApp, iMessage, Facebook, LinkedIn, X, Slack) need absolute URLs, so they
+use this site URL. Once a custom domain is live, set `NEXT_PUBLIC_SITE_URL` to it. To check a
+preview after deploying, paste the URL into a preview checker such as the Facebook Sharing
+Debugger or LinkedIn Post Inspector (they also refresh cached previews).
+
 Deploy either by importing the GitHub repository in the Vercel dashboard (pushes to `main`
 then deploy to production, other branches get preview URLs), or with the CLI from the repo
 root: `npx vercel link` (choose Root Directory `frontend`), then `npx vercel --prod`.

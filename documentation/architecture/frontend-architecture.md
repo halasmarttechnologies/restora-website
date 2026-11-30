@@ -430,6 +430,29 @@ paths come from `ABOUT_CONTENT` in `constants/about.ts`. Images reuse existing s
 `DisclosureList` (`components/disclosure-list/`) is shared with the home page's values panel:
 a divided `<ul>` of native `<details>` items, so it needs no JavaScript.
 
+### Favicon, app icons and link previews
+
+All generated from the supplied Restora logo and screenshot; declared in
+`src/config/metadata.ts` and used by the root layout and `app/manifest.ts`.
+
+| File (`public/`)              | Size                  | Used for                                       |
+| ----------------------------- | --------------------- | ---------------------------------------------- |
+| `icons/favicon.ico`           | 16, 32, 48 (one file) | Browser tab (also served at `/favicon.ico`)    |
+| `icons/icon-192.png`, `-512`  | 192, 512              | Bookmarks, search results, Android             |
+| `icons/apple-touch-icon.png`  | 180, opaque square    | iPhone / iPad home screen (iOS rounds corners) |
+| `icons/icon-maskable-512.png` | 512, safe-zone art    | Android adaptive icons (manifest, `maskable`)  |
+| `images/social/og-image.jpg`  | 1200 × 630            | Link previews (`og:image`, `twitter:image`)    |
+
+- The tab icons keep the tile's rounded corners transparent; the smallest sizes get a light
+  sharpen so the drawing stays readable. All sizes are downscaled from the 1254px original.
+- Link previews: `openGraph` and `twitter` (`summary_large_image`) in `app/layout.tsx`. URLs
+  are made absolute with `metadataBase` (the site URL, see deployment guide), so previews only
+  work from the deployed site. No `og:url` is set, so each shared page keeps its own address.
+- `/images/social/*` is sent with `Cross-Origin-Resource-Policy: cross-origin` so other sites'
+  preview cards may show it; everything else stays `same-origin`.
+- To replace the icons or preview, keep the same file names and sizes (or use new names and
+  update `src/config/metadata.ts`; see the caching note in the deployment guide).
+
 ### Images
 
 Each photo is stored **once** and referenced by path from `src/constants/*`. Reusing one URL

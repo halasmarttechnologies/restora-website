@@ -80,12 +80,21 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  async rewrites() {
+    // The icons live in `public/icons/`; some tools still ask for /favicon.ico directly.
+    return [{ source: "/favicon.ico", destination: "/icons/favicon.ico" }];
+  },
   async headers() {
     const mediaCache = [{ key: "Cache-Control", value: MEDIA_CACHE_CONTROL }];
     return [
       { source: "/:path*", headers: securityHeaders },
       { source: "/images/:path*", headers: mediaCache },
       { source: "/videos/:path*", headers: mediaCache },
+      // Link-preview images are shown by other sites' cards (chat apps, social networks).
+      {
+        source: "/images/social/:path*",
+        headers: [{ key: "Cross-Origin-Resource-Policy", value: "cross-origin" }],
+      },
     ];
   },
 };
