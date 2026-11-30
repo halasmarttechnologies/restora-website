@@ -39,8 +39,8 @@ Tests live in each workspace's `tests/` directory, mirroring `src/`.
 - `frontend/tests/components/search-dialog.test.tsx`: Search opens a modal dialog, lists every
   service, filters as you type (count announced), links results, explains no results with a
   link to all services, closes from its button or a chosen result.
-- `frontend/tests/lib/search.test.ts`: empty query, case, description, category, every word
-  must match, accents and punctuation ignored, name matches first.
+- `frontend/tests/lib/search.test.ts`: empty query, case, description, category, keywords,
+  every word must match, accents and punctuation ignored, name matches first.
 - `frontend/tests/app/blogs-pages.test.tsx`: /blogs heading and every post card (title link,
   excerpt, date); every post pre-built; post metadata; post page (title, `<time>`, reading
   time, sections, back link); "More from the blog" excludes the post; unknown slug → not
@@ -90,7 +90,8 @@ Tests live in each workspace's `tests/` directory, mirroring `src/`.
 - `frontend/tests/actions/newsletter.test.ts`: the sign-up action accepts valid and rejects
   invalid addresses.
 - `frontend/tests/config/next-config.test.ts`: Strict Mode on, no `X-Powered-By`, no browser
-  source maps, CSP and hardening headers on every route.
+  source maps, CSP and hardening headers on every route, Server Action body limit, 30-day
+  caching for resized images and for `public/images` and `public/videos`.
 - `frontend/tests/components/about.test.tsx`: hero `<h1>`, link and decorative photo; founder
   note as a `<blockquote>` with sign-off; offering panel links and photo; reused service
   cards; statement banner; philosophy principles as `<details>`; technique cards (name,

@@ -62,7 +62,7 @@ export function Navbar() {
               <SearchDialog
                 services={SERVICES_MENU.services}
                 allServices={SERVICES_MENU.action}
-                triggerClassName="text-sm sm:text-base xl:text-xl"
+                triggerClassName="-my-2 py-2 text-sm sm:text-base xl:text-xl"
               />
               <NavbarLinks links={SECONDARY_NAV_LINKS} />
             </div>

@@ -26,7 +26,7 @@ export function BlogArticle({ post, morePosts, action }: BlogArticleProps) {
         <div className="mx-auto max-w-2xl">
           <Link
             href="/blogs"
-            className="text-xs tracking-[0.06em] uppercase transition-opacity hover:opacity-60"
+            className="-my-3 inline-block py-3 text-xs tracking-[0.06em] uppercase transition-opacity hover:opacity-60"
           >
             <span aria-hidden="true">← </span>
             {messages.blog.allPosts}

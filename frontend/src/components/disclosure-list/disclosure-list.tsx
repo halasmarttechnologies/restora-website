@@ -9,8 +9,8 @@ export function DisclosureList({ items, className = "" }: DisclosureListProps) {
     <ul className={className}>
       {items.map(({ title, body }) => (
         <li key={title} className="border-t border-brand-black/15">
-          <details className="group py-4">
-            <summary className="flex cursor-pointer list-none items-center justify-between text-base lowercase sm:text-lg [&::-webkit-details-marker]:hidden">
+          <details className="group">
+            <summary className="flex cursor-pointer list-none items-center justify-between py-4 text-base lowercase sm:text-lg [&::-webkit-details-marker]:hidden">
               {title}
               <span
                 aria-hidden="true"
@@ -19,7 +19,9 @@ export function DisclosureList({ items, className = "" }: DisclosureListProps) {
                 +
               </span>
             </summary>
-            <p className="mt-2 max-w-md text-sm leading-relaxed text-brand-black/70">{body}</p>
+            <p className="-mt-2 max-w-md pb-4 text-sm leading-relaxed text-brand-black/70">
+              {body}
+            </p>
           </details>
         </li>
       ))}

@@ -46,3 +46,28 @@ describe("next.config security", () => {
     expect(headers["Permissions-Policy"]).toContain("camera=()");
   });
 });
+
+describe("next.config caching for repeat visits", () => {
+  const THIRTY_DAYS = 60 * 60 * 24 * 30;
+
+  async function cacheControlFor(source: string) {
+    const rules = (await nextConfig.headers?.()) ?? [];
+    const rule = rules.find((candidate) => candidate.source === source);
+    return rule?.headers.find(({ key }) => key === "Cache-Control")?.value;
+  }
+
+  it("keeps optimised images in the cache for at least 30 days", () => {
+    expect(nextConfig.images?.minimumCacheTTL).toBeGreaterThanOrEqual(THIRTY_DAYS);
+  });
+
+  it.each(["/images/:path*", "/videos/:path*"])(
+    "lets browsers keep %s for 30 days and refresh them in the background",
+    async (source) => {
+      const value = await cacheControlFor(source);
+
+      expect(value).toContain("public");
+      expect(value).toContain(`max-age=${THIRTY_DAYS}`);
+      expect(value).toContain("stale-while-revalidate");
+    },
+  );
+});

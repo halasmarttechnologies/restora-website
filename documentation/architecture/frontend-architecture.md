@@ -262,8 +262,9 @@ the viewport. On smaller screens the gutter shrinks to 12–24px.
   - Search (`components/search/`): a button that opens a native modal `<dialog>`
     (`showModal()`: focus trap, Escape and an inert page come from the browser). The input
     filters every service as you type with `searchServices` (`lib/search.ts`: case-, accent-
-    and punctuation-insensitive, every word must match the name, description, category or
-    code; name matches first). Results link to the service pages; a click on the backdrop or
+    and punctuation-insensitive, every word must match the name, description, category, code
+    or the service's `keywords` (everyday words such as "back", "feet", "pregnant"); name
+    matches first). Results link to the service pages; a click on the backdrop or
     a result closes it, and the page behind does not scroll (`html:has(dialog[open]:modal)`);
   - reveal on scroll up: a zero-height `sticky` header docks the bar at the page's top padding
     (11px on desktop). At the top of the page it is transparent with white text. Scrolling down
@@ -459,6 +460,9 @@ women's video. Each needs an `alt` description.
 Checked at 320, 390, 768, 1024, 1440 and 2560 px wide and on a landscape phone (844 × 390):
 no horizontal scrolling anywhere.
 
+- **Tap targets:** every link and button is at least 24px tall (navbar buttons 36px,
+  expandable rows the full 56px row); extra padding is balanced by negative margins so the
+  layout doesn't move.
 - **Phones and in-app browsers** (Instagram, Facebook, TikTok, news apps): form fields use 16px
   text below `sm` (smaller text makes iOS zoom the page on focus); menu tap targets are at least
   36px tall; heights use `svh` so collapsing browser toolbars don't cause jumps.

@@ -42,6 +42,16 @@ const securityHeaders = [
     : [{ key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" }]),
 ];
 
+/**
+ * Browser caching for files in `public/images` and `public/videos`, so a returning visitor's
+ * browser uses its saved copy instead of downloading again. After 30 days the saved copy is
+ * still shown while a fresh one is fetched in the background (`stale-while-revalidate`).
+ * These files keep their names, so when replacing one, give the new file a new name.
+ */
+const THIRTY_DAYS = 60 * 60 * 24 * 30;
+const ONE_WEEK = 60 * 60 * 24 * 7;
+const MEDIA_CACHE_CONTROL = `public, max-age=${THIRTY_DAYS}, stale-while-revalidate=${ONE_WEEK}`;
+
 const nextConfig: NextConfig = {
   // Extra development-only checks (double-invoked renders/effects); no effect in production.
   reactStrictMode: true,
@@ -56,6 +66,10 @@ const nextConfig: NextConfig = {
       bodySizeLimit: "4.5mb",
     },
   },
+  images: {
+    // Resized images (`/_next/image`) stay cached for 30 days, not the default 4 hours.
+    minimumCacheTTL: THIRTY_DAYS,
+  },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
@@ -67,7 +81,12 @@ const nextConfig: NextConfig = {
     },
   },
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    const mediaCache = [{ key: "Cache-Control", value: MEDIA_CACHE_CONTROL }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      { source: "/images/:path*", headers: mediaCache },
+      { source: "/videos/:path*", headers: mediaCache },
+    ];
   },
 };
 

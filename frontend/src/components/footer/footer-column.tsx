@@ -17,7 +17,7 @@ export function FooterColumn({ group }: FooterColumnProps) {
             <li key={item.href}>
               <Link
                 href={item.href}
-                className="transition-colors hover:text-brand-black"
+                className="-my-1 inline-block py-1 transition-colors hover:text-brand-black"
                 {...(isExternal(item.href) && { target: "_blank", rel: "noopener noreferrer" })}
               >
                 {item.label}

@@ -43,6 +43,19 @@ describe("Search", () => {
     );
   });
 
+  it.each([
+    ["back", "Deep Tissue"],
+    ["feet", "Reflexology"],
+    ["pregnant", "Prenatal"],
+    ["stress", "Swedish Relaxation"],
+  ])("finds services by everyday words: %s", (word, expected) => {
+    const dialog = openSearch();
+
+    fireEvent.change(input(), { target: { value: word } });
+
+    expect(resultNames(dialog)).toContain(expected);
+  });
+
   it("says when nothing matches and points to all services", () => {
     const dialog = openSearch();
 

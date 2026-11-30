@@ -45,6 +45,7 @@ export const SERVICES: readonly Service[] = [
     href: "/services/deep-tissue",
     imageSrc: "/images/services/photos/deep-tissue.webp",
     durations: [60, 90],
+    keywords: ["back", "neck", "shoulders", "knots", "tension", "sore", "firm", "desk"],
   },
   {
     code: "T—02",
@@ -55,6 +56,7 @@ export const SERVICES: readonly Service[] = [
     href: "/services/swedish-relaxation",
     imageSrc: "/images/services/photos/swedish-relaxation.webp",
     durations: [60, 90],
+    keywords: ["stress", "calm", "sleep", "gentle", "first massage", "unwind"],
   },
   {
     code: "T—03",
@@ -65,6 +67,7 @@ export const SERVICES: readonly Service[] = [
     href: "/services/sports-recovery",
     imageSrc: "/images/services/photos/post-recovery.webp",
     durations: [60, 90],
+    keywords: ["sport", "athlete", "running", "gym", "muscles", "sore", "injury", "stretching"],
   },
   {
     code: "T—04",
@@ -75,6 +78,7 @@ export const SERVICES: readonly Service[] = [
     href: "/services/prenatal",
     imageSrc: "/images/brand-story/milestone.webp",
     durations: [60],
+    keywords: ["pregnant", "pregnancy", "maternity", "mother", "bump", "back"],
   },
   {
     code: "T—05",
@@ -85,6 +89,7 @@ export const SERVICES: readonly Service[] = [
     href: "/services/signature-restora",
     imageSrc: "/images/banners/signature-ritual.webp",
     durations: [90, 120],
+    keywords: ["full body", "tailored", "luxury", "longest", "special occasion"],
   },
   {
     code: "T—06",
@@ -95,5 +100,6 @@ export const SERVICES: readonly Service[] = [
     href: "/services/reflexology",
     imageSrc: "/images/services/photos/swedish-relaxation.webp",
     durations: [45, 60],
+    keywords: ["feet", "foot", "hands", "pressure points", "balance", "clothed"],
   },
 ];

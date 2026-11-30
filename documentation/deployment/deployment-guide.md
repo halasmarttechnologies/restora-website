@@ -74,6 +74,19 @@ Set in `frontend/next.config.ts` and covered by `frontend/tests/config/next-conf
   contact form's images (4 MB) while staying within Vercel's 4.5 MB request limit. Form
   validation and file checks are described in
   [frontend-architecture.md](../architecture/frontend-architecture.md#contact-form-componentscontact).
+- **Caching for repeat visits:**
+  - `/_next/static/*` (scripts, styles): Next.js sets one year, `immutable` (file names are
+    content hashes).
+  - Resized images (`/_next/image`): `images.minimumCacheTTL` = 30 days (default 4 hours).
+  - `public/images/*` and `public/videos/*`: `Cache-Control: public, max-age=2592000,
+stale-while-revalidate=604800` (30 days; after that the saved copy is shown while a fresh
+    one loads in the background).
+  - Pages are prerendered and re-checked on each visit (a quick "not modified"), so new
+    deploys show immediately.
+  - Measured on a production build: a returning visit to `/about` downloaded 0 KB of images
+    (all 10 from the browser cache) versus 366 KB the first time.
+  - **Replacing a photo or video: give the new file a new name** (and update the path in
+    `src/constants/`); otherwise returning visitors keep the old file for up to 30 days.
 - **When adding third-party services** (analytics, booking widgets, fonts, embeds), add their
   origins to the matching CSP directive, or the browser will block them.
 - **Secrets:** never commit `.env` files; only `.env.example` files with placeholder values are

@@ -49,6 +49,15 @@ describe("searchServices", () => {
     expect(names("prénatal!")).toEqual(["Prenatal"]);
   });
 
+  it("matches the search keywords people use (body parts, needs)", () => {
+    const withKeywords = [
+      { ...SERVICES[0]!, keywords: ["neck", "shoulders"] },
+      ...SERVICES.slice(1),
+    ];
+
+    expect(searchServices(withKeywords, "neck").map(({ name }) => name)).toEqual(["Deep Tissue"]);
+  });
+
   it("lists name matches before description matches", () => {
     // "recovery" is in Sports Recovery's name and only in its description elsewhere.
     expect(names("recover")[0]).toBe("Sports Recovery");

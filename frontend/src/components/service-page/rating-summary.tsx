@@ -14,7 +14,10 @@ export function RatingSummary({ reviews }: { readonly reviews: readonly ServiceR
       <StarRating rating={average} decorative />
       <span>{average}</span>
       <span aria-hidden="true">·</span>
-      <a href="#reviews" className="underline underline-offset-2 hover:text-brand-black">
+      <a
+        href="#reviews"
+        className="-my-1.5 inline-block py-1.5 underline underline-offset-2 hover:text-brand-black"
+      >
         {messages.reviews.seeAll(reviews.length)}
       </a>
     </p>

@@ -11,9 +11,9 @@ function normalize(text: string): string {
 }
 
 /**
- * Services matching `query`: every word must appear in the name, description, category or
- * code. Services whose name matches the first word come first; otherwise the order is kept.
- * An empty query returns every service.
+ * Services matching `query`: every word must appear in the name, description, category,
+ * code or search keywords. Services whose name matches the first word come first; otherwise
+ * the order is kept. An empty query returns every service.
  */
 export function searchServices(services: readonly Service[], query: string): readonly Service[] {
   const words = normalize(query).split(" ").filter(Boolean);
@@ -21,7 +21,13 @@ export function searchServices(services: readonly Service[], query: string): rea
 
   const matches = services.filter((service) => {
     const text = normalize(
-      [service.name, service.description, service.category, service.code].join(" "),
+      [
+        service.name,
+        service.description,
+        service.category,
+        service.code,
+        ...(service.keywords ?? []),
+      ].join(" "),
     );
     return words.every((word) => text.includes(word));
   });
