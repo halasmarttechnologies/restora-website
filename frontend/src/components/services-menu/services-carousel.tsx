@@ -3,6 +3,7 @@
 import { useCallback, useRef, useState } from "react";
 
 import { ArrowButton } from "@/components/arrow-button";
+import { messages } from "@/i18n";
 
 import { ServiceMenuCard } from "./service-menu-card";
 import type { ServicesCarouselProps } from "./services-menu.types";
@@ -48,7 +49,7 @@ export function ServicesCarousel({ services }: ServicesCarouselProps) {
     <div className="relative px-16">
       <ul
         ref={attachList}
-        aria-label="Services"
+        aria-label={messages.servicesMenu.listLabel}
         onScroll={(event) => measure(event.currentTarget)}
         className="flex snap-x snap-mandatory scroll-smooth gap-4 overflow-x-auto [scrollbar-width:none] motion-reduce:scroll-auto"
       >
@@ -57,14 +58,14 @@ export function ServicesCarousel({ services }: ServicesCarouselProps) {
             key={service.href}
             className="w-[calc((100%-2rem)/3)] shrink-0 snap-start xl:w-[calc((100%-3rem)/4)]"
           >
-            <ServiceMenuCard {...service} />
+            <ServiceMenuCard {...service} casing="lower" />
           </li>
         ))}
       </ul>
 
       {canScroll.back && (
         <ArrowButton
-          label="Previous services"
+          label={messages.servicesMenu.previous}
           direction="left"
           variant="solid"
           onClick={() => scrollPage(-1)}
@@ -73,7 +74,7 @@ export function ServicesCarousel({ services }: ServicesCarouselProps) {
       )}
       {canScroll.forward && (
         <ArrowButton
-          label="Next services"
+          label={messages.servicesMenu.next}
           direction="right"
           variant="solid"
           onClick={() => scrollPage(1)}

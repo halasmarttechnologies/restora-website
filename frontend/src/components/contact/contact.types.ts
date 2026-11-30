@@ -1,8 +1,14 @@
 import type { InputHTMLAttributes, SelectHTMLAttributes, TextareaHTMLAttributes } from "react";
 
+import type { ContactValues } from "@/lib/contact";
+
 export interface ContactFormProps {
   /** Options for the "Contact reason" select. */
   readonly reasons: readonly string[];
+  /** Accessible name of the form. Defaults to "Contact us". */
+  readonly label?: string;
+  /** Values to start with (e.g. a booking's reason and service). */
+  readonly initialValues?: Partial<ContactValues>;
 }
 
 /** Shared by every field: the accessible label (also shown as placeholder) and any error. */

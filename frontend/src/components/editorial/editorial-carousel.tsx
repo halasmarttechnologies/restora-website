@@ -5,6 +5,7 @@ import { useState } from "react";
 
 import { ArrowButton } from "@/components/arrow-button";
 import { PillLink } from "@/components/pill-link";
+import { messages } from "@/i18n";
 
 import type { CarouselProps } from "./editorial.types";
 
@@ -14,7 +15,7 @@ export function EditorialCarousel({ slides }: CarouselProps) {
   const slide = slides[index];
   if (!slide) return null;
 
-  const position = `${index + 1} of ${slides.length}`;
+  const position = messages.carousel.position(index + 1, slides.length);
   const showNext = () => setIndex((current) => (current + 1) % slides.length);
 
   return (
@@ -44,7 +45,7 @@ export function EditorialCarousel({ slides }: CarouselProps) {
         {index + 1}/{slides.length}
       </p>
       <ArrowButton
-        label="Next slide"
+        label={messages.carousel.next}
         direction="right"
         onClick={showNext}
         className="absolute top-1/2 right-5 -translate-y-1/2 sm:right-[30px]"

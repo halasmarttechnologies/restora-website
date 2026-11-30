@@ -1,3 +1,5 @@
+import { messages } from "@/i18n";
+
 import type { VideoToggleProps } from "./autoplay-video.types";
 
 /** Small round play / pause button laid over a video. */
@@ -5,7 +7,7 @@ export function VideoToggle({ playing, onToggle, className = "" }: VideoTogglePr
   return (
     <button
       type="button"
-      aria-label={playing ? "Pause video" : "Play video"}
+      aria-label={playing ? messages.video.pause : messages.video.play}
       onClick={onToggle}
       className={`grid size-9 cursor-pointer place-items-center rounded-full bg-brand-black/45 text-brand-white backdrop-blur-sm transition-colors hover:bg-brand-black/70 ${className}`}
     >

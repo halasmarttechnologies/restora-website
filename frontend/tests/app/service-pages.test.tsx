@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 
-import { screen } from "@testing-library/react";
+import { screen, within } from "@testing-library/react";
 import type { Metadata } from "next";
 import type { ReactElement } from "react";
 import { describe, expect, it } from "vitest";
@@ -61,9 +61,17 @@ describe("service links", () => {
   });
 });
 
+describe("sample reviews", () => {
+  it.each(PAGES)("gives %s several reviews", (_name, page) => {
+    renderPage(page());
+
+    const reviews = screen.getByRole("region", { name: "reviews" });
+    expect(within(reviews).getAllByRole("article").length).toBeGreaterThanOrEqual(3);
+  });
+});
+
 describe("createServicePage", () => {
   const own = {
-    durations: [60],
     tagline: "Tagline",
     specs: [],
     feelings: ["a", "b", "c"],

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 
 import { siteConfig } from "@/config/site";
+import { LANGUAGE } from "@/i18n";
 
 import "./globals.css";
 
@@ -22,7 +23,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className="antialiased">
+    <html lang={LANGUAGE} className="antialiased">
       <body>{children}</body>
     </html>
   );

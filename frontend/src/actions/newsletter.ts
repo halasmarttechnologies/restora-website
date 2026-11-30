@@ -2,6 +2,7 @@
 
 import { normalizeEmail } from "@/lib/email";
 import type { NewsletterState } from "@/lib/newsletter";
+import { messages } from "@/i18n";
 
 /**
  * Newsletter sign-up (Server Action, used with `useActionState`).
@@ -15,10 +16,10 @@ export async function subscribeToNewsletter(
 ): Promise<NewsletterState> {
   const email = normalizeEmail(formData.get("email"));
   if (!email) {
-    return { status: "error", message: "Please enter a valid email address." };
+    return { status: "error", message: messages.formMessages.invalidEmail };
   }
 
   // TODO(newsletter): send `email` to the email provider here.
 
-  return { status: "success", message: "Thank you, you're on the list." };
+  return { status: "success", message: messages.formMessages.newsletterJoined };
 }

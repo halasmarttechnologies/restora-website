@@ -8,7 +8,6 @@ import { OfferingPanel } from "./offering-panel";
 import { PhilosophyPanel } from "./philosophy-panel";
 import { PromiseBanner } from "./promise-banner";
 import { StatementBanner } from "./statement-banner";
-import { Team } from "./team";
 import { Techniques } from "./techniques";
 
 const OFFERING_HEADING_ID = "about-offering-heading";
@@ -16,7 +15,7 @@ const PHILOSOPHY_HEADING_ID = "about-philosophy-heading";
 
 /**
  * About page sections, top to bottom: hero, founder note, offering (photo + panel), the shared
- * service cards, statement banner, philosophy (photo + panel), techniques, team and a closing
+ * service cards, statement banner, philosophy (photo + panel), techniques and a closing
  * promise banner. Rendered inside the site layout's `<main>`.
  */
 export function About({
@@ -27,7 +26,6 @@ export function About({
   statement,
   philosophy,
   techniques,
-  team,
   promise,
 }: AboutProps) {
   const { imageSrc: offeringImageSrc, ...offeringPanel } = offering;
@@ -50,7 +48,6 @@ export function About({
         <PhilosophyPanel headingId={PHILOSOPHY_HEADING_ID} {...philosophyPanel} />
       </SplitRow>
       <Techniques {...techniques} />
-      <Team {...team} />
       <PromiseBanner {...promise} />
     </>
   );

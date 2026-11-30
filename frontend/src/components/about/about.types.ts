@@ -68,20 +68,6 @@ export interface TechniquesProps {
   readonly techniques: readonly Technique[];
 }
 
-export interface TeamMember {
-  readonly name: string;
-  readonly role: string;
-  readonly bio: string;
-  /** Headshot. Until one is supplied, the member's initials are shown instead. */
-  readonly portraitSrc?: string;
-}
-
-export interface TeamProps {
-  readonly heading: string;
-  readonly body: string;
-  readonly members: readonly TeamMember[];
-}
-
 export interface PromiseBannerProps {
   /** Visually hidden; labels the section for assistive technology. */
   readonly heading: string;
@@ -99,6 +85,5 @@ export interface AboutProps {
   readonly statement: StatementBannerProps;
   readonly philosophy: PhilosophyContent;
   readonly techniques: TechniquesProps;
-  readonly team: TeamProps;
   readonly promise: PromiseBannerProps;
 }

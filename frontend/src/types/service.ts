@@ -9,8 +9,10 @@ export interface Service {
   readonly description: string;
   readonly category: ServiceCategory;
   readonly href: string;
-  /** Photo in `public/images/services/photos/<slug>.webp`. */
+  /** Photo shown on cards, in menus and in the service page hero. */
   readonly imageSrc: string;
+  /** Bookable lengths in minutes; the first is preselected when booking. */
+  readonly durations: readonly number[];
 }
 
 /** A service highlighted on the home page. */

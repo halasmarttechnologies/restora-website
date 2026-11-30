@@ -7,6 +7,15 @@ import { afterEach, vi } from "vitest";
 vi.spyOn(HTMLMediaElement.prototype, "play").mockResolvedValue();
 vi.spyOn(HTMLMediaElement.prototype, "pause").mockImplementation(() => {});
 
+// jsdom has no modal <dialog> support; mimic what browsers do with `open` and the close event.
+HTMLDialogElement.prototype.showModal ??= function (this: HTMLDialogElement) {
+  this.setAttribute("open", "");
+};
+HTMLDialogElement.prototype.close ??= function (this: HTMLDialogElement) {
+  this.removeAttribute("open");
+  this.dispatchEvent(new Event("close"));
+};
+
 afterEach(() => {
   cleanup();
 });

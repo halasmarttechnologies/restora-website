@@ -44,6 +44,7 @@ export const SERVICES: readonly Service[] = [
     category: "recover",
     href: "/services/deep-tissue",
     imageSrc: "/images/services/photos/deep-tissue.webp",
+    durations: [60, 90],
   },
   {
     code: "T—02",
@@ -53,6 +54,7 @@ export const SERVICES: readonly Service[] = [
     category: "relax",
     href: "/services/swedish-relaxation",
     imageSrc: "/images/services/photos/swedish-relaxation.webp",
+    durations: [60, 90],
   },
   {
     code: "T—03",
@@ -62,6 +64,7 @@ export const SERVICES: readonly Service[] = [
     category: "recover",
     href: "/services/sports-recovery",
     imageSrc: "/images/services/photos/post-recovery.webp",
+    durations: [60, 90],
   },
   {
     code: "T—04",
@@ -71,6 +74,7 @@ export const SERVICES: readonly Service[] = [
     category: "specialty",
     href: "/services/prenatal",
     imageSrc: "/images/brand-story/milestone.webp",
+    durations: [60],
   },
   {
     code: "T—05",
@@ -80,6 +84,7 @@ export const SERVICES: readonly Service[] = [
     category: "relax",
     href: "/services/signature-restora",
     imageSrc: "/images/banners/signature-ritual.webp",
+    durations: [90, 120],
   },
   {
     code: "T—06",
@@ -89,5 +94,6 @@ export const SERVICES: readonly Service[] = [
     category: "specialty",
     href: "/services/reflexology",
     imageSrc: "/images/services/photos/swedish-relaxation.webp",
+    durations: [45, 60],
   },
 ];

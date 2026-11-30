@@ -1,4 +1,5 @@
 import { normalizeEmail } from "@/lib/email";
+import { messages } from "@/i18n";
 
 /** Maximum characters accepted per field (also enforced in the browser with `maxLength`). */
 export const CONTACT_LIMITS = { name: 100, topic: 150, details: 5000, detailsMin: 10 } as const;
@@ -50,22 +51,24 @@ export function validateContactFields(
   };
   const errors: ContactErrors = {};
 
-  if (!values.name) errors.name = "Please enter your name.";
-  else if (values.name.length > CONTACT_LIMITS.name) errors.name = "Please shorten your name.";
+  if (!values.name) errors.name = messages.formMessages.nameRequired;
+  else if (values.name.length > CONTACT_LIMITS.name)
+    errors.name = messages.formMessages.nameTooLong;
 
   const email = normalizeEmail(values.email);
   if (email) values.email = email;
-  else errors.email = "Please enter a valid email address.";
+  else errors.email = messages.formMessages.invalidEmail;
 
-  if (!reasons.includes(values.reason)) errors.reason = "Please choose a contact reason.";
+  if (!reasons.includes(values.reason)) errors.reason = messages.formMessages.reasonRequired;
 
-  if (!values.topic) errors.topic = "Please add a topic.";
-  else if (values.topic.length > CONTACT_LIMITS.topic) errors.topic = "Please shorten the topic.";
+  if (!values.topic) errors.topic = messages.formMessages.topicRequired;
+  else if (values.topic.length > CONTACT_LIMITS.topic)
+    errors.topic = messages.formMessages.topicTooLong;
 
   if (values.details.length < CONTACT_LIMITS.detailsMin) {
-    errors.details = "Please tell us a little more.";
+    errors.details = messages.formMessages.detailsTooShort;
   } else if (values.details.length > CONTACT_LIMITS.details) {
-    errors.details = `Please keep your message under ${CONTACT_LIMITS.details} characters.`;
+    errors.details = messages.formMessages.detailsTooLong(CONTACT_LIMITS.details);
   }
 
   return { values, errors };
@@ -77,12 +80,12 @@ const MEGABYTE = 1024 * 1024;
 export function attachmentError(files: readonly File[]): string | null {
   const { maxFiles, maxTotalBytes, types } = ATTACHMENT_LIMITS;
 
-  if (files.length > maxFiles) return `You can attach up to ${maxFiles} images.`;
+  if (files.length > maxFiles) return messages.formMessages.tooManyFiles(maxFiles);
   if (files.some(({ type }) => !(types as readonly string[]).includes(type))) {
-    return "Attachments must be JPG, PNG or WebP images.";
+    return messages.formMessages.wrongFileType;
   }
   const total = files.reduce((sum, { size }) => sum + size, 0);
-  if (total > maxTotalBytes) return `Attachments must total under ${maxTotalBytes / MEGABYTE} MB.`;
+  if (total > maxTotalBytes) return messages.formMessages.filesTooLarge(maxTotalBytes / MEGABYTE);
   return null;
 }
 

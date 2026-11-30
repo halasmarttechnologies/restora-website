@@ -6,6 +6,7 @@ import { useRef, useState, type UIEvent } from "react";
 import { ArrowButton } from "@/components/arrow-button";
 import { AutoplayVideo } from "@/components/autoplay-video";
 import { PillLink } from "@/components/pill-link";
+import { messages } from "@/i18n";
 
 import type { SocialGalleryProps } from "./social-gallery.types";
 
@@ -86,13 +87,13 @@ export function SocialGallery({ heading, action, items }: SocialGalleryProps) {
         </div>
         <div className="flex gap-2">
           <ArrowButton
-            label="Scroll photos left"
+            label={messages.gallery.scrollLeft}
             direction="left"
             disabled={progress <= 0}
             onClick={() => scrollStrip(-1)}
           />
           <ArrowButton
-            label="Scroll photos right"
+            label={messages.gallery.scrollRight}
             direction="right"
             disabled={progress >= 0.99}
             onClick={() => scrollStrip(1)}

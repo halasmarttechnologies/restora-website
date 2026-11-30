@@ -34,7 +34,12 @@ export function ServicesMenuPanel({ filters, services, action }: ServicesMenuCon
     >
       <div className="min-h-0 overflow-hidden">
         <div className="-translate-y-3 pt-8 pb-6 opacity-0 transition duration-500 ease-out group-data-[open=true]/panel:translate-y-0 group-data-[open=true]/panel:opacity-100 motion-reduce:transition-none">
-          <ServiceFilters filters={filters} activeIndex={activeIndex} onSelect={setActiveIndex} />
+          <ServiceFilters
+            filters={filters}
+            activeIndex={activeIndex}
+            onSelect={setActiveIndex}
+            casing="lower"
+          />
 
           <div className="mx-auto mt-10 max-w-[1500px]">
             {/* Keyed by filter so the row starts at the beginning after each change. */}
@@ -42,7 +47,7 @@ export function ServicesMenuPanel({ filters, services, action }: ServicesMenuCon
           </div>
 
           <div className="mt-8 flex justify-center">
-            <PillLink {...action} tone="dark" />
+            <PillLink {...action} tone="dark" casing="lower" />
           </div>
         </div>
       </div>

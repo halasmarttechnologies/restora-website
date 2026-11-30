@@ -1,3 +1,5 @@
+import { messages } from "@/i18n";
+
 import type { BookingFormProps } from "./service-page.types";
 
 /**
@@ -10,14 +12,14 @@ export function BookingForm({ slug, serviceName, durations }: BookingFormProps) 
     <form
       action="/book"
       method="get"
-      aria-label={`Book ${serviceName}`}
+      aria-label={messages.booking.bookService(serviceName)}
       className="mt-auto flex flex-col gap-6 pt-8"
     >
       <input type="hidden" name="service" value={slug} />
 
       <fieldset>
         <legend className="text-xs tracking-[0.04em] text-brand-black/70 uppercase">
-          Duration
+          {messages.booking.duration}
         </legend>
         <div className="mt-3 flex flex-wrap gap-2">
           {durations.map((minutes, index) => (
@@ -32,7 +34,7 @@ export function BookingForm({ slug, serviceName, durations }: BookingFormProps) 
                 defaultChecked={index === 0}
                 className="sr-only"
               />
-              {minutes} min
+              {messages.booking.minutes(minutes)}
             </label>
           ))}
         </div>
@@ -42,8 +44,11 @@ export function BookingForm({ slug, serviceName, durations }: BookingFormProps) 
         type="submit"
         className="h-12 w-full cursor-pointer rounded-full bg-brand-black text-sm tracking-[0.04em] text-brand-white uppercase transition-opacity hover:opacity-85"
       >
-        Book now
+        {messages.booking.bookNow}
       </button>
+      <p className="-mt-3 text-center text-xs text-brand-black/60">
+        {messages.booking.cancellation}
+      </p>
     </form>
   );
 }

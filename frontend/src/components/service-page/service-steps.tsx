@@ -4,6 +4,7 @@ import { useState } from "react";
 
 import { ArrowButton } from "@/components/arrow-button";
 import { SectionLabel } from "@/components/section-heading";
+import { messages } from "@/i18n";
 
 import type { ServiceStepsProps } from "./service-page.types";
 
@@ -30,17 +31,17 @@ export function ServiceSteps({ headingId, heading, items }: ServiceStepsProps) {
 
       <div className="mt-8 flex items-center justify-between border-t border-brand-black/15 pt-4">
         <p className="text-xs tracking-[0.04em] text-brand-black/70 uppercase">
-          {index + 1} of {items.length}
+          {messages.steps.position(index + 1, items.length)}
         </p>
         <div className="flex gap-2">
           <ArrowButton
-            label="Previous step"
+            label={messages.steps.previous}
             direction="left"
             disabled={index === 0}
             onClick={() => setIndex(index - 1)}
           />
           <ArrowButton
-            label="Next step"
+            label={messages.steps.next}
             direction="right"
             disabled={index === items.length - 1}
             onClick={() => setIndex(index + 1)}

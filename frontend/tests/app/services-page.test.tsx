@@ -27,6 +27,14 @@ describe("Services page", () => {
     expect(metadata.description).toEqual(expect.any(String));
   });
 
+  it("keeps its filters and service names in capitals (only the menu is lowercase)", () => {
+    renderPage(<ServicesPage />);
+
+    within(cardList())
+      .getAllByRole("heading", { level: 3 })
+      .forEach((name) => expect(name).toHaveClass("uppercase"));
+  });
+
   it("links to every service page", () => {
     renderPage(<ServicesPage />);
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { ServiceFilters, ServiceMenuCard, useServiceFilter } from "@/components/services-menu";
+import { messages } from "@/i18n";
 
 import type { ServicesOverviewProps } from "./services-overview.types";
 
@@ -35,7 +36,7 @@ export function ServicesOverview({ heading, intro, filters, services }: Services
       </div>
 
       <ul
-        aria-label="All services"
+        aria-label={messages.servicesMenu.allListLabel}
         className="mx-auto mt-8 grid max-w-[1500px] gap-3 sm:grid-cols-2 sm:gap-4 lg:mt-10 lg:grid-cols-3 xl:grid-cols-4"
       >
         {visibleServices.map((service) => (

@@ -1,6 +1,7 @@
 "use server";
 
 import { CONTACT_REASONS } from "@/constants/contact";
+import { messages } from "@/i18n";
 import {
   attachmentError,
   isImageFile,
@@ -10,7 +11,7 @@ import {
 
 const SUCCESS: ContactState = {
   status: "success",
-  message: "Thank you, your message is on its way. We'll be in touch soon.",
+  message: messages.formMessages.contactSent,
 };
 
 /**
@@ -36,13 +37,13 @@ export async function sendContactMessage(
   if (fileError) {
     errors.attachments = fileError;
   } else if (!(await Promise.all(files.map(isImageFile))).every(Boolean)) {
-    errors.attachments = "One of the attachments is not a valid image.";
+    errors.attachments = messages.formMessages.notAnImage;
   }
 
   if (Object.keys(errors).length > 0) {
     return {
       status: "error",
-      message: "Please check the highlighted fields.",
+      message: messages.formMessages.checkFields,
       errors,
       values,
     };

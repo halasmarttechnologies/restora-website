@@ -36,6 +36,20 @@ Tests live in each workspace's `tests/` directory, mirroring `src/`.
   closed and `inert`, opens from `Menu`, lists every service (code, name, link) and "View all
   services", includes every other page link, closes on Escape (focus returns), on a followed
   link and on a tap outside.
+- `frontend/tests/components/search-dialog.test.tsx`: Search opens a modal dialog, lists every
+  service, filters as you type (count announced), links results, explains no results with a
+  link to all services, closes from its button or a chosen result.
+- `frontend/tests/lib/search.test.ts`: empty query, case, description, category, every word
+  must match, accents and punctuation ignored, name matches first.
+- `frontend/tests/app/blogs-pages.test.tsx`: /blogs heading and every post card (title link,
+  excerpt, date); every post pre-built; post metadata; post page (title, `<time>`, reading
+  time, sections, back link); "More from the blog" excludes the post; unknown slug → not
+  found.
+- `frontend/tests/app/book-page.test.tsx`: booking form in `<main>`, booking reason
+  preselected, service and length filled in from the URL, unknown lengths and services
+  ignored.
+- `frontend/tests/i18n/i18n.test.ts`: date format for the locale, page language, messages with
+  values.
 - `frontend/tests/app/services-page.test.tsx`: `/services` heading in `<main>` on a light page,
   metadata, a link to every service page, category filters like the desktop menu.
 - `frontend/tests/components/autoplay-video.test.tsx`: muted / looping / inline; decorative

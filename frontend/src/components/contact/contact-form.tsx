@@ -5,6 +5,7 @@ import { useActionState, type ClipboardEvent } from "react";
 import { sendContactMessage } from "@/actions/contact";
 import { CONTACT_IDLE, CONTACT_LIMITS } from "@/lib/contact";
 import { TextLink } from "@/components/text-link";
+import { messages } from "@/i18n";
 
 import { AttachmentField } from "./attachment-field";
 import type { ContactFormProps } from "./contact.types";
@@ -17,7 +18,11 @@ import { useAttachments } from "./use-attachments";
  * under its field and the typed values are kept; after success the form is replaced by a
  * confirmation.
  */
-export function ContactForm({ reasons }: ContactFormProps) {
+export function ContactForm({
+  reasons,
+  label = messages.contactForm.formLabel,
+  initialValues,
+}: ContactFormProps) {
   const [state, dispatch, isPending] = useActionState(sendContactMessage, CONTACT_IDLE);
   const attachments = useAttachments();
 
@@ -35,7 +40,8 @@ export function ContactForm({ reasons }: ContactFormProps) {
   };
 
   const errors = state.status === "error" ? state.errors : {};
-  const values = state.status === "error" ? state.values : undefined;
+  // After a failed submission, show what was sent; otherwise any starting values.
+  const values = state.status === "error" ? state.values : initialValues;
 
   return (
     // Persistent live region, so the confirmation that replaces the form is announced.
@@ -43,17 +49,12 @@ export function ContactForm({ reasons }: ContactFormProps) {
       {state.status === "success" ? (
         <p className="rounded-md bg-brand-white px-4 py-6 text-center text-sm">{state.message}</p>
       ) : (
-        <form
-          action={submit}
-          onPaste={onPaste}
-          aria-label="Contact us"
-          className="flex flex-col gap-3"
-        >
-          <p className="mb-1 text-xs text-brand-black/70">* indicates a required field</p>
+        <form action={submit} onPaste={onPaste} aria-label={label} className="flex flex-col gap-3">
+          <p className="mb-1 text-xs text-brand-black/70">{messages.contactForm.requiredNote}</p>
 
           <TextField
             name="name"
-            label="First and last name"
+            label={messages.contactForm.name}
             autoComplete="name"
             maxLength={CONTACT_LIMITS.name}
             defaultValue={values?.name}
@@ -62,7 +63,7 @@ export function ContactForm({ reasons }: ContactFormProps) {
           />
           <TextField
             name="email"
-            label="Email"
+            label={messages.contactForm.email}
             type="email"
             autoComplete="email"
             defaultValue={values?.email}
@@ -74,7 +75,7 @@ export function ContactForm({ reasons }: ContactFormProps) {
             // reset would clear it. Remounting with the returned value keeps the choice.
             key={values?.reason ?? ""}
             name="reason"
-            label="Contact reason"
+            label={messages.contactForm.reason}
             options={reasons}
             defaultValue={values?.reason ?? ""}
             error={errors.reason}
@@ -82,7 +83,7 @@ export function ContactForm({ reasons }: ContactFormProps) {
           />
           <TextField
             name="topic"
-            label="Topic"
+            label={messages.contactForm.topic}
             maxLength={CONTACT_LIMITS.topic}
             defaultValue={values?.topic}
             error={errors.topic}
@@ -90,7 +91,7 @@ export function ContactForm({ reasons }: ContactFormProps) {
           />
           <TextAreaField
             name="details"
-            label="Tell us the details"
+            label={messages.contactForm.details}
             minLength={CONTACT_LIMITS.detailsMin}
             maxLength={CONTACT_LIMITS.details}
             defaultValue={values?.details}
@@ -101,7 +102,7 @@ export function ContactForm({ reasons }: ContactFormProps) {
           {/* Honeypot: hidden from people and assistive technology; bots tend to fill it. */}
           <div aria-hidden="true" className="absolute -left-[9999px] size-px overflow-hidden">
             <label>
-              Website
+              {messages.contactForm.honeypot}
               <input name="website" type="text" tabIndex={-1} autoComplete="off" />
             </label>
           </div>
@@ -126,11 +127,11 @@ export function ContactForm({ reasons }: ContactFormProps) {
             disabled={isPending}
             className="mt-3 h-[38px] w-full cursor-pointer rounded-full border-[1.5px] border-brand-black text-sm uppercase transition-colors hover:bg-brand-black hover:text-brand-white disabled:cursor-default disabled:opacity-50"
           >
-            {isPending ? "Sending…" : "Submit"}
+            {isPending ? messages.contactForm.sending : messages.contactForm.submit}
           </button>
           <p className="text-center text-xs text-brand-black/60">
-            By submitting this form, you agree to our{" "}
-            <TextLink href="/privacy">Privacy Policy</TextLink>.
+            {messages.contactForm.agreement}{" "}
+            <TextLink href="/privacy">{messages.contactForm.privacyPolicy}</TextLink>.
           </p>
         </form>
       )}

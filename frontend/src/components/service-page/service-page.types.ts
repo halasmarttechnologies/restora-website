@@ -70,11 +70,11 @@ export interface ServicePageProps {
   readonly slug: string;
   /** The menu entry: name, code, description, photo. */
   readonly service: Service;
-  /** Bookable lengths in minutes; the first is preselected. */
-  readonly durations: readonly number[];
   /** Headline of the specs row. */
   readonly tagline: string;
   readonly specs: readonly ServiceSpec[];
+  /** Short checklist in the hero ("What's included"). */
+  readonly included: readonly string[];
   readonly outcomes: OutcomesContent;
   readonly steps: TitledListContent;
   readonly details: DetailsContent;
@@ -92,7 +92,11 @@ export interface ServicePageProps {
 export interface ServiceHeroProps {
   readonly slug: string;
   readonly service: Service;
-  readonly durations: readonly number[];
+  /** Shown as quick facts (except duration, which sits under the name). */
+  readonly specs: readonly ServiceSpec[];
+  readonly included: readonly string[];
+  /** Used for the rating summary that links to the reviews section. */
+  readonly reviews: readonly ServiceReview[];
 }
 
 export interface BookingFormProps {

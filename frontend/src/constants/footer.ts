@@ -19,7 +19,7 @@ export const FOOTER_CONTENT: FooterContent = {
         { label: "Services", href: "/services" },
         { label: "Our story", href: "/about" },
         { label: "Gift cards", href: "/gift-cards" },
-        { label: "Journal", href: "/journal" },
+        { label: "Blogs", href: "/blogs" },
         { label: "Book a treatment", href: "/book" },
       ],
     },

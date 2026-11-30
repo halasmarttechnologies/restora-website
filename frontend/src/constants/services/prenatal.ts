@@ -2,7 +2,6 @@ import { createServicePage } from "./create-service-page";
 
 /** Page content for Prenatal (/services/prenatal). Placeholder copy. */
 export const PRENATAL_PAGE = createServicePage("prenatal", {
-  durations: [60],
   tagline: "Gentle CARE, carefully POSITIONED for you and your bump.",
   specs: [
     { label: "Duration", value: "60 minutes" },
@@ -26,4 +25,29 @@ export const PRENATAL_PAGE = createServicePage("prenatal", {
     },
   ],
   pairings: ["swedish-relaxation", "reflexology"],
+  // SAMPLE REVIEWS for design preview only. Replace with real, verified reviews before launch:
+  // publishing invented reviews as genuine is illegal in many places.
+  reviews: [
+    {
+      author: "Aisha R.",
+      rating: 5,
+      date: "2026-11-04",
+      title: "So comfortable at 30 weeks",
+      body: "The side-lying cushions were brilliant and my lower back felt so much better afterwards.",
+    },
+    {
+      author: "Grace H.",
+      rating: 5,
+      date: "2026-10-20",
+      title: "Gentle and reassuring",
+      body: "My therapist asked lots of questions first and adapted everything. I felt completely looked after.",
+    },
+    {
+      author: "Nadia F.",
+      rating: 5,
+      date: "2026-10-06",
+      title: "Booking again before the birth",
+      body: "Swollen ankles and tight hips eased right away. A real treat in the third trimester.",
+    },
+  ],
 });

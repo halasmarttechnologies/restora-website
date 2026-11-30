@@ -123,11 +123,25 @@ describe("Services menu", () => {
     expect(cardNames()).toHaveLength(SERVICES.length);
   });
 
-  it("links to the full services page", () => {
+  it("shows its filters and service names in lowercase", () => {
+    openMenu();
+
+    within(screen.getByRole("group", { name: "Filter services" }))
+      .getAllByRole("button")
+      .forEach((filter) => expect(filter).toHaveClass("lowercase"));
+    within(cardList())
+      .getAllByRole("heading", { level: 3 })
+      .forEach((name) => expect(name).toHaveClass("lowercase"));
+  });
+
+  it("links to the full services page, in lowercase like the rest of the menu", () => {
     openMenu();
 
     const { label, href } = SERVICES_MENU.action;
-    expect(within(panel()).getByRole("link", { name: label })).toHaveAttribute("href", href);
+    const link = within(panel()).getByRole("link", { name: label });
+    expect(link).toHaveAttribute("href", href);
+    expect(link).toHaveClass("lowercase");
+    expect(link).not.toHaveClass("uppercase");
   });
 
   it("closes on Escape and returns focus to the trigger", () => {

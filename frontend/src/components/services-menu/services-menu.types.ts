@@ -1,5 +1,6 @@
 import type { CallToAction } from "@/types/call-to-action";
 import type { Service, ServiceCategory } from "@/types/service";
+import type { TextCasing } from "@/types/text-casing";
 
 export interface ServiceFilter {
   readonly label: string;
@@ -19,6 +20,13 @@ export interface ServiceFiltersProps {
   readonly filters: readonly ServiceFilter[];
   readonly activeIndex: number;
   readonly onSelect: (index: number) => void;
+  /** Defaults to `upper`; the services menu uses `lower`. */
+  readonly casing?: TextCasing;
+}
+
+export interface ServiceMenuCardProps extends Service {
+  /** Defaults to `upper`; the services menu uses `lower`. */
+  readonly casing?: TextCasing;
 }
 
 export interface ServicesCarouselProps {

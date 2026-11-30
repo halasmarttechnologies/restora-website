@@ -12,8 +12,6 @@ import { SERVICE_PAGE_SHARED } from "./shared";
 
 /** What each service writes in its own file. Everything else comes from `shared.ts`. */
 export interface ServiceContent {
-  /** Bookable lengths in minutes; the first is preselected. */
-  readonly durations: readonly number[];
   /** Headline of the specs row. */
   readonly tagline: string;
   readonly specs: readonly ServiceSpec[];
@@ -56,7 +54,7 @@ function rowImages(photos: readonly string[], heroSrc: string): ServicePageImage
  * `slug`, the service's own content, and the content shared by every service page.
  *
  * @example
- * export const DEEP_TISSUE_PAGE = createServicePage("deep-tissue", { durations: [60, 90], … });
+ * export const DEEP_TISSUE_PAGE = createServicePage("deep-tissue", { tagline: "…", … });
  */
 export function createServicePage(slug: string, content: ServiceContent): ServicePageProps {
   const { headings, photos, ...shared } = SERVICE_PAGE_SHARED;
@@ -67,7 +65,6 @@ export function createServicePage(slug: string, content: ServiceContent): Servic
     slug,
     service,
     images: rowImages(photos, service.imageSrc),
-    durations: content.durations,
     tagline: content.tagline,
     specs: content.specs,
     outcomes: { heading: headings.outcomes, words: content.feelings },

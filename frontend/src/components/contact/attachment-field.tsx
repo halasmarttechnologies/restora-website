@@ -3,6 +3,7 @@
 import type { ChangeEvent, DragEvent } from "react";
 
 import { ATTACHMENT_LIMITS } from "@/lib/contact";
+import { messages } from "@/i18n";
 
 import type { AttachmentFieldProps } from "./contact.types";
 
@@ -30,8 +31,7 @@ export function AttachmentField({ files, error, onAdd, onRemove }: AttachmentFie
   return (
     <div>
       <p id={HINT_ID} className="text-xs text-brand-black/70">
-        (Optional) Up to {ATTACHMENT_LIMITS.maxFiles} images (JPG, PNG or WebP), {MAX_MB} MB in
-        total.
+        {messages.attachments.hint(ATTACHMENT_LIMITS.maxFiles, MAX_MB)}
       </p>
 
       <div
@@ -52,7 +52,7 @@ export function AttachmentField({ files, error, onAdd, onRemove }: AttachmentFie
             />
             <path d="M3.5 11.5l3-3.5 2.5 2.5 1.5-1.5 2 2.5" fill="none" stroke="currentColor" />
           </svg>
-          Drag or paste images here.
+          {messages.attachments.dropzone}
         </span>
         <input
           id={INPUT_ID}
@@ -74,7 +74,8 @@ export function AttachmentField({ files, error, onAdd, onRemove }: AttachmentFie
               stroke="currentColor"
             />
           </svg>
-          Upload<span className="sr-only"> images</span>
+          {messages.attachments.upload}
+          <span className="sr-only">{messages.attachments.uploadHidden}</span>
         </label>
       </div>
 
@@ -85,7 +86,10 @@ export function AttachmentField({ files, error, onAdd, onRemove }: AttachmentFie
       )}
 
       {files.length > 0 && (
-        <ul aria-label="Attached images" className="mt-2 flex flex-col gap-1.5 text-sm">
+        <ul
+          aria-label={messages.attachments.listLabel}
+          className="mt-2 flex flex-col gap-1.5 text-sm"
+        >
           {files.map((file, index) => (
             <li
               key={`${file.name}-${file.lastModified}-${index}`}
@@ -94,7 +98,7 @@ export function AttachmentField({ files, error, onAdd, onRemove }: AttachmentFie
               <span className="truncate">{file.name}</span>
               <button
                 type="button"
-                aria-label={`Remove ${file.name}`}
+                aria-label={messages.attachments.remove(file.name)}
                 onClick={() => onRemove(index)}
                 className="shrink-0 cursor-pointer text-lg leading-none transition-opacity hover:opacity-60"
               >

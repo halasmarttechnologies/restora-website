@@ -1,5 +1,6 @@
 import { FOOTER_CONTENT } from "@/constants/footer";
 import { SITE_NAME } from "@/constants/site";
+import { messages } from "@/i18n";
 
 import { FooterColumn } from "./footer-column";
 import type { FooterProps } from "./footer.types";
@@ -36,7 +37,7 @@ export function Footer({ className = "" }: FooterProps) {
         </div>
 
         <nav
-          aria-label="Footer"
+          aria-label={messages.site.footerNavLabel}
           className={`grid grid-cols-2 gap-8 border-t p-5 sm:grid-cols-4 sm:p-[30px] lg:border-t-0 ${DIVIDER}`}
         >
           {linkGroups.map((group) => (

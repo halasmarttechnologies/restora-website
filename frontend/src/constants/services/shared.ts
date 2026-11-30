@@ -16,6 +16,13 @@ export const SERVICE_PAGE_SHARED = {
     reviews: "reviews",
   },
   gallery: { ...HOME_BRAND_STORY.gallery, heading: "felt by you" },
+  /** "What's included" checklist in every service hero. */
+  included: [
+    "A short consultation first",
+    "Warm, plant-based oils",
+    "Fresh linens and a private room",
+    "Water or herbal tea to finish",
+  ],
   steps: {
     heading: "your session",
     items: [
@@ -72,7 +79,10 @@ export const SERVICE_PAGE_SHARED = {
     "/images/services/photos/post-recovery.webp",
     "/images/brand-story/values.webp",
   ],
-} as const satisfies Pick<ServicePageProps, "gallery" | "steps" | "aftercare" | "gift"> & {
+} as const satisfies Pick<
+  ServicePageProps,
+  "gallery" | "included" | "steps" | "aftercare" | "gift"
+> & {
   headings: Record<string, string>;
   photos: readonly string[];
 };

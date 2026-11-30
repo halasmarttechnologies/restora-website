@@ -11,17 +11,24 @@ const service = (name: string, slug: string): Service => ({
   category: "relax",
   href: `/services/${slug}`,
   imageSrc: `/images/${slug}.webp`,
+  durations: [60, 90],
 });
+
+const REVIEWS = [
+  { author: "Sam", rating: 5, date: "2026-10-01", title: "Wonderful", body: "Great." },
+  { author: "Ali", rating: 4, date: "2026-10-05", title: "Lovely", body: "Good." },
+] as const;
 
 const content: ServicePageProps = {
   slug: "test-massage",
   service: service("Test Massage", "test-massage"),
-  durations: [60, 90],
   tagline: "Calm, tested, RESTORATIVE.",
   specs: [
     { label: "Duration", value: "60 or 90 minutes" },
     { label: "Pressure", value: "Medium" },
+    { label: "Best for", value: "Busy weeks" },
   ],
+  included: ["A short consultation", "Warm plant-based oils"],
   outcomes: { heading: "how you'll feel", words: ["looser", "lighter", "calmer"] },
   steps: {
     heading: "your session",
@@ -70,6 +77,37 @@ const imageSrc = (scope: HTMLElement) =>
 
 describe("ServicePage", () => {
   describe("hero", () => {
+    it("adds quick facts, what's included and the cancellation terms", () => {
+      render(<ServicePage {...content} />);
+
+      const hero = region("Test Massage");
+      // Duration is already shown under the name, so the facts skip it.
+      expect(within(hero).queryByText("60 or 90 minutes")).toBeNull();
+      expect(within(hero).getByText("Pressure").tagName).toBe("DT");
+      expect(within(hero).getByText("Busy weeks").tagName).toBe("DD");
+      const included = within(hero).getByRole("list", { name: "What's included" });
+      content.included.forEach((item) => expect(within(included).getByText(item)).toBeTruthy());
+      expect(within(hero).getByText(/cancel free of charge up to 24 hours/i)).toBeInTheDocument();
+    });
+
+    it("links its rating to the reviews when there are some", () => {
+      render(<ServicePage {...content} reviews={{ heading: "reviews", items: REVIEWS }} />);
+
+      const hero = region("Test Massage");
+      expect(within(hero).getByText("4.5")).toBeInTheDocument();
+      expect(within(hero).getByRole("link", { name: "2 reviews" })).toHaveAttribute(
+        "href",
+        "#reviews",
+      );
+      expect(region("reviews")).toHaveAttribute("id", "reviews");
+    });
+
+    it("shows no rating while there are no reviews", () => {
+      render(<ServicePage {...content} />);
+
+      expect(within(region("Test Massage")).queryByRole("link", { name: /reviews/ })).toBeNull();
+    });
+
     it("names the service in the page heading with its code and description", () => {
       render(<ServicePage {...content} />);
 

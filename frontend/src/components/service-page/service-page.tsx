@@ -37,9 +37,9 @@ const ROW = {
 export function ServicePage({
   slug,
   service,
-  durations,
   tagline,
   specs,
+  included,
   outcomes,
   steps,
   details,
@@ -52,7 +52,13 @@ export function ServicePage({
 }: ServicePageProps) {
   return (
     <>
-      <ServiceHero slug={slug} service={service} durations={durations} />
+      <ServiceHero
+        slug={slug}
+        service={service}
+        specs={specs}
+        included={included}
+        reviews={reviews.items}
+      />
       <SocialGallery {...gallery} />
 
       <SplitRow headingId={ROW.specs} imageSrc={images.specs} mediaPosition="end">

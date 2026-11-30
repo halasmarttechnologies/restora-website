@@ -23,6 +23,29 @@ describe("Navbar", () => {
     expect(screen.getByRole("link", { name: SITE_NAME })).toHaveAttribute("href", "/");
   });
 
+  it("shows the wordmark with a closing dot, without changing its accessible name", () => {
+    render(<Navbar />);
+
+    const logo = screen.getByRole("link", { name: SITE_NAME });
+    expect(logo).toHaveTextContent(`${SITE_NAME}.`);
+  });
+
+  it("links to Blogs and Contact, and no longer to Journal or Account", () => {
+    render(<Navbar />);
+    const nav = screen.getByRole("navigation", { name: "Primary" });
+
+    expect(within(nav).getAllByRole("link", { name: "Blogs" })[0]).toHaveAttribute(
+      "href",
+      "/blogs",
+    );
+    expect(within(nav).getAllByRole("link", { name: "Contact" })[0]).toHaveAttribute(
+      "href",
+      "/contact",
+    );
+    expect(within(nav).queryByRole("link", { name: "Journal" })).toBeNull();
+    expect(within(nav).queryByRole("link", { name: "Account" })).toBeNull();
+  });
+
   it.each(PAGE_LINKS)("renders the $label link pointing to $href", ({ label, href }) => {
     render(<Navbar />);
 

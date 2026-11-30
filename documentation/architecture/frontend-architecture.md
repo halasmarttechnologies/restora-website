@@ -59,6 +59,41 @@ Shared building blocks (`SplitRow`, `PillLink`, `ArrowButton`, `FeaturedServices
 `TextLink`, `PagePanel`, `ContentSections`) are reused across pages
 instead of copied.
 
+### Blog (`/blogs`, `/blogs/<slug>`)
+
+- `components/blog/`: `BlogIndex` (the list), `BlogCard` (photo, meta, title as a stretched
+  link, excerpt), `BlogMeta` (category · `<time>` · reading time), `BlogArticle` (one post in a
+  readable column, a call to action, then "More from the blog").
+- Posts are data in `constants/blog/posts.ts` (newest first); `constants/blog/index.ts` has
+  the page copy and `getBlogPost` / `getMorePosts`.
+- `app/(site)/blogs/[slug]/page.tsx` is one dynamic route: `generateStaticParams` pre-builds
+  every post at deploy time, `generateMetadata` uses the post's title and excerpt, and an
+  unknown slug calls `notFound()` (404). **Adding a post = adding one entry to `posts.ts`.**
+
+### Booking (`/book`)
+
+- `Book` in the navbar and "Book now" on service pages lead here. "Book now" is a GET form,
+  so it arrives as `/book?service=<slug>&duration=<minutes>`.
+- `components/booking/`: `BookingRequest` (Client Component) reads those values with
+  `useSearchParams`, validates them with `getBookingSelection` (`lib/booking.ts`: the service
+  must be on the menu and the length one it offers; anything else is ignored), shows
+  `BookingSummary` ("Your selection") and renders the shared `ContactForm` with the booking
+  reason preselected and the topic filled in (`initialValues`, `label`). The page wraps it in
+  `<Suspense>` so the rest stays pre-built.
+- Requests go through the contact form's Server Action (same validation and security).
+
+### Localization (`src/i18n/`)
+
+- `messages/en.ts` holds all interface wording (buttons, labels, hints, form and error
+  messages), grouped by feature. Functions build sentences with values in them
+  (`messages.reviews.summary(4.5, 2)`), so another language can reorder words.
+- `config.ts`: `LANGUAGE` (`<html lang>`) and `LOCALE` (dates: `formatDate`, fixed time zone).
+- Components and Server Actions import `messages` from `@/i18n` instead of hard-coding text;
+  page content (headings, copy) stays in `src/constants/`.
+- To add a language: add `messages/<lang>.ts` typed as `Messages` (TypeScript lists anything
+  missing) and select it in `config.ts`; for several languages at once, add a `[lang]`
+  route segment and choose the messages per request.
+
 ### All services (`/services`)
 
 `app/(site)/services/page.tsx` renders `ServicesOverview` (`components/services-overview/`):
@@ -220,8 +255,16 @@ the viewport. On smaller screens the gutter shrinks to 12–24px.
 - `AnnouncementBar` (`<aside aria-label="Announcement">`): black rounded strip, 11px white
   uppercase text, centered.
 - `Navbar` (`<header>`, laid over the top of the hero card):
-  - three columns: primary links on the left, lowercase `restora` wordmark in the center,
-    secondary links on the right (from `constants/navigation.ts`);
+  - three columns: Services, About and Blogs on the left; the lowercase `restora.` wordmark in
+    the center (the dot is `aria-hidden`, so the link is read as "Restora"); Search, Contact
+    and Book on the right (links from `constants/navigation.ts`). On small screens the bar is
+    Menu · wordmark · Search;
+  - Search (`components/search/`): a button that opens a native modal `<dialog>`
+    (`showModal()`: focus trap, Escape and an inert page come from the browser). The input
+    filters every service as you type with `searchServices` (`lib/search.ts`: case-, accent-
+    and punctuation-insensitive, every word must match the name, description, category or
+    code; name matches first). Results link to the service pages; a click on the backdrop or
+    a result closes it, and the page behind does not scroll (`html:has(dialog[open]:modal)`);
   - reveal on scroll up: a zero-height `sticky` header docks the bar at the page's top padding
     (11px on desktop). At the top of the page it is transparent with white text. Scrolling down
     hides it (slides up and fades out); scrolling up brings it back as an off-white
@@ -380,9 +423,6 @@ paths come from `ABOUT_CONTENT` in `constants/about.ts`. Images reuse existing s
   short copy, and the shared `DisclosureList` of principles pinned to the bottom.
 - `Techniques`: off-white panel with a heading, copy and a list of `TechniqueCard`s (square
   photo, uppercase `<h3>` name, one-line description); 2 columns on phones, 4 on desktop.
-- `Team`: centred introduction and a list of `TeamMemberCard`s (portrait, `<h3>` name, role,
-  bio). `portraitSrc` is optional: until headshots are supplied, the card shows the member's
-  initials (decorative, `aria-hidden`), and the name stays in the heading.
 - `PromiseBanner`: off-white card with a visually hidden `<h2>`, a `<ul>` of short claims
   separated by CSS dots, a dark `PillLink` and a wide photo.
 
@@ -446,6 +486,8 @@ no horizontal scrolling anywhere.
 
 ### Pending content
 
+- **Sample reviews** (`reviews` in each `constants/services/<slug>.ts`) are invented for the
+  design preview and marked as such. Replace them with real, verified reviews before launch:
+  presenting invented reviews as genuine is illegal in many jurisdictions.
 - All copy and nav links are placeholders and need brand approval. Service cards show a
   duration rather than a price until pricing is confirmed.
-- Nav link targets (`/services`, `/about`, …) do not exist yet and return 404 until built.

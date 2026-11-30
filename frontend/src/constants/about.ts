@@ -74,24 +74,6 @@ export const ABOUT_CONTENT: AboutProps = {
       },
     ],
   },
-  // Placeholder names and bios: replace with the real team. Add `portraitSrc` once headshots
-  // are supplied; until then each card shows the member's initials.
-  team: {
-    heading: "meet our lead therapists",
-    body: `The ${SITE_NAME} team brings years of hands-on experience in therapeutic and relaxation massage, and a shared belief that the details make the difference.`,
-    members: [
-      {
-        name: "Layla Hassan",
-        role: "Lead therapist",
-        bio: "Layla specialises in deep tissue and sports recovery work. She leads our therapist training, keeping technique and care consistent across every treatment.",
-      },
-      {
-        name: "Daniel Reyes",
-        role: "Senior therapist",
-        bio: "Daniel focuses on Swedish and relaxation massage. He designed our signature ritual around slow, flowing strokes and plenty of time to rest.",
-      },
-    ],
-  },
   promise: {
     heading: "Our promise",
     claims: [

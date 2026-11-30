@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useRef, useState, type MouseEvent } from "react";
 
 import { useDismiss, type DismissReason } from "@/hooks/use-dismiss";
+import { messages } from "@/i18n";
 
 import { MobileServiceList } from "./mobile-service-list";
 import type { MobileMenuProps } from "./navbar.types";
@@ -45,7 +46,7 @@ export function MobileMenu({ services, allServices, links }: MobileMenuProps) {
         onClick={() => setOpen(!open)}
         className="-my-2 cursor-pointer py-2 text-sm uppercase sm:text-base"
       >
-        Menu
+        {messages.nav.menu}
       </button>
 
       <div

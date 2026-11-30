@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { PillLink } from "@/components/pill-link";
+import { messages } from "@/i18n";
 
 import type { MobileMenuProps } from "./navbar.types";
 
@@ -17,7 +18,7 @@ export function MobileServiceList({
   return (
     <details className="group/services border-b border-brand-black/15">
       <summary className="flex cursor-pointer list-none items-center justify-between py-4 text-base uppercase [&::-webkit-details-marker]:hidden">
-        Services
+        {messages.nav.services}
         <span
           aria-hidden="true"
           className="text-xl leading-none transition-transform group-open/services:rotate-45 motion-reduce:transition-none"
@@ -38,13 +39,13 @@ export function MobileServiceList({
               </span>
               <span className="flex flex-col gap-0.5">
                 <span className="text-[11px] text-brand-black/60">{code}</span>
-                <span className="text-sm uppercase">{name}</span>
+                <span className="text-sm lowercase">{name}</span>
               </span>
             </Link>
           </li>
         ))}
       </ul>
-      <PillLink {...allServices} tone="dark" className="my-4" />
+      <PillLink {...allServices} tone="dark" casing="lower" className="my-4" />
     </details>
   );
 }

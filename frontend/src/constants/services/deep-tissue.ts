@@ -2,7 +2,6 @@ import { createServicePage } from "./create-service-page";
 
 /** Page content for Deep Tissue (/services/deep-tissue). Placeholder copy. */
 export const DEEP_TISSUE_PAGE = createServicePage("deep-tissue", {
-  durations: [60, 90],
   tagline: "Slow, focused PRESSURE for tension that HOLDS ON.",
   specs: [
     { label: "Duration", value: "60 or 90 minutes" },
@@ -26,4 +25,36 @@ export const DEEP_TISSUE_PAGE = createServicePage("deep-tissue", {
     },
   ],
   pairings: ["sports-recovery", "signature-restora"],
+  // SAMPLE REVIEWS for design preview only. Replace with real, verified reviews before launch:
+  // publishing invented reviews as genuine is illegal in many places.
+  reviews: [
+    {
+      author: "Hannah M.",
+      rating: 5,
+      date: "2026-10-28",
+      title: "Finally, my shoulders let go",
+      body: "Months of desk tension gone in one session. Firm, but always checked in on the pressure.",
+    },
+    {
+      author: "Omar K.",
+      rating: 5,
+      date: "2026-10-14",
+      title: "Exactly what I needed after training",
+      body: "Focused work on my calves and hamstrings. I was a little sore the next day, then moved better all week.",
+    },
+    {
+      author: "Priya S.",
+      rating: 4,
+      date: "2026-09-30",
+      title: "Intense in the best way",
+      body: "Strong pressure where I asked for it. I would book the 90 minutes next time to cover my back properly.",
+    },
+    {
+      author: "Daniel R.",
+      rating: 5,
+      date: "2026-09-12",
+      title: "Knots I'd had for years",
+      body: "My therapist found every one of them and explained what she was doing. Highly recommend.",
+    },
+  ],
 });

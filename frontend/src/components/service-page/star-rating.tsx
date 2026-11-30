@@ -1,3 +1,5 @@
+import { messages } from "@/i18n";
+
 const STARS = [1, 2, 3, 4, 5] as const;
 
 interface StarRatingProps {
@@ -10,7 +12,7 @@ interface StarRatingProps {
 export function StarRating({ rating, decorative = false }: StarRatingProps) {
   const a11y = decorative
     ? ({ "aria-hidden": true } as const)
-    : ({ role: "img", "aria-label": `Rated ${rating} out of 5` } as const);
+    : ({ role: "img", "aria-label": messages.reviews.rated(rating) } as const);
 
   return (
     <span {...a11y} className="inline-flex gap-0.5 text-sm leading-none">

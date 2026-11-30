@@ -57,19 +57,6 @@ const content: AboutProps = {
       { name: "Long Strokes", description: "Stroke description.", imageSrc: "/images/stroke.webp" },
     ],
   },
-  team: {
-    heading: "meet the test team",
-    body: "The people behind the tests.",
-    members: [
-      {
-        name: "Ada Tester",
-        role: "Lead therapist",
-        bio: "Ada bio.",
-        portraitSrc: "/images/ada.webp",
-      },
-      { name: "Ben Checker", role: "Senior therapist", bio: "Ben bio." },
-    ],
-  },
   promise: {
     heading: "Our test promise",
     claims: ["certified hands", "plant-based oils"],
@@ -158,29 +145,6 @@ describe("About", () => {
     });
   });
 
-  it("introduces each team member with their role and bio", () => {
-    render(<About {...content} />);
-
-    const team = screen.getByRole("region", { name: content.team.heading });
-    expect(within(team).getByText(content.team.body)).toBeInTheDocument();
-    content.team.members.forEach(({ name, role, bio }) => {
-      expect(within(team).getByRole("heading", { level: 3, name })).toBeInTheDocument();
-      expect(within(team).getByText(role)).toBeInTheDocument();
-      expect(within(team).getByText(bio)).toBeInTheDocument();
-    });
-  });
-
-  it("shows a portrait when supplied and decorative initials otherwise", () => {
-    render(<About {...content} />);
-
-    const team = screen.getByRole("region", { name: content.team.heading });
-    const portrait = within(team).getByRole("img", { name: "Ada Tester" });
-    expect(decodeURIComponent(portrait.getAttribute("src") ?? "")).toContain("/images/ada.webp");
-
-    const initials = within(team).getByText("BC");
-    expect(initials).toHaveAttribute("aria-hidden", "true");
-  });
-
   it("ends with the promise banner: claims, call to action and photo", () => {
     render(<About {...content} />);
 
@@ -209,7 +173,6 @@ describe("About", () => {
       content.statement.heading,
       content.philosophy.heading,
       content.techniques.heading,
-      content.team.heading,
       content.promise.heading,
     ];
     const regions = screen
