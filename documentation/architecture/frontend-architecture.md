@@ -59,6 +59,17 @@ Shared building blocks (`SplitRow`, `PillLink`, `ArrowButton`, `FeaturedServices
 `TextLink`, `PagePanel`, `ContentSections`) are reused across pages
 instead of copied.
 
+### Coming-soon page (`/coming-soon`)
+
+`app/coming-soon/page.tsx` sits outside the `(site)` route group, so it has no navbar or
+footer. `components/coming-soon/`: `ComingSoon` (composer: wordmark, tagline, "Under
+Development" `<h1>`), `Countdown` (Client Component: `useSyncExternalStore` ticking once a
+second, `role="timer"`; the server renders `--` placeholders; maths in `lib/countdown.ts`),
+`OpeningOffer` (headline and price tiles, usual price in `<s>`), `TreatmentGrid` (the six
+services from the catalogue), `BookingDetails` (WhatsApp tap-to-chat link, website, hours, offer
+dates, partner line). Content: `constants/coming-soon.ts`. See the deployment guide for the
+on/off switch and the private preview.
+
 ### Blog (`/blogs`, `/blogs/<slug>`)
 
 - `components/blog/`: `BlogIndex` (the list), `BlogCard` (photo, meta, title as a stretched
@@ -435,18 +446,21 @@ a divided `<ul>` of native `<details>` items, so it needs no JavaScript.
 All generated from the supplied Restora logo and screenshot; declared in
 `src/config/metadata.ts` and used by the root layout and `app/manifest.ts`.
 
-| File (`public/`)              | Size                  | Used for                                       |
-| ----------------------------- | --------------------- | ---------------------------------------------- |
-| `icons/favicon.ico`           | 16, 32, 48 (one file) | Browser tab (also served at `/favicon.ico`)    |
-| `icons/icon-192.png`, `-512`  | 192, 512              | Bookmarks, search results, Android             |
-| `icons/apple-touch-icon.png`  | 180, opaque square    | iPhone / iPad home screen (iOS rounds corners) |
-| `icons/icon-maskable-512.png` | 512, safe-zone art    | Android adaptive icons (manifest, `maskable`)  |
-| `images/social/og-image.jpg`  | 1200 × 630            | Link previews (`og:image`, `twitter:image`)    |
+| File (`public/`)                   | Size                  | Used for                                       |
+| ---------------------------------- | --------------------- | ---------------------------------------------- |
+| `icons/favicon.ico`                | 16, 32, 48 (one file) | Browser tab (also served at `/favicon.ico`)    |
+| `icons/icon-192.png`, `-512`       | 192, 512              | Bookmarks, search results, Android             |
+| `icons/apple-touch-icon.png`       | 180, opaque square    | iPhone / iPad home screen (iOS rounds corners) |
+| `icons/icon-maskable-512.png`      | 512, safe-zone art    | Android adaptive icons (manifest, `maskable`)  |
+| `images/social/og-image.jpg`       | 1200 × 630            | Link previews (`og:image`, `twitter:image`)    |
+| `images/social/og-coming-soon.jpg` | 1200 × 630            | Link previews while coming-soon mode is on     |
 
 - The tab icons keep the tile's rounded corners transparent; the smallest sizes get a light
   sharpen so the drawing stays readable. All sizes are downscaled from the 1254px original.
-- Link previews: `openGraph` and `twitter` (`summary_large_image`) in `app/layout.tsx`. URLs
-  are made absolute with `metadataBase` (the site URL, see deployment guide), so previews only
+- Link previews: `socialMetadata()` (`src/config/metadata.ts`) builds the `openGraph` and
+  `twitter` (`summary_large_image`) tags. The root layout uses the full-site image; the
+  coming-soon page uses its own image and the offer text, so shared links show it while that
+  mode is on and switch back automatically at launch. URLs are made absolute with `metadataBase` (the site URL, see deployment guide), so previews only
   work from the deployed site. No `og:url` is set, so each shared page keeps its own address.
 - `/images/social/*` is sent with `Cross-Origin-Resource-Policy: cross-origin` so other sites'
   preview cards may show it; everything else stays `same-origin`.

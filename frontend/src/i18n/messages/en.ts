@@ -76,6 +76,18 @@ export const en = {
     readPost: "Read the post",
     morePosts: "More from the blog",
   },
+  comingSoon: {
+    timerLabel: "Time until our website opens",
+    opensOn: (date: string) => `Opening ${date}`,
+    almostThere: "Opening any moment now.",
+    days: "Days",
+    hours: "Hours",
+    minutes: "Minutes",
+    seconds: "Seconds",
+    minutesLabel: (minutes: number) => `${minutes} minutes`,
+    was: (price: number) => `AED ${price}`,
+    save: (amount: number) => `save ${amount}`,
+  },
   contactForm: {
     formLabel: "Contact us",
     requiredNote: "* indicates a required field",

@@ -52,6 +52,16 @@ Tests live in each workspace's `tests/` directory, mirroring `src/`.
   declared and present at their declared sizes, `/favicon.ico` rewrite, web manifest with
   regular and maskable icons; link preview 1200×630 with alt text, `summary_large_image`, no
   site-wide `og:url`, preview image loadable by other sites (CORP).
+- `frontend/tests/lib/coming-soon.test.ts`: coming-soon decisions (off → allow; `/` → page;
+  other pages → home; preview start / allow / end; wrong keys, forged cookies, missing or
+  short keys rejected).
+- `frontend/tests/lib/countdown.test.ts`: days / hours / minutes / seconds, never negative.
+- `frontend/tests/proxy.test.ts`: the proxy never runs for assets, runs for pages, rewrites `/`,
+  redirects other pages, respects `COMING_SOON=off`, sets an httpOnly SameSite=Lax preview
+  cookie and strips the key, lets previews through, ends previews.
+- `frontend/tests/app/coming-soon-page.test.tsx`: "Under Development" `<h1>` and timer, no
+  navbar or footer, every price (usual price struck through), every treatment, WhatsApp link
+  and hours.
 - `frontend/tests/i18n/i18n.test.ts`: date format for the locale, page language, messages with
   values.
 - `frontend/tests/app/services-page.test.tsx`: `/services` heading in `<main>` on a light page,

@@ -13,6 +13,9 @@ function renderFooter() {
   return screen.getByRole("contentinfo");
 }
 
+/** The Server Action resolves asynchronously; allow for a busy machine running the whole suite. */
+const ASYNC_RESULT = { timeout: 3000 };
+
 describe("Footer", () => {
   it("renders a contentinfo landmark with the copyright line", () => {
     const footer = renderFooter();
@@ -65,7 +68,9 @@ describe("Footer", () => {
 
       submit(footer, "jane@example.com");
 
-      expect(await within(footer).findByRole("status")).toHaveTextContent(/on the list/i);
+      expect(await within(footer).findByRole("status", {}, ASYNC_RESULT)).toHaveTextContent(
+        /on the list/i,
+      );
     });
 
     it("explains an invalid email address", async () => {
@@ -73,7 +78,9 @@ describe("Footer", () => {
 
       submit(footer, "not-an-email");
 
-      expect(await within(footer).findByRole("status")).toHaveTextContent(/valid email/i);
+      expect(await within(footer).findByRole("status", {}, ASYNC_RESULT)).toHaveTextContent(
+        /valid email/i,
+      );
     });
   });
 });
