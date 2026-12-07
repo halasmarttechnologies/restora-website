@@ -405,6 +405,11 @@ object-cover`); the poster comes first in the DOM, so the video paints over it o
     "Find us on social" `PillLink`, and a horizontally scrolling photo strip (snap points,
     hidden scrollbar, ~3.5 photos visible on desktop). Below it, a thin progress line and left
     / right `ArrowButton`s that scroll 80% of the visible width and disable at either end.
+    **Phones (below 640px) show the pictures alone**: no panel, heading or link, and one
+    square-cornered tile at a time running edge to edge (`-mx-3` cancels the page gutter).
+    The heading stays as `sr-only`, since `aria-labelledby` points at it to name the section,
+    and the progress line and arrows stay inside the gutter. Used by the home page and every
+    service page, so both change together.
     Smooth scrolling comes from CSS, so reduced-motion users get instant jumps. Photos carry
     real `alt` text (they are content, not decoration).
   - Values row (`SplitRow`, photo on the right): `ValuesPanel` with a large statement, a dark

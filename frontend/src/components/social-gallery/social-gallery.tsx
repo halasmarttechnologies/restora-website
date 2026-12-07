@@ -16,12 +16,17 @@ const SCROLL_STEP = 0.8;
 /** Width of the progress thumb, as a share of the track. */
 const THUMB_SIZE = 0.25;
 /** How wide each tile is drawn (matches the `w-[…]` classes on the tiles). */
-const TILE_SIZES = "(min-width: 1024px) 28vw, (min-width: 640px) 40vw, 70vw";
+const TILE_SIZES = "(min-width: 1024px) 28vw, (min-width: 640px) 40vw, 100vw";
 const MEDIA_CLASS = "absolute inset-0 size-full object-cover";
 
 /**
  * Horizontally scrolling photo strip with arrow controls and a scroll-progress line. Shared by
  * the home page ("you + restora") and the service pages ("felt by you").
+ *
+ * Phones (below 640px) show the pictures alone: no panel, no visible heading and no social
+ * link, one square-cornered tile at a time running the full width of the screen. The heading
+ * stays in the page as `sr-only`, because it is what names this section for screen readers.
+ * From 640px up it is the full panel: heading, link, off-white card and rounded tiles.
  */
 export function SocialGallery({ heading, action, items }: SocialGalleryProps) {
   const stripRef = useRef<HTMLUListElement>(null);
@@ -42,24 +47,29 @@ export function SocialGallery({ heading, action, items }: SocialGalleryProps) {
   return (
     <section
       aria-labelledby={HEADING_ID}
-      className="rounded-xl bg-brand-background p-5 text-brand-black sm:p-[30px]"
+      className="text-brand-black sm:rounded-xl sm:bg-brand-background sm:p-[30px]"
     >
-      <div className="flex items-center justify-between gap-4">
-        <h2 id={HEADING_ID} className="text-2xl tracking-[-0.02em] lowercase sm:text-[32px]">
+      {/* `contents` keeps the row out of the layout on phones, where both children are hidden. */}
+      <div className="contents sm:flex sm:items-center sm:justify-between sm:gap-4">
+        <h2
+          id={HEADING_ID}
+          className="sr-only text-2xl tracking-[-0.02em] lowercase sm:not-sr-only sm:text-[32px]"
+        >
           {heading}
         </h2>
-        <PillLink {...action} tone="dark" />
+        <PillLink {...action} tone="dark" className="max-sm:hidden" />
       </div>
 
       <ul
         ref={stripRef}
         onScroll={onScroll}
-        className="mt-5 flex snap-x snap-mandatory scroll-smooth gap-3 overflow-x-auto [scrollbar-width:none] motion-reduce:scroll-auto sm:mt-[30px] lg:gap-6"
+        /* `-mx-3` cancels the page's phone gutter, so the strip runs edge to edge. */
+        className="-mx-3 flex snap-x snap-mandatory scroll-smooth gap-3 overflow-x-auto [scrollbar-width:none] motion-reduce:scroll-auto sm:mx-0 sm:mt-[30px] lg:gap-6"
       >
         {items.map((item, index) => (
           <li
             key={`${item.type === "video" ? item.video.poster.src : item.src}-${index}`}
-            className="relative aspect-[4/5] w-[70%] shrink-0 snap-start overflow-hidden rounded-lg sm:w-[40%] lg:w-[28%]"
+            className="relative aspect-[4/5] w-full shrink-0 snap-start overflow-hidden sm:w-[40%] sm:rounded-lg lg:w-[28%]"
           >
             {item.type === "video" ? (
               <AutoplayVideo
