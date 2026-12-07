@@ -77,7 +77,7 @@ export const SERVICE_PAGE_SHARED = {
     PHOTOS.warmOil.src,
     PHOTOS.signatureRestora.src,
     PHOTOS.handsAndWrists.src,
-    PHOTOS.careProducts.src,
+    PHOTOS.sportsRecovery.src,
     PHOTOS.robeAndSerum.src,
   ],
 } as const satisfies Pick<

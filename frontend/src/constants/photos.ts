@@ -12,43 +12,45 @@ import type { StillImage } from "@/types/image";
  * by `tests/constants/photos.test.ts`, which also fails if a file is in `public/images`
  * without an entry here.
  *
- * Replacing a photo: encode the new master to WebP, give it a NEW file name (the old name
- * stays in visitors' browser caches for 30 days), and update the entry's `src` and size.
- * See "Adding or replacing a photo" in documentation/architecture/frontend-architecture.md.
+ * Restora's own photographs are stored exactly as delivered (high-quality JPEG, no metadata
+ * beyond a colour profile): next/image re-encodes every photo for each screen anyway, so a
+ * second compression here would only lose detail. Visitors never download these files.
+ *
+ * Replacing a photo: give the new file a NEW name (the old name stays in visitors' browser
+ * caches for 30 days), and update the entry's `src` and size. See "Adding or replacing a
+ * photo" in documentation/architecture/frontend-architecture.md.
  */
 export const PHOTOS = {
   /** Folded Restora towel, the name embroidered in black. */
-  towel: { src: "/images/brand/restora-towel.webp", width: 2000, height: 1336 },
+  towel: { src: "/images/brand/restora-towel.jpg", width: 2000, height: 1336 },
 
   /** Forearm pressure along the upper back. */
-  deepTissue: { src: "/images/treatments/deep-tissue.webp", width: 2000, height: 1336 },
+  deepTissue: { src: "/images/treatments/deep-tissue.jpg", width: 2000, height: 1336 },
   /** Slow work across a client's shoulders, lying face up. */
   swedishRelaxation: {
-    src: "/images/treatments/swedish-relaxation.webp",
+    src: "/images/treatments/swedish-relaxation.jpg",
     width: 2000,
     height: 1336,
   },
   /** An assisted stretch, therapist seated behind the client. */
-  sportsRecovery: { src: "/images/treatments/sports-recovery.webp", width: 2000, height: 1336 },
+  sportsRecovery: { src: "/images/treatments/sports-recovery.jpg", width: 2000, height: 1336 },
   /** Both hands sweeping the length of the back. */
   signatureRestora: {
-    src: "/images/treatments/signature-restora.webp",
+    src: "/images/treatments/signature-restora.jpg",
     width: 2000,
     height: 1336,
   },
   /** Thumbs working into the sole of a foot. */
-  reflexology: { src: "/images/treatments/reflexology.webp", width: 2000, height: 1336 },
+  reflexology: { src: "/images/treatments/reflexology.jpg", width: 2000, height: 1336 },
   /** Lower legs and ankles held over a Restora towel. */
-  prenatal: { src: "/images/treatments/prenatal.webp", width: 2000, height: 1320 },
+  prenatal: { src: "/images/treatments/prenatal.jpg", width: 2000, height: 1320 },
 
   /** Fingertips at the temples and brow, face up. */
-  headAndFace: { src: "/images/details/head-and-face.webp", width: 2000, height: 1336 },
+  headAndFace: { src: "/images/details/head-and-face.jpg", width: 2000, height: 1336 },
   /** Both hands worked through, resting on a Restora towel. */
-  handsAndWrists: { src: "/images/details/hands-and-wrists.webp", width: 2000, height: 1336 },
+  handsAndWrists: { src: "/images/details/hands-and-wrists.jpg", width: 2000, height: 1336 },
   /** Massage oil poured into an open palm. */
   warmOil: { src: "/images/details/warm-oil.webp", width: 1290, height: 1219 },
-  /** Body care products grouped beside a rolled towel. */
-  careProducts: { src: "/images/details/care-products.webp", width: 1122, height: 1402 },
   /** A serum dropper held in a white robe. */
   robeAndSerum: { src: "/images/details/robe-and-serum.webp", width: 1076, height: 1462 },
 } as const satisfies Record<string, StillImage>;

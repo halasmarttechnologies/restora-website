@@ -10,19 +10,20 @@ import type { VideoAsset } from "@/types/video";
 
 /** Laptops and desktops. */
 const WIDE_SCREEN = "(min-width: 1024px)";
-/** Phones held upright: narrow and tall, where only the centre of a wide video is visible. */
-const TALL_SCREEN = "(max-width: 1023px) and (max-aspect-ratio: 3/5)";
+/** The mobile layout held upright: phones, and tablets in portrait. */
+const MOBILE_UPRIGHT = "(max-width: 1023px) and (orientation: portrait)";
 
 export const VIDEOS = {
   /**
-   * Home page hero. Wide screens get 1080p; upright phones a 9:16 centre crop (what they would
-   * see of the wide video anyway, at a fraction of the size); everything else 720p. Browsers
-   * that ignore `media` take the first file, so the safe 1080p one is listed first.
+   * Home page hero. Laptops and desktops get the wide 1080p video. Phones and tablets held
+   * upright get their own film, shot upright for the mobile layout: 1080 x 1920, 25 fps,
+   * 30 s at CRF 24 (about 1.8 Mbit/s, VMAF 91.8). Anything else (a phone on its side) gets the wide video
+   * at 720p. Browsers that ignore `media` take the first file, so 1080p is listed first.
    */
   hero: {
     sources: [
       { src: "/videos/hero/hero-1080p.mp4", media: WIDE_SCREEN },
-      { src: "/videos/hero/hero-portrait.mp4", media: TALL_SCREEN },
+      { src: "/videos/hero/hero-mobile.mp4", media: MOBILE_UPRIGHT },
       { src: "/videos/hero/hero-720p.mp4" },
     ],
     poster: {
@@ -31,10 +32,10 @@ export const VIDEOS = {
       height: 1080,
       variants: [
         {
-          media: TALL_SCREEN,
-          src: "/videos/hero/hero-poster-portrait.webp",
-          width: 608,
-          height: 1080,
+          media: MOBILE_UPRIGHT,
+          src: "/videos/hero/hero-poster-mobile.webp",
+          width: 1080,
+          height: 1920,
         },
       ],
     },

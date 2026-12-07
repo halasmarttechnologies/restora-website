@@ -10,7 +10,7 @@
 
 ```text
 frontend/
-├── public/            images/ (banners, brand-story, services/{icons,photos}), videos/{hero,gallery}
+├── public/            images/{brand,treatments,details,icons,social}, videos/{hero,gallery}, icons/
 ├── src/
 │   ├── app/           Root layout (html/body, metadata), global styles (design tokens)
 │   │   └── (site)/    Route group for public pages; does not appear in URLs
@@ -326,7 +326,8 @@ the viewport. On smaller screens the gutter shrinks to 12–24px.
   `brand-black/55` placeholder; with `video={VIDEOS.hero}` (a `VideoAsset`) it renders the
   shared `AutoplayVideo` (`eager`, decorative, `sizes="100vw"`) with its pause button in the
   bottom-right corner. A bottom scrim (brand black, 50% to transparent) keeps text legible over
-  footage.
+  footage. Laptops and desktops play the wide film; phones and tablets held upright play a
+  separate upright film (`hero-mobile.mp4`, with its own poster), and only that file downloads.
 
 ### Shared video (`components/autoplay-video/`)
 
@@ -345,8 +346,9 @@ a poster with optional crops (`variants`). Every video on the site is declared o
 | `video-toggle.tsx`        | The play / pause button                                                 |
 
 - **The poster appears at once.** It is the video's first frame, so the switch to the video is
-  seamless. It goes through the image optimiser (resized, AVIF / WebP) with the caller's
-  `sizes`; a `variants` crop (e.g. a tall one for phones) is chosen with `<source media>`, and
+  seamless. It goes through the image optimiser (resized, WebP at quality 95) with the
+  caller's `sizes`; a `variants` image (e.g. the hero's upright poster for phones) is chosen
+  with `<source media>`, and
   only the matching image downloads. `eager` (above the fold) loads it at high priority;
   otherwise it loads lazily. `preload` is not used: it would fetch the default crop on every
   screen.
@@ -465,8 +467,10 @@ a divided `<ul>` of native `<details>` items, so it needs no JavaScript.
 
 ### Favicon, app icons and link previews
 
-All generated from the supplied Restora logo and screenshot; declared in
-`src/config/metadata.ts` and used by the root layout and `app/manifest.ts`.
+The icons are the logo's lowercase "r" in brand off-white (`#F1F0ED`) on a brand-black
+(`#222222`) tile, in the brand typeface at regular weight (Arial, the brand stack's fallback,
+whose "r" matches Helvetica's). Declared in `src/config/metadata.ts` and used by the root
+layout and `app/manifest.ts`.
 
 | File (`public/`)                   | Size                  | Used for                                       |
 | ---------------------------------- | --------------------- | ---------------------------------------------- |
@@ -477,8 +481,12 @@ All generated from the supplied Restora logo and screenshot; declared in
 | `images/social/og-towel.jpg`       | 1200 × 630            | Link previews (`og:image`, `twitter:image`)    |
 | `images/social/og-coming-soon.jpg` | 1200 × 630            | Link previews while coming-soon mode is on     |
 
-- The tab icons keep the tile's rounded corners transparent; the smallest sizes get a light
-  sharpen so the drawing stays readable. All sizes are downscaled from the 1254px original.
+- Every size is drawn at 2048 px and scaled down, so edges stay smooth. The "r" is centred
+  optically (halfway between its ink box and its centre of mass, since the stem outweighs the
+  arm) and fills 60% of the tile's height on the tab icons, whose corners are rounded (22%)
+  and transparent. The Apple icon is an opaque square with the "r" at 52%; the maskable icon
+  keeps it at 46%, inside Android's safe circle. The 16-48 px sizes get a light sharpen
+  (unsharp mask, radius 0.5, 35%) so the stem stays crisp without a halo.
 - Link previews: `socialMetadata()` (`src/config/metadata.ts`) builds the `openGraph` and
   `twitter` (`summary_large_image`) tags. The root layout uses the full-site image; the
   coming-soon page uses its own image and the offer text, so shared links show it while that
@@ -510,20 +518,23 @@ declares, is over budget (450 KB a photo, 80 KB an icon), or if a file sits in
 `public/images/` that no entry points at.
 
 A stored photo is a **master**, not what a visitor downloads: `next/image` resizes and
-re-encodes it per screen (AVIF where the browser supports it, otherwise WebP;
-`images.formats` in `next.config.ts`). Photos are cropped with `object-cover`.
+re-encodes it per screen as **WebP at quality 95** (`images.formats` and `images.qualities` in
+`next.config.ts`; 95 is the only allowed quality, so every image gets it). Photos are cropped
+with `object-cover`.
+
+Why not AVIF, and why 95: `next/image` scales its `quality` by 50/80 for AVIF, so AVIF never
+gets above encoder quality 63, and Restora's dark, low-key photos lose skin, stubble and towel
+texture to it. Measured against the original photos at 1080 px (VMAF; 95+ is
+indistinguishable): AVIF at the default quality 75 scored 87-89, AVIF at its best 92-93, WebP
+90 93-94, **WebP 95 95-96**. WebP 95 costs about 60-90 KB for a 1080 px photo.
 
 #### Adding or replacing a photo
 
-1. Encode the master to WebP at the full width you have (2000px is ample here):
-
-   ```sh
-   WEBP="-c:v libwebp -quality 88 -compression_level 6 -preset photo"
-   ffmpeg -i source.jpg $WEBP public/images/treatments/<slug>.webp
-   ```
-
-   Quality 88 is visually lossless on these photographs and lands around 60-180 KB. Check a
-   dark, smooth area at 1:1 before dropping lower: banding shows there first.
+1. **Store the photographer's file as delivered** (a high-quality JPEG; about 2000 px wide is
+   ample). Do not re-compress it: the optimiser compresses it once for each screen, and every
+   extra pass loses detail (re-encoding these masters as WebP cost about 2 VMAF points). Check
+   it carries no location data first, since `public/` files are downloadable as they are; if
+   it does, strip the metadata without re-encoding.
 
 2. When **replacing** a photo, give the new file a new name. `public/images/*` is cached in
    visitors' browsers for 30 days (`next.config.ts`), so a reused name keeps showing the old
@@ -590,8 +601,10 @@ declared size is wrong, or if a file in `public/videos/` is not used.
 1. **Encode** with [FFmpeg](https://ffmpeg.org) (on Windows: `winget install
 Gyan.FFmpeg.Essentials`). H.264 plays everywhere with hardware decoding; `-an` drops the
    audio track (the video is always muted); `+faststart` lets playback begin before the whole
-   file has arrived. `-crf` sets quality: lower is better and bigger. 26–27 suits the hero
-   (drawn under text and a tint); the gallery uses 22, which measured VMAF 92.7–97.2 against the
+   file has arrived. `-crf` sets quality: lower is better and bigger. 26–27 suits the wide
+   hero (drawn under text and a tint); the mobile hero is 1080 x 1920 at 24 (720 px wide
+   measured 85–87 on a 1080 px phone screen, so it is not worth the saving); the gallery uses 22,
+   which measured VMAF 92.7–97.2 against the
    4K camera files (95+ is indistinguishable) at 0.7–1.2 Mbit/s. Camera footage in 10-bit
    4:2:2 is converted to the 8-bit 4:2:0 every browser plays by `-pix_fmt yuv420p`, and
    rotated upright automatically.
@@ -599,11 +612,13 @@ Gyan.FFmpeg.Essentials`). H.264 plays everywhere with hardware decoding; `-an` d
    ```sh
    H264="-c:v libx264 -preset veryslow -profile:v high -pix_fmt yuv420p -movflags +faststart -an"
 
-   # Wide (landscape) video, e.g. the hero: 1080p, 720p, and a 9:16 centre crop for phones.
+   # Wide (landscape) video, e.g. the hero on desktop: 1080p and 720p.
    # Use fps=25 if the source is 50/60 fps; slow motion doesn't need more.
    ffmpeg -i in.mp4 -vf "fps=25,scale=1920:-2:flags=lanczos" $H264 -crf 27 name-1080p.mp4
    ffmpeg -i in.mp4 -vf "fps=25,scale=1280:-2:flags=lanczos" $H264 -crf 26 name-720p.mp4
-   ffmpeg -i in.mp4 -vf "fps=25,crop=trunc(ih*9/32)*2:ih" $H264 -crf 26 name-portrait.mp4
+
+   # Upright film for the mobile hero: full phone resolution.
+   ffmpeg -i in.mp4 -map 0:v:0 -vf "fps=25,scale=1080:1920:flags=lanczos" $H264 -crf 24 name-mobile.mp4
 
    # Portrait clip, e.g. the gallery: one 720px-wide file, named after what it shows.
    ffmpeg -i in.mp4 -map 0:v:0 -vf "fps=25,scale=720:-2:flags=lanczos" $H264 -crf 22 name.mp4
@@ -613,13 +628,13 @@ Gyan.FFmpeg.Essentials`). H.264 plays everywhere with hardware decoding; `-an` d
    ```
 
 2. **Make the poster from the first frame** (the same frame the video opens on), at full
-   quality; the image optimiser resizes it per screen. For a wide video, also make the phone
-   crop:
+   quality; the image optimiser resizes it per screen. A video with its own phone film gets a
+   phone poster from that film's first frame:
 
    ```sh
-   WEBP="-frames:v 1 -c:v libwebp -quality 86"
+   WEBP="-frames:v 1 -c:v libwebp -quality 95"
    ffmpeg -i in.mp4 -vf "scale=1920:-2:flags=lanczos" $WEBP name-poster.webp
-   ffmpeg -i in.mp4 -vf "crop=trunc(ih*9/32)*2:ih" $WEBP name-poster-portrait.webp
+   ffmpeg -i in-upright.mp4 -vf "scale=1080:1920:flags=lanczos,format=yuv420p" $WEBP name-poster-mobile.webp
 
    # Portrait clip: same scale as its video.
    ffmpeg -i in.mp4 -vf "scale=720:-2:flags=lanczos,format=yuv420p" $WEBP name-poster.webp
@@ -628,9 +643,9 @@ Gyan.FFmpeg.Essentials`). H.264 plays everywhere with hardware decoding; `-an` d
 3. **Put the files in their own folder** in `public/videos/` (e.g. `public/videos/hero/`).
 4. **Declare the video in `src/constants/videos.ts`**: its `sources` (most specific first, the
    fallback without `media` last) and its `poster` with the real `width` / `height` (and
-   `variants` for the phone crop). Copy the hero entry for a wide video, a gallery entry for a
-   portrait clip. Only renditions of the same video carry a size suffix (`-1080p`, `-720p`,
-   `-portrait`); a single-file clip is just `name.mp4`.
+   `variants` for the phone poster). Copy the hero entry for a wide video, a gallery entry for
+   a portrait clip. Only renditions of the same video carry a suffix (`-1080p`, `-720p`,
+   `-mobile`); a single-file clip is just `name.mp4`.
 5. **Use it**: `video: VIDEOS.<name>` in the page's constants.
 6. **Always use new file names when replacing a video** (e.g. add `-v2`). Browsers keep video
    for 30 days and cache it in byte ranges; reusing a name can mix old and new pieces. Delete

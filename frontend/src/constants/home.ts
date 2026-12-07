@@ -142,7 +142,7 @@ export const HOME_BRAND_STORY: BrandStoryProps = {
         body: "Plant-based oils, refillable bottles and freshly laundered linens, chosen to be gentle on skin and on the planet.",
       },
     ],
-    imageSrc: PHOTOS.careProducts.src,
+    imageSrc: PHOTOS.prenatal.src,
   },
   milestone: {
     heading: "make time for you",

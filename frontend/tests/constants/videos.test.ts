@@ -74,3 +74,28 @@ describe("the video library", () => {
     expect(videoFiles().filter((url) => !used.has(url))).toEqual([]);
   });
 });
+
+describe("the home hero", () => {
+  const [desktop, mobile, fallback] = VIDEOS.hero.sources;
+
+  it("keeps the wide 1080p video on laptops and desktops", () => {
+    expect(desktop).toEqual({ src: "/videos/hero/hero-1080p.mp4", media: "(min-width: 1024px)" });
+  });
+
+  it("plays its own upright video on phones and tablets held upright", () => {
+    expect(mobile).toEqual({
+      src: "/videos/hero/hero-mobile.mp4",
+      media: "(max-width: 1023px) and (orientation: portrait)",
+    });
+  });
+
+  it("shows that video's first frame as the poster on the same screens", () => {
+    expect(VIDEOS.hero.poster.variants).toEqual([
+      expect.objectContaining({ media: mobile.media, src: "/videos/hero/hero-poster-mobile.webp" }),
+    ]);
+  });
+
+  it("falls back to the wide 720p video elsewhere, e.g. a phone on its side", () => {
+    expect(fallback).toEqual({ src: "/videos/hero/hero-720p.mp4" });
+  });
+});

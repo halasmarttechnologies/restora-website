@@ -85,6 +85,6 @@ export const ABOUT_CONTENT: AboutProps = {
       "fragrance-free on request",
     ],
     action: { label: "Book now", href: "/book" },
-    imageSrc: PHOTOS.careProducts.src,
+    imageSrc: PHOTOS.handsAndWrists.src,
   },
 };

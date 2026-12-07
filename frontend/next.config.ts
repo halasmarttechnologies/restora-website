@@ -67,8 +67,14 @@ const nextConfig: NextConfig = {
     },
   },
   images: {
-    // AVIF is ~20% smaller than WebP; browsers without AVIF support get WebP.
-    formats: ["image/avif", "image/webp"],
+    // WebP only, at quality 95. next/image caps AVIF at encoder quality 63 (it scales
+    // `quality` by 50/80), which smooths skin, stubble and towel texture in Restora's dark
+    // photos. WebP 95 measured VMAF 95-96 against the originals (indistinguishable); AVIF at
+    // its best, 92-93; the old default (AVIF at quality 75), 87-89.
+    formats: ["image/webp"],
+    // The only quality allowed, so every image is served at it: the default of 75 and any
+    // `quality` prop are rounded to the closest allowed value.
+    qualities: [95],
     // Resized images (`/_next/image`) stay cached for 30 days, not the default 4 hours.
     minimumCacheTTL: THIRTY_DAYS,
   },
