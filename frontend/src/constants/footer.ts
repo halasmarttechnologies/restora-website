@@ -18,7 +18,7 @@ export const FOOTER_CONTENT: FooterContent = {
       items: [
         { label: "Services", href: "/services" },
         { label: "Our story", href: "/about" },
-        { label: "Gift cards", href: "/gift-cards" },
+        { label: "Gift cards", href: "/contact" },
         { label: "Blogs", href: "/blogs" },
         { label: "Book a treatment", href: "/book" },
       ],

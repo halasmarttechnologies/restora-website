@@ -25,36 +25,9 @@ export const SWEDISH_RELAXATION_PAGE = createServicePage("swedish-relaxation", {
     },
   ],
   pairings: ["signature-restora", "reflexology"],
-  // SAMPLE REVIEWS for design preview only. Replace with real, verified reviews before launch:
-  // publishing invented reviews as genuine is illegal in many places.
-  reviews: [
-    {
-      author: "Sofia L.",
-      rating: 5,
-      date: "2026-11-02",
-      title: "Pure calm",
-      body: "I fell asleep halfway through and woke up feeling like I'd had a week off.",
-    },
-    {
-      author: "James T.",
-      rating: 5,
-      date: "2026-10-19",
-      title: "Perfect first massage",
-      body: "I was nervous about my first treatment, but it was gentle, unhurried and very relaxing.",
-    },
-    {
-      author: "Leila A.",
-      rating: 4,
-      date: "2026-10-03",
-      title: "Lovely and soothing",
-      body: "Beautiful room and warm oils. I would ask for slightly firmer pressure next time.",
-    },
-    {
-      author: "Chris B.",
-      rating: 5,
-      date: "2026-09-21",
-      title: "My monthly reset",
-      body: "I book this every month now. The best hour of my week.",
-    },
-  ],
+  // No reviews yet. Add real, verified customer reviews here as they come in
+  // ({ author, rating, date, title, body }); the page invites visitors to leave
+  // one while this list is empty. Never add invented reviews: publishing them as
+  // genuine is illegal in many places.
+  reviews: [],
 });

@@ -18,6 +18,9 @@ const request = (path: string, cookie?: string) =>
 describe("proxy (coming-soon mode)", () => {
   afterEach(() => vi.unstubAllEnvs());
 
+  /** The site is live; coming-soon mode only comes back with COMING_SOON=on. */
+  const comingSoonOn = () => vi.stubEnv("COMING_SOON", "on");
+
   it.each([
     "/_next/static/chunks/app.js",
     "/images/banners/x.webp",
@@ -33,7 +36,19 @@ describe("proxy (coming-soon mode)", () => {
     expect(unstable_doesMiddlewareMatch({ config, nextConfig, url })).toBe(true);
   });
 
+  it.each(["/", "/about", "/services/deep-tissue"])(
+    "serves the live site at %s, because the site has launched",
+    (path) => {
+      const response = proxy(request(path));
+
+      expect(isRewrite(response)).toBe(false);
+      expect(getRedirectUrl(response)).toBeNull();
+    },
+  );
+
   it("shows the coming-soon page at the home address", () => {
+    comingSoonOn();
+
     const response = proxy(request("/"));
 
     expect(isRewrite(response)).toBe(true);
@@ -41,18 +56,13 @@ describe("proxy (coming-soon mode)", () => {
   });
 
   it("sends every other page to the home address", () => {
+    comingSoonOn();
+
     expect(getRedirectUrl(proxy(request("/services/deep-tissue")))).toBe("https://restora.ae/");
   });
 
-  it("serves the real site when coming-soon mode is switched off", () => {
-    vi.stubEnv("COMING_SOON", "off");
-
-    const response = proxy(request("/about"));
-    expect(isRewrite(response)).toBe(false);
-    expect(getRedirectUrl(response)).toBeNull();
-  });
-
   it("starts a preview with the key: sets a private cookie and drops the key from the address", () => {
+    comingSoonOn();
     vi.stubEnv("PREVIEW_KEY", KEY);
 
     const response = proxy(request(`/about?preview=${KEY}`));
@@ -65,6 +75,7 @@ describe("proxy (coming-soon mode)", () => {
   });
 
   it("lets a previewing browser see the real pages", () => {
+    comingSoonOn();
     vi.stubEnv("PREVIEW_KEY", KEY);
 
     const response = proxy(request("/about", `restora_preview=${KEY}`));
@@ -73,6 +84,7 @@ describe("proxy (coming-soon mode)", () => {
   });
 
   it("ends the preview with preview=off", () => {
+    comingSoonOn();
     vi.stubEnv("PREVIEW_KEY", KEY);
 
     const response = proxy(request("/?preview=off", `restora_preview=${KEY}`));

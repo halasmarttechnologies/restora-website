@@ -61,12 +61,15 @@ describe("service links", () => {
   });
 });
 
-describe("sample reviews", () => {
-  it.each(PAGES)("gives %s several reviews", (_name, page) => {
+describe("reviews", () => {
+  it.each(PAGES)("publishes no invented reviews on %s, only real ones", (_name, page) => {
     renderPage(page());
 
     const reviews = screen.getByRole("region", { name: "reviews" });
-    expect(within(reviews).getAllByRole("article").length).toBeGreaterThanOrEqual(3);
+    expect(within(reviews).queryAllByRole("article")).toHaveLength(0);
+    expect(
+      within(reviews).getByRole("link", { name: /share your experience/i }),
+    ).toBeInTheDocument();
   });
 });
 

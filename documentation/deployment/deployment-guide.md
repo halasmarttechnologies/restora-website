@@ -56,23 +56,24 @@ Notes:
 
 ### Coming-soon mode ("Under Development")
 
-While the site is being finished, customers only see the coming-soon page (`/coming-soon`,
-shown at `/`): "Under Development", a countdown, and the grand-opening offer. Every other page
-redirects (307, temporary) to `/`. Images, videos, icons and the manifest are never affected.
+**The site has launched: the full website is live.** Coming-soon mode can be switched back on
+at any time, which shows only the coming-soon page (`/coming-soon`, shown at `/`): "Under
+Development", a countdown, and the grand-opening offer. Every other page then redirects (307,
+temporary) to `/`. Images, videos, icons and the manifest are never affected.
 
 | Variable      | Value                          | Effect                              |
 | ------------- | ------------------------------ | ----------------------------------- |
-| `COMING_SOON` | unset or `on` (default)        | Customers see the coming-soon page  |
-| `COMING_SOON` | `off`                          | The full website is live            |
+| `COMING_SOON` | unset or `off` (default)       | The full website is live            |
+| `COMING_SOON` | `on`                           | Customers see the coming-soon page  |
 | `PREVIEW_KEY` | long random secret (16+ chars) | Enables the owner's private preview |
 
 - **Preview the real site:** open `https://<site>/?preview=<PREVIEW_KEY>` once. A private,
   httpOnly cookie (30 days) shows the full site in that browser; the key is removed from the
   address. `/?preview=off` ends it. Without `PREVIEW_KEY`, previews are disabled.
-- **Launch:** in Vercel → Settings → Environment Variables, set `COMING_SOON` to `off` for
-  Production and redeploy.
-- **Shared links** show the coming-soon preview (`og-coming-soon.jpg` and the offer text in
-  `COMING_SOON_SHARE_DESCRIPTION`); after launch they show the full-site preview again.
+- **Back under development:** in Vercel → Settings → Environment Variables, set `COMING_SOON`
+  to `on` for Production and redeploy.
+- **Shared links** show the full-site preview. While coming-soon mode is on they show the
+  coming-soon preview instead (`og-coming-soon.jpg` and `COMING_SOON_SHARE_DESCRIPTION`).
 - **Edit the page:** copy, prices, hours and the countdown date (`launchAt`) are in
   `frontend/src/constants/coming-soon.ts`.
 - Implemented in `frontend/src/proxy.ts` (Next.js 16 Proxy, formerly Middleware) with the

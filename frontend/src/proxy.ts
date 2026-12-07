@@ -9,8 +9,8 @@ const THIRTY_DAYS = 60 * 60 * 24 * 30;
 /**
  * "Under development" gate, run before every page request.
  *
- * - Coming-soon mode is ON unless the `COMING_SOON` environment variable is `off` (set it in
- *   Vercel to launch; no code change needed).
+ * - The site is LIVE. Coming-soon mode is off unless the `COMING_SOON` environment variable
+ *   is `on` (set it in Vercel to put the site back under development; no code change needed).
  * - Customers see the coming-soon page at `/`; every other page redirects there.
  * - The owner previews the real site by visiting `/?preview=<PREVIEW_KEY>` once (a private,
  *   httpOnly cookie for 30 days) and stops with `/?preview=off`. `PREVIEW_KEY` is a secret set
@@ -19,7 +19,7 @@ const THIRTY_DAYS = 60 * 60 * 24 * 30;
 export function proxy(request: NextRequest) {
   const { nextUrl } = request;
   const decision = comingSoonDecision({
-    enabled: process.env.COMING_SOON !== "off",
+    enabled: process.env.COMING_SOON === "on",
     pathname: nextUrl.pathname,
     previewParam: nextUrl.searchParams.get("preview"),
     previewCookie: request.cookies.get(PREVIEW_COOKIE)?.value,

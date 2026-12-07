@@ -25,29 +25,9 @@ export const SPORTS_RECOVERY_PAGE = createServicePage("sports-recovery", {
     },
   ],
   pairings: ["deep-tissue", "reflexology"],
-  // SAMPLE REVIEWS for design preview only. Replace with real, verified reviews before launch:
-  // publishing invented reviews as genuine is illegal in many places.
-  reviews: [
-    {
-      author: "Marcus J.",
-      rating: 5,
-      date: "2026-10-30",
-      title: "Back to running in days",
-      body: "Targeted work on my IT band and hips after a marathon. Recovery was noticeably quicker.",
-    },
-    {
-      author: "Elena V.",
-      rating: 5,
-      date: "2026-10-16",
-      title: "Knows athletes",
-      body: "Great mix of deep work and stretching. My therapist understood exactly how I train.",
-    },
-    {
-      author: "Tom W.",
-      rating: 4,
-      date: "2026-10-01",
-      title: "Effective, not gentle",
-      body: "Pretty intense on the legs, as expected. Felt fantastic two days later.",
-    },
-  ],
+  // No reviews yet. Add real, verified customer reviews here as they come in
+  // ({ author, rating, date, title, body }); the page invites visitors to leave
+  // one while this list is empty. Never add invented reviews: publishing them as
+  // genuine is illegal in many places.
+  reviews: [],
 });

@@ -25,29 +25,9 @@ export const REFLEXOLOGY_PAGE = createServicePage("reflexology", {
     },
   ],
   pairings: ["swedish-relaxation", "prenatal"],
-  // SAMPLE REVIEWS for design preview only. Replace with real, verified reviews before launch:
-  // publishing invented reviews as genuine is illegal in many places.
-  reviews: [
-    {
-      author: "Mei C.",
-      rating: 5,
-      date: "2026-11-01",
-      title: "Surprisingly deep relaxation",
-      body: "I didn't expect a foot treatment to relax my whole body this much.",
-    },
-    {
-      author: "Robert G.",
-      rating: 4,
-      date: "2026-10-17",
-      title: "Calming and grounding",
-      body: "Firm pressure on the feet and hands. I slept really well that night.",
-    },
-    {
-      author: "Fatima Z.",
-      rating: 5,
-      date: "2026-10-04",
-      title: "Perfect with my prenatal massage",
-      body: "Added this to my prenatal session and it was the highlight. Easy to stay clothed and comfortable.",
-    },
-  ],
+  // No reviews yet. Add real, verified customer reviews here as they come in
+  // ({ author, rating, date, title, body }); the page invites visitors to leave
+  // one while this list is empty. Never add invented reviews: publishing them as
+  // genuine is illegal in many places.
+  reviews: [],
 });

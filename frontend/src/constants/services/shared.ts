@@ -64,7 +64,7 @@ export const SERVICE_PAGE_SHARED = {
   gift: {
     heading: "give the gift of rest",
     body: "Gift cards cover any treatment on our menu and arrive beautifully presented, ready to give or to send.",
-    action: { label: "Buy a gift card", href: "/gift-cards" },
+    action: { label: "Buy a gift card", href: "/contact" },
     imageSrc: "/images/brand-story/values.webp",
   },
   /**

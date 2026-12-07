@@ -50,7 +50,7 @@ export const HOME_EDITORIAL: EditorialProps = {
       heading: "the gift of rest",
       body: `Give someone an hour that is entirely their own. ${SITE_NAME} gift cards cover any treatment and arrive beautifully presented, ready to give or to send.`,
       imageSrc: "/images/services/photos/swedish-relaxation.webp",
-      action: { label: "Buy a gift card", href: "/gift-cards" },
+      action: { label: "Buy a gift card", href: "/contact" },
     },
     {
       heading: "your first visit",
