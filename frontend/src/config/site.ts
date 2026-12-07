@@ -1,3 +1,4 @@
+import { HOME_SEO } from "@/constants/seo";
 import { SITE_NAME } from "@/constants/site";
 
 const LOCAL_SITE_URL = "http://localhost:3000";
@@ -20,9 +21,18 @@ export function resolveSiteUrl(env: SiteUrlEnv): string {
 
 export const siteConfig = {
   name: SITE_NAME,
-  description: `${SITE_NAME} — luxury massage and wellness services.`,
+  description: HOME_SEO.description,
   url: resolveSiteUrl({
     NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL,
     VERCEL_PROJECT_PRODUCTION_URL: process.env.VERCEL_PROJECT_PRODUCTION_URL,
   }),
 } as const;
+
+/**
+ * Whether search engines may index this deployment. Vercel builds every branch and pull
+ * request as a "preview" with its own address; those copies must never compete with the real
+ * site in search results, so they ask not to be indexed (robots.txt, `X-Robots-Tag`).
+ */
+export function isIndexable(vercelEnv: string | undefined = process.env.VERCEL_ENV): boolean {
+  return vercelEnv !== "preview" && vercelEnv !== "development";
+}

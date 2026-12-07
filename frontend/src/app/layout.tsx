@@ -5,6 +5,8 @@ import { siteConfig } from "@/config/site";
 import { LANGUAGE } from "@/i18n";
 
 import "./globals.css";
+import { StructuredData } from "@/components/structured-data";
+import { businessGraph } from "@/lib/structured-data";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -12,6 +14,11 @@ export const metadata: Metadata = {
   title: { default: siteConfig.name, template: `%s | ${siteConfig.name}` },
   description: siteConfig.description,
   icons: iconsMetadata,
+  // Google Search Console ownership check: set GOOGLE_SITE_VERIFICATION in Vercel to the
+  // code Search Console gives for the "HTML tag" method (it is public, not a secret).
+  ...(process.env.GOOGLE_SITE_VERIFICATION && {
+    verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
+  }),
   // Link previews when the site is shared (image URLs become absolute via `metadataBase`).
   ...socialMetadata({ description: siteConfig.description, image: SOCIAL_PREVIEW }),
 };
@@ -28,7 +35,10 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang={LANGUAGE} className="antialiased">
-      <body>{children}</body>
+      <body>
+        <StructuredData data={businessGraph()} />
+        {children}
+      </body>
     </html>
   );
 }

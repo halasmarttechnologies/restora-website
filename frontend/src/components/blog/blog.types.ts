@@ -17,6 +17,8 @@ export interface BlogPost {
   readonly date: string;
   readonly readingMinutes: number;
   readonly imageSrc: string;
+  /** What the photo shows, for the post page and image search. */
+  readonly imageAlt?: string;
   readonly sections: readonly BlogSection[];
 }
 

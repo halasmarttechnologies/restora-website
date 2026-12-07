@@ -81,17 +81,83 @@ on/off switch and the private preview.
   every post at deploy time, `generateMetadata` uses the post's title and excerpt, and an
   unknown slug calls `notFound()` (404). **Adding a post = adding one entry to `posts.ts`.**
 
-### Booking (`/book`)
+### Booking (`/book`) and WhatsApp
 
-- `Book` in the navbar and "Book now" on service pages lead here. "Book now" is a GET form,
-  so it arrives as `/book?service=<slug>&duration=<minutes>`.
-- `components/booking/`: `BookingRequest` (Client Component) reads those values with
-  `useSearchParams`, validates them with `getBookingSelection` (`lib/booking.ts`: the service
-  must be on the menu and the length one it offers; anything else is ignored), shows
-  `BookingSummary` ("Your selection") and renders the shared `ContactForm` with the booking
-  reason preselected and the topic filled in (`initialValues`, `label`). The page wraps it in
-  `<Suspense>` so the rest stays pre-built.
-- Requests go through the contact form's Server Action (same validation and security).
+A booking ends as a WhatsApp message from the visitor to Restora (`WHATSAPP` in
+`constants/booking.ts`), written out in full. **Nothing is sent to or stored on our servers**:
+there is no endpoint to spam or attack, no personal data at rest and no API key. The visitor
+taps send in their own WhatsApp, and the team confirms there.
+
+1. **Service page** (`service-page/service-booking.tsx`, a GET form to `/book`): length (each
+   with its price per person; the usual price struck through while the offer runs), a row of
+   dates and a start time. "Book now" carries the choice in the link:
+   `/book?service=<slug>&duration=<min>&date=YYYY-MM-DD&time=HH:MM`.
+2. **`/book`** (`components/booking/`): `BookingRequest` reads the link (`useSearchParams`,
+   inside `<Suspense>` so the page stays pre-built) and checks every value against the menu
+   and the calendar (`getBookingSelection`): a tampered link can't pre-fill anything not on
+   offer. `BookingForm` shows treatment, length and people; date and time; then name,
+   emirate, address, therapist preference and notes; and `BookingQuote`, the live total.
+3. **Submit**: `validateBooking` checks it all again; if it passes, `bookingMessage` writes
+   the message, `whatsappLink` builds the `wa.me` link, and it opens in a new tab
+   (`noopener,noreferrer`). `BookingSent` then shows the reference (`RST-XXXXXX`), an "Open
+   WhatsApp" link (in case the tab was blocked) and "Change booking" (the form is hidden, not
+   removed, so what was typed is kept).
+
+| File (`lib/booking/`) | Role                                                                  |
+| --------------------- | --------------------------------------------------------------------- |
+| `schedule.ts`         | UAE time (UTC+4), start times, notice, the booking window, formatting |
+| `pricing.ts`          | `quote()`: offer or regular price per person, total and saving        |
+| `selection.ts`        | Reads and checks a `/book` link                                       |
+| `validate.ts`         | Checks the whole form; returns a typed `Booking` or field errors      |
+| `text.ts`             | Cleans typed text before it enters the message (see below)            |
+| `message.ts`          | The WhatsApp message, the `wa.me` link, the booking reference         |
+
+Rules live in **`constants/booking.ts`**: hours (every 30 min from 9 am to midnight), notice
+(2 hours), window (30 days), up to 4 people, the seven emirates, regular prices and `OFFER`.
+Set `OFFER.endsAt` to end the offer: the pages switch to regular prices by themselves (the
+structured data on the next deploy). A length with no listed price (45 min) is quoted by the
+team.
+
+Dates and times are worked out in the browser (`useNow`): pages are pre-built, so the server
+can't know "today". Before the clock is read, the date row shows a short loading line.
+
+**Security of the message.** Everything typed is cleaned (`cleanLine` / `cleanParagraph`):
+WhatsApp formatting marks (`*`, `_`, `~` and the backtick), control characters, zero-width
+characters and bidirectional overrides are removed, whitespace is collapsed and lengths are
+limited. So a visitor can't type a bold "_Quote:_ AED 1" that passes for one of the message's
+own lines, or hide or reverse text. The price always comes from the price list, never from
+the form.
+
+### Search (SEO)
+
+Every page is found by its own title and description, has one canonical address, previews as
+itself when shared, and tells search engines what it is about.
+
+- **Titles and descriptions**: `constants/seo.ts` (`HOME_SEO`, `PAGE_SEO`, `SERVICE_SEO`),
+  written for the searches each page should win ("deep tissue massage at home", "massage
+  UAE") and kept true to the page. Titles stay under 50 characters (the layout adds
+  " | Restora"), descriptions 50–165.
+- **`pageMetadata()`** (`config/metadata.ts`) gives every page its title, description,
+  canonical URL (`alternates.canonical`) and its own Open Graph / X preview (`og:url` is the
+  page; blog posts are shared as articles with their date). The canonical makes
+  `/book?service=…`, the `restora.ae` redirect and preview deployments all count as one page.
+- **`/sitemap.xml`** (`app/sitemap.ts`): every page, each treatment's and post's photo (image
+  search) and each post's date. **`/robots.txt`** (`app/robots.ts`) allows everything and
+  links the sitemap.
+- **Preview deployments stay out of search**: on Vercel previews `robots.txt` disallows
+  everything and every response carries `X-Robots-Tag: noindex, nofollow` (`isIndexable` in
+  `config/site.ts`, mirrored in `next.config.ts`). `/coming-soon` is `noindex` everywhere.
+- **Structured data** (JSON-LD, `lib/structured-data/`, rendered by `StructuredData`): the
+  business on every page (`HealthAndBeautyBusiness` serving the UAE: hours, phone, price
+  range); each treatment as a `Service` with its prices; the menu as an `ItemList`; posts as
+  `BlogPosting`; the FAQ as `FAQPage`; and breadcrumbs. Built from the same constants as the
+  pages, so they can't disagree. `serializeJsonLd` escapes `<`, `>` and `&`, so nothing in the
+  data can close its `<script>`. Check changes with Google's Rich Results Test.
+- **Photos as content**: treatment and post photos carry a description (`PHOTOS[…].alt`,
+  `imageAlt`), used on their own page and for image search; repeated or decorative uses keep
+  `alt=""`.
+- `tests/app/seo.test.ts` fails if a page lacks its canonical or preview, has a title or
+  description of the wrong length, or repeats another page's.
 
 ### Localization (`src/i18n/`)
 
@@ -139,7 +205,7 @@ src/
 └── components/service-page/          the layout, one file per section
     ├── service-page.tsx              composes the sections (order documented at the top)
     ├── service-page.types.ts         all prop and content types
-    ├── service-hero.tsx + booking-form.tsx
+    ├── service-hero.tsx + service-booking.tsx
     ├── service-specs.tsx · service-outcomes.tsx · service-steps.tsx
     ├── service-details.tsx · service-aftercare.tsx · service-pairings.tsx
     ├── service-gift.tsx · service-reviews.tsx + review-card.tsx + star-rating.tsx
@@ -150,7 +216,7 @@ Sections, top to bottom (mirroring the reference product page):
 
 1. `ServiceHero`: off-white card under the navbar (`data-light-page`, so the navbar is dark);
    photo left; white panel right with the name (`<h1>`), code, lengths, description and
-   `BookingForm`.
+   `ServiceBooking` (length, date and time; see Booking).
 2. `SocialGallery` ("felt by you"), the shared photo strip from the home page.
 3. Six `SplitRow`s, alternating sides: `ServiceSpecs` (tagline + `<dl>` table),
    `ServiceOutcomes` (three large words), `ServiceSteps` (client carousel, one step at a time),
@@ -160,9 +226,9 @@ Sections, top to bottom (mirroring the reference product page):
 5. `ServiceReviews`: average rating and review cards, or an invitation to share one when there
    are none. **Only add verified reviews**; none are included yet.
 
-`BookingForm` is a plain `GET` form (no JavaScript): it opens
-`/book?service=<slug>&duration=<minutes>`, ready for the booking page to read. Durations are
-radio inputs styled as pills (`has-[:checked]`).
+`ServiceBooking` is a `GET` form to `/book` (see Booking). Lengths and dates are radios styled
+as pills (`has-[:checked]`); without JavaScript the length still works, and dates are chosen
+on `/book`.
 
 `createServicePage(slug, content)` finds the menu entry by slug and throws if it (or any
 pairing) is missing, so a typo fails the build instead of shipping a broken page. It fills the

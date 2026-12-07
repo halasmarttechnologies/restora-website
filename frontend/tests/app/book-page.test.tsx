@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import BookPage, { metadata } from "@/app/(site)/book/page";
 import { WHATSAPP } from "@/constants/booking";
+import { PAGE_SEO } from "@/constants/seo";
 
 import { renderPage } from "./render-page";
 
@@ -56,7 +57,7 @@ describe("Book page", () => {
       within(main).getByRole("heading", { level: 1, name: "book a treatment" }),
     ).toBeInTheDocument();
     expect(within(main).getByRole("form", { name: "Book a treatment" })).toBeInTheDocument();
-    expect(metadata.title).toBe("Book");
+    expect(metadata.title).toBe(PAGE_SEO.book.title);
   });
 
   it("fills in the treatment, length, date and time chosen on a service page", () => {

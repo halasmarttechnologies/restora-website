@@ -7,6 +7,8 @@ import { COMING_SOON, COMING_SOON_SHARE_DESCRIPTION } from "@/constants/coming-s
 export const metadata: Metadata = {
   title: COMING_SOON.heading,
   description: COMING_SOON.brand.description,
+  // A temporary page: keep it out of search results.
+  robots: { index: false, follow: false },
   // Shared links (to `/` while coming-soon mode is on) preview this page.
   ...socialMetadata({ description: COMING_SOON_SHARE_DESCRIPTION, image: COMING_SOON_PREVIEW }),
 };

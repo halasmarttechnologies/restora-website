@@ -41,7 +41,7 @@ export function BlogArticle({ post, morePosts, action }: BlogArticleProps) {
         <div className="relative mx-auto mt-10 aspect-[16/9] max-w-4xl overflow-hidden rounded-lg">
           <Image
             src={post.imageSrc}
-            alt=""
+            alt={post.imageAlt ?? ""}
             fill
             sizes="(min-width: 1024px) 56rem, 100vw"
             loading="eager"

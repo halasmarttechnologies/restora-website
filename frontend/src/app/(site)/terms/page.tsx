@@ -3,12 +3,10 @@ import type { Metadata } from "next";
 import { ContentSections } from "@/components/content-sections";
 import { PagePanel } from "@/components/page-panel";
 import { TERMS_OF_SERVICE } from "@/constants/legal";
-import { SITE_NAME } from "@/constants/site";
+import { pageMetadata } from "@/config/metadata";
+import { PAGE_SEO } from "@/constants/seo";
 
-export const metadata: Metadata = {
-  title: "Terms",
-  description: `The terms for using the ${SITE_NAME} website and booking treatments.`,
-};
+export const metadata: Metadata = pageMetadata({ ...PAGE_SEO.terms, path: "/terms" });
 
 export default function TermsPage() {
   const { heading, intro, sections } = TERMS_OF_SERVICE;

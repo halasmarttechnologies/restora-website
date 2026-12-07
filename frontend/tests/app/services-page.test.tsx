@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import ServicesPage, { metadata } from "@/app/(site)/services/page";
 import { SERVICES } from "@/constants/services";
 import { SERVICES_MENU } from "@/constants/services-menu";
+import { PAGE_SEO } from "@/constants/seo";
 
 import { renderPage } from "./render-page";
 
@@ -23,7 +24,7 @@ describe("Services page", () => {
   });
 
   it("has its own title and description", () => {
-    expect(metadata.title).toBe("Services");
+    expect(metadata.title).toBe(PAGE_SEO.services.title);
     expect(metadata.description).toEqual(expect.any(String));
   });
 

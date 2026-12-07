@@ -8,7 +8,7 @@ import { VIDEOS } from "@/constants/videos";
 
 // Placeholder copy — to be replaced with approved brand copy.
 export const HOME_HERO: HeroProps = {
-  eyebrow: "Massage & Wellness",
+  eyebrow: "At-home massage across the UAE",
   heading: "Considered treatments for body and mind, delivered with quiet precision.",
   action: { label: "Discover services", href: "/services" },
   video: VIDEOS.hero,

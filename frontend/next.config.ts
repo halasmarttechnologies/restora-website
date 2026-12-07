@@ -94,7 +94,15 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     const mediaCache = [{ key: "Cache-Control", value: MEDIA_CACHE_CONTROL }];
+    // Preview deployments (every branch and pull request on Vercel) must stay out of search
+    // results, so they never compete with the real site. Same rule as `isIndexable` in
+    // src/config/site.ts (this file can't import it: it loads before the "@/" paths exist).
+    const preview =
+      process.env.VERCEL_ENV === "preview" || process.env.VERCEL_ENV === "development";
     return [
+      ...(preview
+        ? [{ source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] }]
+        : []),
       { source: "/:path*", headers: securityHeaders },
       { source: "/images/:path*", headers: mediaCache },
       { source: "/videos/:path*", headers: mediaCache },

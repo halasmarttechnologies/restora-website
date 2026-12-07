@@ -6,6 +6,7 @@ import BlogPostPage, {
   generateStaticParams,
 } from "@/app/(site)/blogs/[slug]/page";
 import BlogsPage, { metadata } from "@/app/(site)/blogs/page";
+import { PAGE_SEO } from "@/constants/seo";
 import { BLOG_POSTS } from "@/constants/blog";
 import { formatDate } from "@/i18n";
 
@@ -23,7 +24,7 @@ describe("Blogs page", () => {
     const main = screen.getByRole("main");
     expect(main).toContainElement(screen.getByRole("heading", { level: 1, name: "blogs" }));
     expect(main.querySelector("[data-light-page]")).not.toBeNull();
-    expect(metadata.title).toBe("Blogs");
+    expect(metadata.title).toBe(PAGE_SEO.blogs.title);
   });
 
   it("lists every post with its title, excerpt, date and a link to it", () => {

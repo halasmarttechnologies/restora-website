@@ -19,6 +19,7 @@ import SwedishRelaxationPage, {
   metadata as swedishRelaxation,
 } from "@/app/(site)/services/swedish-relaxation/page";
 import { FEATURED_SERVICES, SERVICES } from "@/constants/services";
+import { SERVICE_SEO } from "@/constants/seo";
 import { createServicePage } from "@/constants/services/create-service-page";
 
 import { renderPage } from "./render-page";
@@ -41,8 +42,11 @@ describe.each(PAGES)("%s page", (name, page, metadata) => {
     );
   });
 
-  it("uses the service name as its title", () => {
-    expect(metadata.title).toBe(name);
+  it("takes its search title from SERVICE_SEO", () => {
+    const slug = SERVICES.find((service) => service.name === name)!
+      .href.split("/")
+      .at(-1);
+    expect(metadata.title).toBe(SERVICE_SEO[slug as keyof typeof SERVICE_SEO].title);
     expect(metadata.description).toEqual(expect.any(String));
   });
 });

@@ -11,6 +11,8 @@ export interface Service {
   readonly href: string;
   /** Photo shown on cards, in menus and in the service page hero. */
   readonly imageSrc: string;
+  /** What the photo shows, for the service page and image search. */
+  readonly imageAlt?: string;
   /** Bookable lengths in minutes; the first is preselected when booking. */
   readonly durations: readonly number[]; /** Everyday words people search with (body parts, needs), beyond the name and description. */
   readonly keywords?: readonly string[];

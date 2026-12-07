@@ -144,6 +144,21 @@ Tests live in each workspace's `tests/` directory, mirroring `src/`.
 - `frontend/tests/constants/photos.test.ts`: every photo and icon is on disk at the size it
   declares and within its size budget, no file is listed twice, and no unused file sits in
   `public/images/`.
+- `frontend/tests/lib/booking/*.test.ts`: UAE time, start times, notice and the booking window
+  (`schedule`); offer and regular prices, groups, unlisted lengths, the offer's end
+  (`pricing`); link parsing that drops unknown or tampered values (`selection`); every field
+  rule and limit (`validate`); text cleaning against formatting, hidden and reversing
+  characters (`text`); the WhatsApp message, link and reference (`message`).
+- `frontend/tests/app/book-page.test.tsx`: the form pre-filled from a service page link, live
+  quote for groups, errors and focus on an incomplete booking, WhatsApp opened (new tab,
+  `noopener`) with the whole booking, the confirmation and "Change booking".
+- `frontend/tests/app/seo.test.ts`: every page's canonical, own preview, title and
+  description length, and that no two pages share a title or description.
+- `frontend/tests/app/sitemap.test.ts`: the sitemap lists every page once on the site's
+  domain (with treatment photos and post dates), leaves out /coming-soon; robots.txt; which
+  deployments may be indexed.
+- `frontend/tests/lib/structured-data.test.ts`: JSON-LD escaping, the business, treatments
+  and their prices, breadcrumbs, the menu, blog posts and the FAQ.
 - `frontend/tests/app/about-page.test.tsx`: About content inside `<main>`; page `title` and
   `description` metadata.
 - `frontend/tests/app/render-page.tsx` (helper): renders a page inside the site layout.

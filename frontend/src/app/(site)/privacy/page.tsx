@@ -3,12 +3,10 @@ import type { Metadata } from "next";
 import { ContentSections } from "@/components/content-sections";
 import { PagePanel } from "@/components/page-panel";
 import { PRIVACY_POLICY } from "@/constants/legal";
-import { SITE_NAME } from "@/constants/site";
+import { pageMetadata } from "@/config/metadata";
+import { PAGE_SEO } from "@/constants/seo";
 
-export const metadata: Metadata = {
-  title: "Privacy",
-  description: `How ${SITE_NAME} collects, uses and protects your personal information.`,
-};
+export const metadata: Metadata = pageMetadata({ ...PAGE_SEO.privacy, path: "/privacy" });
 
 export default function PrivacyPage() {
   const { heading, intro, sections } = PRIVACY_POLICY;

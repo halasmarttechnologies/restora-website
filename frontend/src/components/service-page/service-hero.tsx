@@ -27,7 +27,7 @@ export function ServiceHero({ slug, service, specs, included, reviews }: Service
         {/* The page's largest image: fetch it first instead of lazy-loading. */}
         <Image
           src={service.imageSrc}
-          alt=""
+          alt={service.imageAlt ?? ""}
           fill
           sizes="(min-width: 1024px) 60vw, 100vw"
           loading="eager"

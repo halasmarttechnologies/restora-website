@@ -17,15 +17,15 @@ export const FAQ_CONTENT: {
       items: [
         {
           title: "How do I book a treatment?",
-          body: "Choose a treatment from our menu and book online, or send us a message through the contact page and we'll arrange it for you.",
+          body: "Choose a treatment, pick a date and time, and add your details on our booking page. WhatsApp then opens with your booking written out: tap send, and our team confirms it there. You can also message us on WhatsApp at +971 55 968 5833.",
         },
         {
           title: "What is your cancellation policy?",
           body: "Please give us at least 24 hours' notice to cancel or reschedule. Late cancellations and missed appointments may be charged.",
         },
         {
-          title: "When should I arrive?",
-          body: "Please arrive a few minutes early so there is time for a short consultation and to settle in before your treatment begins.",
+          title: "Where does the treatment take place?",
+          body: "Wherever suits you, anywhere in the UAE: at home, at your hotel or at the office. Your therapist comes to you and starts with a short consultation before your treatment begins.",
         },
       ],
     },

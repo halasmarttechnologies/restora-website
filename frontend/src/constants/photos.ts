@@ -1,5 +1,10 @@
 import type { StillImage } from "@/types/image";
 
+/** A photograph and what it shows, for pages where the photo is content, not decoration. */
+export interface Photo extends StillImage {
+  readonly alt: string;
+}
+
 /**
  * Every photograph on the site, in one place, mirroring `public/images/`:
  *
@@ -22,38 +27,85 @@ import type { StillImage } from "@/types/image";
  */
 export const PHOTOS = {
   /** Folded Restora towel, the name embroidered in black. */
-  towel: { src: "/images/brand/restora-towel.jpg", width: 2000, height: 1336 },
+  towel: {
+    src: "/images/brand/restora-towel.jpg",
+    width: 2000,
+    height: 1336,
+    alt: "A folded Restora towel with the name embroidered in black",
+  },
 
   /** Forearm pressure along the upper back. */
-  deepTissue: { src: "/images/treatments/deep-tissue.jpg", width: 2000, height: 1336 },
+  deepTissue: {
+    src: "/images/treatments/deep-tissue.jpg",
+    width: 2000,
+    height: 1336,
+    alt: "A therapist working along a client's upper back with their forearm during a deep tissue massage",
+  },
   /** Slow work across a client's shoulders, lying face up. */
   swedishRelaxation: {
     src: "/images/treatments/swedish-relaxation.jpg",
     width: 2000,
     height: 1336,
+    alt: "A client lying face up as a therapist massages her shoulders during a Swedish massage",
   },
   /** An assisted stretch, therapist seated behind the client. */
-  sportsRecovery: { src: "/images/treatments/sports-recovery.jpg", width: 2000, height: 1336 },
+  sportsRecovery: {
+    src: "/images/treatments/sports-recovery.jpg",
+    width: 2000,
+    height: 1336,
+    alt: "A therapist guiding a client through an assisted stretch during a sports recovery massage",
+  },
   /** Both hands sweeping the length of the back. */
   signatureRestora: {
     src: "/images/treatments/signature-restora.jpg",
     width: 2000,
     height: 1336,
+    alt: "A therapist's hands sweeping the length of a client's back during a full body massage",
   },
   /** Thumbs working into the sole of a foot. */
-  reflexology: { src: "/images/treatments/reflexology.jpg", width: 2000, height: 1336 },
+  reflexology: {
+    src: "/images/treatments/reflexology.jpg",
+    width: 2000,
+    height: 1336,
+    alt: "A therapist's thumbs pressing into the sole of a foot during reflexology",
+  },
   /** Lower legs and ankles held over a Restora towel. */
-  prenatal: { src: "/images/treatments/prenatal.jpg", width: 2000, height: 1320 },
+  prenatal: {
+    src: "/images/treatments/prenatal.jpg",
+    width: 2000,
+    height: 1320,
+    alt: "A therapist holding a client's lower legs and ankles over a Restora towel",
+  },
 
   /** Fingertips at the temples and brow, face up. */
-  headAndFace: { src: "/images/details/head-and-face.jpg", width: 2000, height: 1336 },
+  headAndFace: {
+    src: "/images/details/head-and-face.jpg",
+    width: 2000,
+    height: 1336,
+    alt: "A therapist massaging a man's temples and brow as he lies face up",
+  },
   /** Both hands worked through, resting on a Restora towel. */
-  handsAndWrists: { src: "/images/details/hands-and-wrists.jpg", width: 2000, height: 1336 },
+  handsAndWrists: {
+    src: "/images/details/hands-and-wrists.jpg",
+    width: 2000,
+    height: 1336,
+    alt: "A therapist massaging a client's hands over a Restora towel",
+  },
   /** Massage oil poured into an open palm. */
-  warmOil: { src: "/images/details/warm-oil.webp", width: 1290, height: 1219 },
+  warmOil: {
+    src: "/images/details/warm-oil.webp",
+    width: 1290,
+    height: 1219,
+    alt: "Massage oil poured into an open palm",
+  },
   /** A serum dropper held in a white robe. */
-  robeAndSerum: { src: "/images/details/robe-and-serum.webp", width: 1076, height: 1462 },
-} as const satisfies Record<string, StillImage>;
+  robeAndSerum: {
+    src: "/images/details/robe-and-serum.webp",
+    width: 1076,
+    height: 1462,
+    alt: "A serum dropper held by a client in a white robe",
+  },
+} as const satisfies Record<string, Photo>;
 
 /**
  * Line-art treatment marks in brand black, drawn on white. Shown small and on their own

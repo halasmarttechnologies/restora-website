@@ -45,30 +45,75 @@ type PreviewImage = typeof SOCIAL_PREVIEW | typeof COMING_SOON_PREVIEW;
 /**
  * Link-preview tags (Open Graph and X) for a page. A page that sets its own `openGraph`
  * replaces the layout's entirely, so every page builds them here to keep them complete.
- * No `url` is set, so each shared page keeps its own address in the preview.
+ * `path` becomes `og:url`; the root layout leaves it out, so no page inherits the home page's.
  */
 export function socialMetadata({
+  title = SITE_NAME,
   description,
   image,
+  path,
+  article,
 }: {
+  readonly title?: string;
   readonly description: string;
   readonly image: PreviewImage;
+  readonly path?: string;
+  /** For a blog post: shared as an article, with its publication date. */
+  readonly article?: { readonly publishedTime: string };
 }): Pick<Metadata, "openGraph" | "twitter"> {
   return {
     openGraph: {
-      type: "website",
+      type: article ? "article" : "website",
       siteName: SITE_NAME,
-      title: SITE_NAME,
+      title,
       description,
       locale: LOCALE.replace("-", "_"),
       images: [image],
+      ...(path && { url: path }),
+      ...(article && { publishedTime: article.publishedTime }),
     },
     twitter: {
       card: "summary_large_image",
-      title: SITE_NAME,
+      title,
       description,
       images: [image],
     },
+  };
+}
+
+/**
+ * Everything a page needs for search and sharing: its title and description (see
+ * `constants/seo.ts`), its canonical address, and a link preview of its own. `path` is the
+ * page's address ("/services/deep-tissue"); `metadataBase` makes it absolute.
+ *
+ * The canonical address tells search engines which URL to index, so `/book?service=…`, the
+ * `restora.ae` redirect and preview deployments all count as this one page.
+ */
+export function pageMetadata({
+  title,
+  description,
+  path,
+  absoluteTitle = false,
+  article,
+}: {
+  readonly title: string;
+  readonly description: string;
+  readonly path: string;
+  /** Use `title` as is, without the layout's " | Restora" (the home page). */
+  readonly absoluteTitle?: boolean;
+  readonly article?: { readonly publishedTime: string };
+}): Metadata {
+  return {
+    title: absoluteTitle ? { absolute: title } : title,
+    description,
+    alternates: { canonical: path },
+    ...socialMetadata({
+      title: absoluteTitle ? title : `${title} | ${SITE_NAME}`,
+      description,
+      image: SOCIAL_PREVIEW,
+      path,
+      ...(article && { article }),
+    }),
   };
 }
 

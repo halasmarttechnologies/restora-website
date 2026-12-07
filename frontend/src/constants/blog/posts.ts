@@ -16,6 +16,7 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     date: "2026-11-20",
     readingMinutes: 4,
     imageSrc: PHOTOS.swedishRelaxation.src,
+    imageAlt: PHOTOS.swedishRelaxation.alt,
     sections: [
       {
         paragraphs: [
@@ -51,6 +52,7 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     date: "2026-11-06",
     readingMinutes: 3,
     imageSrc: PHOTOS.deepTissue.src,
+    imageAlt: PHOTOS.deepTissue.alt,
     sections: [
       {
         heading: "Choose Swedish Relaxation if…",
@@ -81,6 +83,7 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     date: "2026-10-23",
     readingMinutes: 5,
     imageSrc: PHOTOS.sportsRecovery.src,
+    imageAlt: PHOTOS.sportsRecovery.alt,
     sections: [
       {
         heading: "1. Drink water",
@@ -115,6 +118,7 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     date: "2026-10-09",
     readingMinutes: 4,
     imageSrc: PHOTOS.prenatal.src,
+    imageAlt: PHOTOS.prenatal.alt,
     sections: [
       {
         heading: "When to book",

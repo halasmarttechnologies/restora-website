@@ -10,6 +10,7 @@ import PrivacyPage, { metadata as privacyMeta } from "@/app/(site)/privacy/page"
 import TermsPage, { metadata as termsMeta } from "@/app/(site)/terms/page";
 import { ACCESSIBILITY_STATEMENT } from "@/constants/accessibility";
 import { FAQ_CONTENT } from "@/constants/faq";
+import { PAGE_SEO } from "@/constants/seo";
 
 import { renderPage } from "./render-page";
 
@@ -31,7 +32,7 @@ describe.each(PAGES)("%s page", (title, page, metadata, heading) => {
   });
 
   it("has its own title and description", () => {
-    expect(metadata.title).toBe(title);
+    expect(metadata.title).toBe(PAGE_SEO[title.toLowerCase() as keyof typeof PAGE_SEO].title);
     expect(metadata.description).toEqual(expect.any(String));
   });
 

@@ -1,10 +1,16 @@
+import type { Metadata } from "next";
+
 import { BrandStory } from "@/components/brand-story";
 import { Editorial } from "@/components/editorial";
 import { FeatureBanner } from "@/components/feature-banner";
 import { FeaturedServices } from "@/components/featured-services";
 import { Hero } from "@/components/hero";
+import { pageMetadata } from "@/config/metadata";
 import { HOME_BRAND_STORY, HOME_EDITORIAL, HOME_FEATURE_BANNER, HOME_HERO } from "@/constants/home";
+import { HOME_SEO } from "@/constants/seo";
 import { FEATURED_SERVICES } from "@/constants/services";
+
+export const metadata: Metadata = pageMetadata({ ...HOME_SEO, path: "/", absoluteTitle: true });
 
 export default function Home() {
   return (

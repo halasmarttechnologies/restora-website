@@ -2,13 +2,18 @@ import type { Metadata } from "next";
 
 import { About } from "@/components/about";
 import { ABOUT_CONTENT } from "@/constants/about";
-import { SITE_NAME } from "@/constants/site";
+import { pageMetadata } from "@/config/metadata";
+import { PAGE_SEO } from "@/constants/seo";
+import { StructuredData } from "@/components/structured-data";
+import { HOME_CRUMB, pageGraph } from "@/lib/structured-data";
 
-export const metadata: Metadata = {
-  title: "About",
-  description: `The philosophy behind ${SITE_NAME}: considered massage and wellness treatments, tailored to you.`,
-};
+export const metadata: Metadata = pageMetadata({ ...PAGE_SEO.about, path: "/about" });
 
 export default function AboutPage() {
-  return <About {...ABOUT_CONTENT} />;
+  return (
+    <>
+      <StructuredData data={pageGraph([HOME_CRUMB, { name: "About", path: "/about" }])} />
+      <About {...ABOUT_CONTENT} />
+    </>
+  );
 }

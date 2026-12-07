@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
 
 import nextConfig from "../../next.config";
 
@@ -76,4 +76,28 @@ describe("next.config caching for repeat visits", () => {
       expect(value).toContain("stale-while-revalidate");
     },
   );
+});
+
+describe("next.config search indexing", () => {
+  const original = process.env.VERCEL_ENV;
+  const robotsHeader = async () =>
+    ((await nextConfig.headers?.()) ?? [])
+      .flatMap(({ headers }) => headers)
+      .find(({ key }) => key === "X-Robots-Tag");
+
+  afterEach(() => {
+    process.env.VERCEL_ENV = original;
+  });
+
+  it("asks search engines not to index preview deployments", async () => {
+    process.env.VERCEL_ENV = "preview";
+
+    expect(await robotsHeader()).toEqual({ key: "X-Robots-Tag", value: "noindex, nofollow" });
+  });
+
+  it("lets the production site be indexed", async () => {
+    process.env.VERCEL_ENV = "production";
+
+    expect(await robotsHeader()).toBeUndefined();
+  });
 });

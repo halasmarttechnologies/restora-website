@@ -3,12 +3,13 @@ import type { Metadata } from "next";
 import { ContentSections } from "@/components/content-sections";
 import { PagePanel } from "@/components/page-panel";
 import { ACCESSIBILITY_STATEMENT } from "@/constants/accessibility";
-import { SITE_NAME } from "@/constants/site";
+import { pageMetadata } from "@/config/metadata";
+import { PAGE_SEO } from "@/constants/seo";
 
-export const metadata: Metadata = {
-  title: "Accessibility",
-  description: `${SITE_NAME}'s accessibility statement: our standard, what we have done and how to get help.`,
-};
+export const metadata: Metadata = pageMetadata({
+  ...PAGE_SEO.accessibility,
+  path: "/accessibility",
+});
 
 export default function AccessibilityPage() {
   const { heading, intro, sections } = ACCESSIBILITY_STATEMENT;
