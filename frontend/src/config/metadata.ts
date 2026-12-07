@@ -4,7 +4,7 @@ import { SITE_NAME } from "@/constants/site";
 import { LOCALE } from "@/i18n";
 
 /**
- * Browser and app icons, all generated from the Restora logo and stored in `public/icons/`.
+ * Browser and app icons: the logo's "r" on a brand-black tile, stored in `public/icons/`.
  * To change them, replace the files keeping the same names and sizes.
  */
 export const SITE_ICONS = {

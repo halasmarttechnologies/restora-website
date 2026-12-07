@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
 import { Footer } from "@/components/footer";
@@ -13,7 +13,11 @@ function renderFooter() {
   return screen.getByRole("contentinfo");
 }
 
-/** The Server Action resolves asynchronously; allow for a busy machine running the whole suite. */
+/**
+ * The Server Action resolves asynchronously; allow for a busy machine running the whole suite.
+ * The status region is always on the page (empty until there is a result), so wait for its
+ * text rather than for the element.
+ */
 const ASYNC_RESULT = { timeout: 3000 };
 
 describe("Footer", () => {
@@ -68,8 +72,9 @@ describe("Footer", () => {
 
       submit(footer, "jane@example.com");
 
-      expect(await within(footer).findByRole("status", {}, ASYNC_RESULT)).toHaveTextContent(
-        /on the list/i,
+      await waitFor(
+        () => expect(within(footer).getByRole("status")).toHaveTextContent(/on the list/i),
+        ASYNC_RESULT,
       );
     });
 
@@ -78,8 +83,9 @@ describe("Footer", () => {
 
       submit(footer, "not-an-email");
 
-      expect(await within(footer).findByRole("status", {}, ASYNC_RESULT)).toHaveTextContent(
-        /valid email/i,
+      await waitFor(
+        () => expect(within(footer).getByRole("status")).toHaveTextContent(/valid email/i),
+        ASYNC_RESULT,
       );
     });
   });
