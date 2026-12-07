@@ -11,8 +11,8 @@ export function HeroMedia({ video }: HeroMediaProps) {
     <>
       {video ? (
         <AutoplayVideo
-          src={video.src}
-          posterSrc={video.posterSrc}
+          video={video}
+          sizes="100vw"
           eager
           className="absolute inset-0 -z-10 size-full object-cover"
           controlClassName="absolute right-5 bottom-6 sm:right-[30px] sm:bottom-[30px]"

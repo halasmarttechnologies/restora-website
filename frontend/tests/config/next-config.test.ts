@@ -60,6 +60,10 @@ describe("next.config caching for repeat visits", () => {
     expect(nextConfig.images?.minimumCacheTTL).toBeGreaterThanOrEqual(THIRTY_DAYS);
   });
 
+  it("serves AVIF where supported, with WebP as the fallback", () => {
+    expect(nextConfig.images?.formats).toEqual(["image/avif", "image/webp"]);
+  });
+
   it.each(["/images/:path*", "/videos/:path*"])(
     "lets browsers keep %s for 30 days and refresh them in the background",
     async (source) => {

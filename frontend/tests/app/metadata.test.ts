@@ -73,7 +73,7 @@ describe("favicon and app icons", () => {
 });
 
 describe("link previews", () => {
-  const PREVIEW = "/images/social/og-image.jpg";
+  const PREVIEW = "/images/social/og-towel.jpg";
 
   it("shares a 1200×630 preview image with a description", () => {
     const images = asArray(metadata.openGraph?.images) as {

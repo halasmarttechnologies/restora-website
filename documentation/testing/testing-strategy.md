@@ -134,7 +134,15 @@ Tests live in each workspace's `tests/` directory, mirroring `src/`.
 - `frontend/tests/app/site-layout.test.tsx`: announcement bar rendered, page content inside
   `<main>`, navbar and footer outside it.
 - `frontend/tests/app/page.test.tsx`: home hero and every home section inside `<main>`; the
-  gallery opens with the men's video, then photos, then the women's video.
+  gallery alternates videos and photos, opening and closing on a video, and shows every
+  gallery video exactly once.
+- `frontend/tests/constants/videos.test.ts`: every video ends with a fallback file; each file
+  starts playing before it has fully downloaded (`moov` before `mdat`), runs at most 60 s and
+  averages under 2 Mbit/s; posters are the size they declare; no unused file in
+  `public/videos/`.
+- `frontend/tests/constants/photos.test.ts`: every photo and icon is on disk at the size it
+  declares and within its size budget, no file is listed twice, and no unused file sits in
+  `public/images/`.
 - `frontend/tests/app/about-page.test.tsx`: About content inside `<main>`; page `title` and
   `description` metadata.
 - `frontend/tests/app/render-page.tsx` (helper): renders a page inside the site layout.

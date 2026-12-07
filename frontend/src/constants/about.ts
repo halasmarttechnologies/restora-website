@@ -1,13 +1,14 @@
 import type { AboutProps } from "@/components/about";
+import { PHOTOS } from "@/constants/photos";
 import { FEATURED_SERVICES } from "@/constants/services";
 import { SITE_NAME } from "@/constants/site";
 
-/** Placeholder copy; photos reuse existing site images. */
+/** Placeholder copy; photographs come from the shared library in `constants/photos.ts`. */
 export const ABOUT_CONTENT: AboutProps = {
   hero: {
     heading: `Welcome to the WORLD of ${SITE_NAME.toLowerCase()}.`,
     action: { label: "Come in", href: "/book" },
-    imageSrc: "/images/banners/signature-ritual.webp",
+    imageSrc: PHOTOS.headAndFace.src,
   },
   founderNote: {
     heading: "A note from our founders",
@@ -20,12 +21,12 @@ export const ABOUT_CONTENT: AboutProps = {
     action: { label: "The menu", href: "/services" },
     // Same services as the cards below, so names and links stay in sync.
     links: FEATURED_SERVICES.map(({ name, href }) => ({ label: name, href })),
-    imageSrc: "/images/services/photos/swedish-relaxation.webp",
+    imageSrc: PHOTOS.swedishRelaxation.src,
   },
   services: FEATURED_SERVICES,
   statement: {
     heading: "CALM, considered, RESTORATIVE.",
-    imageSrc: "/images/services/photos/post-recovery.webp",
+    imageSrc: PHOTOS.deepTissue.src,
   },
   philosophy: {
     heading: "our philosophy",
@@ -44,7 +45,7 @@ export const ABOUT_CONTENT: AboutProps = {
         body: "Plant-based oils, refillable bottles and linens laundered at low temperatures: gentle on skin and on the planet.",
       },
     ],
-    imageSrc: "/images/brand-story/milestone.webp",
+    imageSrc: PHOTOS.towel.src,
   },
   techniques: {
     heading: "time-honoured techniques",
@@ -53,24 +54,24 @@ export const ABOUT_CONTENT: AboutProps = {
       {
         name: "Warm oils",
         description: "Gently heated plant oils that help muscles soften and skin stay nourished.",
-        imageSrc: "/images/services/photos/deep-tissue.webp",
+        imageSrc: PHOTOS.warmOil.src,
       },
       {
         name: "Long strokes",
         description: "Flowing, rhythmic movements that ease tension and calm the nervous system.",
-        imageSrc: "/images/services/photos/post-recovery.webp",
+        imageSrc: PHOTOS.signatureRestora.src,
       },
       {
         name: "Pressure points",
         description:
           "Slow, focused pressure on knots and trigger points to release deep tightness.",
-        imageSrc: "/images/services/photos/swedish-relaxation.webp",
+        imageSrc: PHOTOS.reflexology.src,
       },
       {
         name: "Mindful rest",
         description:
           "Unhurried time to breathe and settle, so the benefits last beyond the session.",
-        imageSrc: "/images/banners/signature-ritual.webp",
+        imageSrc: PHOTOS.robeAndSerum.src,
       },
     ],
   },
@@ -84,6 +85,6 @@ export const ABOUT_CONTENT: AboutProps = {
       "fragrance-free on request",
     ],
     action: { label: "Book now", href: "/book" },
-    imageSrc: "/images/brand-story/values.webp",
+    imageSrc: PHOTOS.careProducts.src,
   },
 };

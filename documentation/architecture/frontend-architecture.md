@@ -323,24 +323,46 @@ the viewport. On smaller screens the gutter shrinks to 12–24px.
   outlined pill link, anchored bottom-left with 30px insets. Content comes from props, supplied
   by `constants/home.ts`.
 - `HeroMedia`: the background layer. With no `video` prop it renders a neutral
-  `brand-black/55` placeholder; with `video={{ src, posterSrc }}` it renders the shared
-  `AutoplayVideo` (`eager`, decorative) with its pause button in the bottom-right corner.
-  A bottom scrim (brand black, 50% to transparent) keeps text legible over footage.
+  `brand-black/55` placeholder; with `video={VIDEOS.hero}` (a `VideoAsset`) it renders the
+  shared `AutoplayVideo` (`eager`, decorative, `sizes="100vw"`) with its pause button in the
+  bottom-right corner. A bottom scrim (brand black, 50% to transparent) keeps text legible over
+  footage.
 
 ### Shared video (`components/autoplay-video/`)
 
-`AutoplayVideo` is used by the hero and by the photo strip's video tiles:
+`AutoplayVideo` is used by the hero and by the photo strip's video tiles. It takes a
+`VideoAsset` (`src/types/video.ts`): the encoded files, each with an optional `media` query, and
+a poster with optional crops (`variants`). Every video on the site is declared once, in
+`src/constants/videos.ts` (`VIDEOS`).
 
-- muted, looping, inline; `eager` (hero) starts downloading and playing at once, otherwise the
-  video loads lazily (`preload="metadata"`) and plays only while 25% or more is on screen
-  (`IntersectionObserver`), pausing again when scrolled away;
-- resumes when the tab becomes visible again (browsers can pause muted video in background tabs
-  and not resume it); a rejected `play()` is ignored and the first frame stays;
-- does not start by itself when the visitor prefers reduced motion;
-- `VideoToggle` (`video-toggle.tsx`) is a play / pause button (WCAG 2.2.2); once the visitor
-  pauses, the video stays paused;
-- without a poster, `src#t=0.1` makes the browser show the first frame instead of a blank box;
-- with `label` it is announced (`aria-label`); without one it is decorative (`aria-hidden`).
+| File                      | Role                                                                    |
+| ------------------------- | ----------------------------------------------------------------------- |
+| `autoplay-video.tsx`      | Composes the poster, the `<video>` and its button (server component)    |
+| `video-poster.tsx`        | The opening frame as an optimised `<picture>` (`getImageProps`)         |
+| `video-player.tsx`        | The `<video>` with one `<source>` per file, and the play / pause button |
+| `use-autoplay.ts`         | When to play and pause (on screen, tab visible, visitor's choice)       |
+| `playback-preferences.ts` | `mayAutoplay()`: no autoplay for reduced motion or Data Saver           |
+| `video-toggle.tsx`        | The play / pause button                                                 |
+
+- **The poster appears at once.** It is the video's first frame, so the switch to the video is
+  seamless. It goes through the image optimiser (resized, AVIF / WebP) with the caller's
+  `sizes`; a `variants` crop (e.g. a tall one for phones) is chosen with `<source media>`, and
+  only the matching image downloads. `eager` (above the fold) loads it at high priority;
+  otherwise it loads lazily. `preload` is not used: it would fetch the default crop on every
+  screen.
+- **The video downloads nothing until it plays** (`preload="none"`, no `autoplay` attribute).
+  It plays while 25% or more is on screen and the tab is visible (`IntersectionObserver`,
+  `visibilitychange`), and pauses when scrolled away. The browser then fetches the **first**
+  `<source>` whose `media` matches, so only one file per visitor is downloaded.
+- **Reduced motion or Data Saver:** no autoplay, so those visitors see the poster and download no
+  video at all. The button still lets them play it.
+- `VideoToggle` is a play / pause button (WCAG 2.2.2); once the visitor pauses, the video stays
+  paused. A rejected `play()` (e.g. iOS Low Power Mode) is ignored and the poster stays.
+- With `label` the video is announced (`aria-label`); without one it is decorative
+  (`aria-hidden`). The poster is always decorative (`alt=""`).
+- `className` is applied to both the poster and the video (e.g. `absolute inset-0 size-full
+object-cover`); the poster comes first in the DOM, so the video paints over it once it has a
+  frame (until then a `<video>` with no poster is transparent).
 
 - First screen: `page.tsx` gives the hero a minimum height of the viewport minus the
   announcement bar and page padding, so the hero still fills the screen with sections below it.
@@ -354,14 +376,14 @@ the viewport. On smaller screens the gutter shrinks to 12–24px.
   - Hover / keyboard focus: the icon fades and shrinks out, the service photo (`imageSrc`)
     fades in behind a brand-black scrim, and the text turns white. Transitions are disabled
     under `prefers-reduced-motion`.
-  - Icons live in `public/images/services/icons/` as transparent WebP in brand black
+  - Icons are `ICONS` in `constants/photos.ts` (`public/images/icons/`), transparent WebP in brand black
     (`#222222`). Source artwork on a coloured background is converted by mapping darkness to
     alpha and cropping to the artwork, so it sits cleanly on any brand surface.
 - `FeatureBanner` (`<section>` labelled by its `<h2>`): full-width rounded photo card with a
   centred lowercase headline, short copy and a `PillLink`. Content from `HOME_FEATURE_BANNER`
-  in `constants/home.ts`; photo in `public/images/banners/`. Desktop ratio 21:10 (1800×857 at
-  1900px), 16:9 from 640px, at least 520px tall on phones (cropped towards the left so the
-  face stays in frame). A 30% brand-black tint keeps the white text legible.
+  in `constants/home.ts`; photo from `PHOTOS`. Desktop ratio 21:10 (1800×857 at
+  1900px), 16:9 from 640px, at least 520px tall on phones (`object-[30%_center]`, cropped
+  towards the left of the photo). A 30% brand-black tint keeps the white text legible.
 - `Editorial`: a stack of rows, each a photo square beside an off-white panel square
   (shared `SplitRow`, its own `<section>` labelled by the panel's `<h2>`). Desktop: two columns, 36px
   gap, photo side alternating start / end / start. Phones: photo first, then the panel. Content
@@ -373,8 +395,8 @@ the viewport. On smaller screens the gutter shrinks to 12–24px.
     reduced motion). Its row heading is visually hidden.
   - Other rows: `StoryPanel` with a lowercase headline, short copy and a dark `PillLink`,
     anchored to the bottom of the panel.
-- `BrandStory`: three blocks from `HOME_BRAND_STORY` in `constants/home.ts`; images in
-  `public/images/` (see Images below).
+- `BrandStory`: three blocks from `HOME_BRAND_STORY` in `constants/home.ts`; photographs
+  from `PHOTOS` (see Images below).
   - `SocialGallery` (Client Component): off-white panel with a lowercase heading, a dark
     "Find us on social" `PillLink`, and a horizontally scrolling photo strip (snap points,
     hidden scrollbar, ~3.5 photos visible on desktop). Below it, a thin progress line and left
@@ -452,7 +474,7 @@ All generated from the supplied Restora logo and screenshot; declared in
 | `icons/icon-192.png`, `-512`       | 192, 512              | Bookmarks, search results, Android             |
 | `icons/apple-touch-icon.png`       | 180, opaque square    | iPhone / iPad home screen (iOS rounds corners) |
 | `icons/icon-maskable-512.png`      | 512, safe-zone art    | Android adaptive icons (manifest, `maskable`)  |
-| `images/social/og-image.jpg`       | 1200 × 630            | Link previews (`og:image`, `twitter:image`)    |
+| `images/social/og-towel.jpg`       | 1200 × 630            | Link previews (`og:image`, `twitter:image`)    |
 | `images/social/og-coming-soon.jpg` | 1200 × 630            | Link previews while coming-soon mode is on     |
 
 - The tab icons keep the tile's rounded corners transparent; the smallest sizes get a light
@@ -469,28 +491,73 @@ All generated from the supplied Restora logo and screenshot; declared in
 
 ### Images
 
-Each photo is stored **once** and referenced by path from `src/constants/*`. Reusing one URL
-means the browser downloads a photo once even when several sections show it.
+Every photograph is declared once in `src/constants/photos.ts` as `PHOTOS`, and every
+line-art treatment mark in the same file as `ICONS`. Pages reference an entry
+(`PHOTOS.deepTissue.src`), never a path, so one edit there changes a picture everywhere it
+appears, and the browser downloads it once even when several sections show it. The files
+under `public/images/` are laid out to match:
 
-- Service icons: `public/images/services/icons/<slug>.webp`
-- Service photos: `public/images/services/photos/` (`deep-tissue`, `swedish-relaxation`,
-  `post-recovery`)
-- Banner: `public/images/banners/signature-ritual.webp`
-- Brand story: `public/images/brand-story/` (`values.webp`, `milestone.webp`)
+| Folder        | Holds                                                      |
+| ------------- | ---------------------------------------------------------- |
+| `brand/`      | signature detail shots, e.g. the embroidered Restora towel |
+| `treatments/` | one photograph per treatment, named after its slug         |
+| `details/`    | close-ups used by editorial rows, banners and the gallery  |
+| `icons/`      | line-art treatment marks in brand black on white           |
+| `social/`     | 1200 x 630 link-preview images (see Link previews above)   |
 
-Until dedicated shots are supplied, several sections reuse these photos (the gallery, the
-editorial rows, the About page, and Sports Recovery, Prenatal, Signature Restora and
-Reflexology in the services menu). To give something its own photo, add a new file (e.g.
-`public/images/services/photos/prenatal.webp`) and point its `imageSrc` at it in
-`src/constants/`. `next/image` resizes and optimises every photo; they are cropped with
-`object-cover`.
+`tests/constants/photos.test.ts` fails if a declared file is missing, is not the size it
+declares, is over budget (450 KB a photo, 80 KB an icon), or if a file sits in
+`public/images/` that no entry points at.
+
+A stored photo is a **master**, not what a visitor downloads: `next/image` resizes and
+re-encodes it per screen (AVIF where the browser supports it, otherwise WebP;
+`images.formats` in `next.config.ts`). Photos are cropped with `object-cover`.
+
+#### Adding or replacing a photo
+
+1. Encode the master to WebP at the full width you have (2000px is ample here):
+
+   ```sh
+   WEBP="-c:v libwebp -quality 88 -compression_level 6 -preset photo"
+   ffmpeg -i source.jpg $WEBP public/images/treatments/<slug>.webp
+   ```
+
+   Quality 88 is visually lossless on these photographs and lands around 60-180 KB. Check a
+   dark, smooth area at 1:1 before dropping lower: banding shows there first.
+
+2. When **replacing** a photo, give the new file a new name. `public/images/*` is cached in
+   visitors' browsers for 30 days (`next.config.ts`), so a reused name keeps showing the old
+   picture for a month.
+3. Add or update its entry in `src/constants/photos.ts` with the file's real pixel size:
+
+   ```sh
+   ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0 <file>
+   ```
+
+4. Point the page at `PHOTOS.<name>.src` and delete the file it replaced. The test fails
+   while an unused file is left in `public/images/`.
+
+- **`sizes` must match the layout.** It tells the browser how wide the image is drawn, so it
+  can pick the smallest file that is sharp enough. Write one condition per breakpoint where the
+  width changes (e.g. the gallery tiles: `(min-width: 1024px) 28vw, (min-width: 640px) 40vw,
+70vw`). A value that is too large makes every visitor download a bigger file than needed.
+- **Above the fold** (page heroes): `loading="eager"` and `fetchPriority="high"`. Everything
+  else stays lazy (the default).
+- **Hidden UI** (dialogs, menus): render images only while it is open. A closed `<dialog>` is
+  not displayed, but the browser's preload scanner still fetches images it finds in the HTML
+  (see the search dialog).
 
 ### Gallery videos
 
-Short vertical clips for the "you + restora" strip live in `public/videos/gallery/`
-(`men.mp4`, `woman.mp4`). They are items with `type: "video"` in `HOME_BRAND_STORY.gallery.items`
-(`constants/home.ts`), in display order: the men's video first, then the photos, then the
-women's video. Each needs an `alt` description.
+Six portrait clips fill the "you + restora" strip: the `gallery*` entries in `VIDEOS`
+(files in `public/videos/gallery/`, one file each, named after what they show). They are
+items with `type: "video"` and a `video` in `HOME_BRAND_STORY.gallery.items`
+(`constants/home.ts`), alternating with the photos and opening and closing on a video. Each
+needs an `alt` description. The service pages reuse the same strip ("felt by you").
+
+Only the tiles on screen play: each clip downloads nothing until its tile scrolls into view
+(`preload="none"`), and pauses again when it leaves. `tests/app/page.test.tsx` checks the
+alternation and that every gallery video is shown exactly once.
 
 ### Responsive design
 
@@ -512,23 +579,67 @@ no horizontal scrolling anywhere.
   ~720px tall).
 - **Large monitors:** the page frame is capped at 1920px and centred.
 
-### Adding the hero video
+### Adding or replacing a video
 
-1. Put the file in `public/videos/hero/` (MP4/H.264, ideally under 5 MB). The current file is
-   `hero-loop.mp4` (15 MB, with an unused audio track: worth re-exporting, see step 3).
-2. Set `video: { src: "/videos/hero/<file>.mp4" }` in `HOME_HERO` in `src/constants/home.ts`
-   (optionally `posterSrc` for a still image shown before playback).
-3. The MP4 must be "faststart" (its `moov` index before the `mdat` data) so playback starts
-   without downloading the end of the file. Export with `ffmpeg -i in.mp4 -c copy -movflags
-+faststart out.mp4` (or `-c:v libx264 -crf 26 -preset slow -an -movflags +faststart` to
-   also compress).
-4. **Use a new file name when replacing a video.** Browsers cache video in byte ranges;
-   reusing the same name can mix old and new pieces, and playback stalls until a hard refresh.
+Videos are background loops: muted, under a minute. Encode them for the web before adding
+them; a test (`tests/constants/videos.test.ts`) fails if a file is missing, cannot start
+playing before it has fully downloaded, runs over 60 seconds, averages more than 2 Mbit/s (the
+cap is per second, so a longer clip may be bigger but never heavier to stream), if a poster's
+declared size is wrong, or if a file in `public/videos/` is not used.
+
+1. **Encode** with [FFmpeg](https://ffmpeg.org) (on Windows: `winget install
+Gyan.FFmpeg.Essentials`). H.264 plays everywhere with hardware decoding; `-an` drops the
+   audio track (the video is always muted); `+faststart` lets playback begin before the whole
+   file has arrived. `-crf` sets quality: lower is better and bigger. 26–27 suits the hero
+   (drawn under text and a tint); the gallery uses 22, which measured VMAF 92.7–97.2 against the
+   4K camera files (95+ is indistinguishable) at 0.7–1.2 Mbit/s. Camera footage in 10-bit
+   4:2:2 is converted to the 8-bit 4:2:0 every browser plays by `-pix_fmt yuv420p`, and
+   rotated upright automatically.
+
+   ```sh
+   H264="-c:v libx264 -preset veryslow -profile:v high -pix_fmt yuv420p -movflags +faststart -an"
+
+   # Wide (landscape) video, e.g. the hero: 1080p, 720p, and a 9:16 centre crop for phones.
+   # Use fps=25 if the source is 50/60 fps; slow motion doesn't need more.
+   ffmpeg -i in.mp4 -vf "fps=25,scale=1920:-2:flags=lanczos" $H264 -crf 27 name-1080p.mp4
+   ffmpeg -i in.mp4 -vf "fps=25,scale=1280:-2:flags=lanczos" $H264 -crf 26 name-720p.mp4
+   ffmpeg -i in.mp4 -vf "fps=25,crop=trunc(ih*9/32)*2:ih" $H264 -crf 26 name-portrait.mp4
+
+   # Portrait clip, e.g. the gallery: one 720px-wide file, named after what it shows.
+   ffmpeg -i in.mp4 -map 0:v:0 -vf "fps=25,scale=720:-2:flags=lanczos" $H264 -crf 22 name.mp4
+
+   # Phone footage smaller than 720px wide: keep its own size and frame rate (never upscale).
+   ffmpeg -i in.mov -map 0:v:0 $H264 -crf 20 name.mp4
+   ```
+
+2. **Make the poster from the first frame** (the same frame the video opens on), at full
+   quality; the image optimiser resizes it per screen. For a wide video, also make the phone
+   crop:
+
+   ```sh
+   WEBP="-frames:v 1 -c:v libwebp -quality 86"
+   ffmpeg -i in.mp4 -vf "scale=1920:-2:flags=lanczos" $WEBP name-poster.webp
+   ffmpeg -i in.mp4 -vf "crop=trunc(ih*9/32)*2:ih" $WEBP name-poster-portrait.webp
+
+   # Portrait clip: same scale as its video.
+   ffmpeg -i in.mp4 -vf "scale=720:-2:flags=lanczos,format=yuv420p" $WEBP name-poster.webp
+   ```
+
+3. **Put the files in their own folder** in `public/videos/` (e.g. `public/videos/hero/`).
+4. **Declare the video in `src/constants/videos.ts`**: its `sources` (most specific first, the
+   fallback without `media` last) and its `poster` with the real `width` / `height` (and
+   `variants` for the phone crop). Copy the hero entry for a wide video, a gallery entry for a
+   portrait clip. Only renditions of the same video carry a size suffix (`-1080p`, `-720p`,
+   `-portrait`); a single-file clip is just `name.mp4`.
+5. **Use it**: `video: VIDEOS.<name>` in the page's constants.
+6. **Always use new file names when replacing a video** (e.g. add `-v2`). Browsers keep video
+   for 30 days and cache it in byte ranges; reusing a name can mix old and new pieces. Delete
+   the old files.
 
 ### Pending content
 
-- **Sample reviews** (`reviews` in each `constants/services/<slug>.ts`) are invented for the
-  design preview and marked as such. Replace them with real, verified reviews before launch:
+- **Reviews** (`reviews` in each `constants/services/<slug>.ts`) are empty; each service page
+  invites visitors to share their experience instead. Add only real, verified reviews:
   presenting invented reviews as genuine is illegal in many jurisdictions.
 - All copy and nav links are placeholders and need brand approval. Service cards show a
   duration rather than a price until pricing is confirmed.

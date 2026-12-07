@@ -1,11 +1,12 @@
 import type { ServicePageProps } from "@/components/service-page";
 import { HOME_BRAND_STORY } from "@/constants/home";
+import { PHOTOS } from "@/constants/photos";
 
 /**
  * Content that is the same on every service page. Change it here once and all six pages
  * update. Per-service content lives in each service's own file (e.g. `deep-tissue.ts`).
  *
- * Placeholder copy; photos reuse existing site images until dedicated shots are supplied.
+ * Placeholder copy; photographs come from the shared library in `constants/photos.ts`.
  */
 export const SERVICE_PAGE_SHARED = {
   /** Section headings. */
@@ -65,19 +66,19 @@ export const SERVICE_PAGE_SHARED = {
     heading: "give the gift of rest",
     body: "Gift cards cover any treatment on our menu and arrive beautifully presented, ready to give or to send.",
     action: { label: "Buy a gift card", href: "/contact" },
-    imageSrc: "/images/brand-story/values.webp",
+    imageSrc: PHOTOS.towel.src,
   },
   /**
    * Photos for the split rows, used in this order. Each page skips its own hero photo, so the
    * same picture never appears twice in a row (see `createServicePage`).
    */
   photos: [
-    "/images/services/photos/deep-tissue.webp",
-    "/images/services/photos/swedish-relaxation.webp",
-    "/images/banners/signature-ritual.webp",
-    "/images/brand-story/milestone.webp",
-    "/images/services/photos/post-recovery.webp",
-    "/images/brand-story/values.webp",
+    PHOTOS.headAndFace.src,
+    PHOTOS.warmOil.src,
+    PHOTOS.signatureRestora.src,
+    PHOTOS.handsAndWrists.src,
+    PHOTOS.careProducts.src,
+    PHOTOS.robeAndSerum.src,
   ],
 } as const satisfies Pick<
   ServicePageProps,

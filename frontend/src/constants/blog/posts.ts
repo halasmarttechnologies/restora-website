@@ -1,4 +1,5 @@
 import type { BlogPost } from "@/components/blog";
+import { PHOTOS } from "@/constants/photos";
 
 /**
  * Blog posts, newest first. To publish one, add an entry: it gets its own page at
@@ -14,7 +15,7 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     category: "Guides",
     date: "2026-11-20",
     readingMinutes: 4,
-    imageSrc: "/images/services/photos/swedish-relaxation.webp",
+    imageSrc: PHOTOS.swedishRelaxation.src,
     sections: [
       {
         paragraphs: [
@@ -49,7 +50,7 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     category: "Treatments",
     date: "2026-11-06",
     readingMinutes: 3,
-    imageSrc: "/images/services/photos/deep-tissue.webp",
+    imageSrc: PHOTOS.deepTissue.src,
     sections: [
       {
         heading: "Choose Swedish Relaxation if…",
@@ -79,7 +80,7 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     category: "Recovery",
     date: "2026-10-23",
     readingMinutes: 5,
-    imageSrc: "/images/services/photos/post-recovery.webp",
+    imageSrc: PHOTOS.sportsRecovery.src,
     sections: [
       {
         heading: "1. Drink water",
@@ -113,7 +114,7 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     category: "Wellbeing",
     date: "2026-10-09",
     readingMinutes: 4,
-    imageSrc: "/images/brand-story/milestone.webp",
+    imageSrc: PHOTOS.prenatal.src,
     sections: [
       {
         heading: "When to book",

@@ -30,6 +30,21 @@ describe("Search", () => {
     expect(resultNames(dialog)).toEqual(SERVICES.map(({ name }) => name));
   });
 
+  it("renders no results (and downloads none of their photos) until it is opened", () => {
+    const { container } = render(<Navbar />);
+
+    const dialog = container.querySelector("dialog")!;
+    expect(dialog.querySelectorAll("img, a[href^='/services/']")).toHaveLength(0);
+  });
+
+  it("drops its results again when closed", () => {
+    const dialog = openSearch();
+
+    fireEvent(dialog, new Event("close"));
+
+    expect(dialog.querySelectorAll("img")).toHaveLength(0);
+  });
+
   it("filters services as you type and links to each result", () => {
     const dialog = openSearch();
 

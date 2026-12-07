@@ -67,6 +67,8 @@ const nextConfig: NextConfig = {
     },
   },
   images: {
+    // AVIF is ~20% smaller than WebP; browsers without AVIF support get WebP.
+    formats: ["image/avif", "image/webp"],
     // Resized images (`/_next/image`) stay cached for 30 days, not the default 4 hours.
     minimumCacheTTL: THIRTY_DAYS,
   },

@@ -26,7 +26,7 @@ export const SITE_ICONS = {
  * X, Slack…). 1200 × 630 is the size every major platform expects.
  */
 export const SOCIAL_PREVIEW = {
-  url: "/images/social/og-image.jpg",
+  url: "/images/social/og-towel.jpg",
   width: 1200,
   height: 630,
   alt: `${SITE_NAME}: considered massage and wellness treatments`,

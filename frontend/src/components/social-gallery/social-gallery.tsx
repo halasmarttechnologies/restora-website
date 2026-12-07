@@ -15,6 +15,9 @@ const HEADING_ID = "social-gallery-heading";
 const SCROLL_STEP = 0.8;
 /** Width of the progress thumb, as a share of the track. */
 const THUMB_SIZE = 0.25;
+/** How wide each tile is drawn (matches the `w-[…]` classes on the tiles). */
+const TILE_SIZES = "(min-width: 1024px) 28vw, (min-width: 640px) 40vw, 70vw";
+const MEDIA_CLASS = "absolute inset-0 size-full object-cover";
 
 /**
  * Horizontally scrolling photo strip with arrow controls and a scroll-progress line. Shared by
@@ -53,24 +56,25 @@ export function SocialGallery({ heading, action, items }: SocialGalleryProps) {
         onScroll={onScroll}
         className="mt-5 flex snap-x snap-mandatory scroll-smooth gap-3 overflow-x-auto [scrollbar-width:none] motion-reduce:scroll-auto sm:mt-[30px] lg:gap-6"
       >
-        {items.map(({ type, src, alt }) => (
+        {items.map((item) => (
           <li
-            key={src}
+            key={item.type === "video" ? item.video.poster.src : item.src}
             className="relative aspect-[4/5] w-[70%] shrink-0 snap-start overflow-hidden rounded-lg sm:w-[40%] lg:w-[28%]"
           >
-            {type === "video" ? (
+            {item.type === "video" ? (
               <AutoplayVideo
-                src={src}
-                label={alt}
-                className="absolute inset-0 size-full object-cover"
+                video={item.video}
+                label={item.alt}
+                sizes={TILE_SIZES}
+                className={MEDIA_CLASS}
                 controlClassName="absolute right-3 bottom-3"
               />
             ) : (
               <Image
-                src={src}
-                alt={alt}
+                src={item.src}
+                alt={item.alt}
                 fill
-                sizes="(min-width: 1024px) 28vw, 70vw"
+                sizes={TILE_SIZES}
                 className="object-cover"
               />
             )}

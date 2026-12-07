@@ -1,0 +1,64 @@
+import type { StillImage } from "@/types/image";
+
+/**
+ * Every photograph on the site, in one place, mirroring `public/images/`:
+ *
+ * - `brand/` — the signature detail shots that say Restora without a caption.
+ * - `treatments/` — one photo per treatment on the menu, named after its slug.
+ * - `details/` — close-ups used across editorial rows, banners and the gallery.
+ *
+ * Pages reference these entries instead of writing paths, so a photo is swapped once here
+ * and changes everywhere it appears. The declared size is checked against the file on disk
+ * by `tests/constants/photos.test.ts`, which also fails if a file is in `public/images`
+ * without an entry here.
+ *
+ * Replacing a photo: encode the new master to WebP, give it a NEW file name (the old name
+ * stays in visitors' browser caches for 30 days), and update the entry's `src` and size.
+ * See "Adding or replacing a photo" in documentation/architecture/frontend-architecture.md.
+ */
+export const PHOTOS = {
+  /** Folded Restora towel, the name embroidered in black. */
+  towel: { src: "/images/brand/restora-towel.webp", width: 2000, height: 1336 },
+
+  /** Forearm pressure along the upper back. */
+  deepTissue: { src: "/images/treatments/deep-tissue.webp", width: 2000, height: 1336 },
+  /** Slow work across a client's shoulders, lying face up. */
+  swedishRelaxation: {
+    src: "/images/treatments/swedish-relaxation.webp",
+    width: 2000,
+    height: 1336,
+  },
+  /** An assisted stretch, therapist seated behind the client. */
+  sportsRecovery: { src: "/images/treatments/sports-recovery.webp", width: 2000, height: 1336 },
+  /** Both hands sweeping the length of the back. */
+  signatureRestora: {
+    src: "/images/treatments/signature-restora.webp",
+    width: 2000,
+    height: 1336,
+  },
+  /** Thumbs working into the sole of a foot. */
+  reflexology: { src: "/images/treatments/reflexology.webp", width: 2000, height: 1336 },
+  /** Lower legs and ankles held over a Restora towel. */
+  prenatal: { src: "/images/treatments/prenatal.webp", width: 2000, height: 1320 },
+
+  /** Fingertips at the temples and brow, face up. */
+  headAndFace: { src: "/images/details/head-and-face.webp", width: 2000, height: 1336 },
+  /** Both hands worked through, resting on a Restora towel. */
+  handsAndWrists: { src: "/images/details/hands-and-wrists.webp", width: 2000, height: 1336 },
+  /** Massage oil poured into an open palm. */
+  warmOil: { src: "/images/details/warm-oil.webp", width: 1290, height: 1219 },
+  /** Body care products grouped beside a rolled towel. */
+  careProducts: { src: "/images/details/care-products.webp", width: 1122, height: 1402 },
+  /** A serum dropper held in a white robe. */
+  robeAndSerum: { src: "/images/details/robe-and-serum.webp", width: 1076, height: 1462 },
+} as const satisfies Record<string, StillImage>;
+
+/**
+ * Line-art treatment marks in brand black, drawn on white. Shown small and on their own
+ * (service cards at rest, the add-ons carousel), never cropped like a photograph.
+ */
+export const ICONS = {
+  deepTissue: { src: "/images/icons/deep-tissue.webp", width: 640, height: 417 },
+  swedishRelaxation: { src: "/images/icons/swedish-relaxation.webp", width: 640, height: 527 },
+  sportsRecovery: { src: "/images/icons/sports-recovery.webp", width: 640, height: 592 },
+} as const satisfies Record<string, StillImage>;

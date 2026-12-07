@@ -19,18 +19,28 @@ const INPUT_ID = "search-input";
  * Built on the native `<dialog>` with `showModal()`, so the browser handles focus trapping,
  * Escape to close and hiding the rest of the page from assistive technology. A click on the
  * backdrop or on a result also closes it.
+ *
+ * The dialog sits on every page, so its results (with their photos) are rendered only while it
+ * is open: otherwise every visitor would download those photos without ever searching.
  */
 export function SearchDialog({ services, allServices, triggerClassName = "" }: SearchDialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState("");
   const results = useMemo(() => searchServices(services, query), [services, query]);
 
   const open = () => {
+    setIsOpen(true);
     dialogRef.current?.showModal();
     inputRef.current?.focus();
   };
   const close = () => dialogRef.current?.close();
+  // Fires however the dialog closes: Escape, the close button, the backdrop or a result.
+  const onClose = () => {
+    setIsOpen(false);
+    setQuery("");
+  };
 
   // The dialog element itself fills the screen around the panel, so a click on it is a click
   // on the backdrop. Clicks on links inside close it too (the page is changing).
@@ -61,7 +71,7 @@ export function SearchDialog({ services, allServices, triggerClassName = "" }: S
         ref={dialogRef}
         aria-labelledby={TITLE_ID}
         onClick={onDialogClick}
-        onClose={() => setQuery("")}
+        onClose={onClose}
         className="m-0 h-dvh max-h-none w-full max-w-none bg-transparent p-3 text-brand-black backdrop:bg-brand-black/40 backdrop:backdrop-blur-sm sm:p-5"
       >
         <div className="mx-auto flex max-h-full max-w-2xl starting:-translate-y-3 flex-col rounded-xl bg-brand-background p-5 transition duration-300 ease-out starting:opacity-0 motion-reduce:transition-none sm:p-[30px]">
@@ -100,7 +110,7 @@ export function SearchDialog({ services, allServices, triggerClassName = "" }: S
 
           {/* Scrolls inside the panel when the list is taller than the screen. */}
           <div className="-mx-1 min-h-0 overflow-y-auto px-1 pb-1">
-            {results.length > 0 ? (
+            {!isOpen ? null : results.length > 0 ? (
               <SearchResults services={results} />
             ) : (
               <PillLink

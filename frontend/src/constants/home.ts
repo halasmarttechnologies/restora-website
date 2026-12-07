@@ -2,45 +2,47 @@ import type { BrandStoryProps } from "@/components/brand-story";
 import type { EditorialProps } from "@/components/editorial";
 import type { FeatureBannerProps } from "@/components/feature-banner";
 import type { HeroProps } from "@/components/hero";
+import { ICONS, PHOTOS } from "@/constants/photos";
 import { SITE_NAME } from "@/constants/site";
+import { VIDEOS } from "@/constants/videos";
 
 // Placeholder copy — to be replaced with approved brand copy.
 export const HOME_HERO: HeroProps = {
   eyebrow: "Massage & Wellness",
   heading: "Considered treatments for body and mind, delivered with quiet precision.",
   action: { label: "Discover services", href: "/services" },
-  video: { src: "/videos/hero/hero-loop.mp4" },
+  video: VIDEOS.hero,
 };
 
 export const HOME_FEATURE_BANNER: FeatureBannerProps = {
   heading: "the signature ritual",
   body: "Ninety unhurried minutes of warm oil, long flowing strokes and focused pressure, shaped around how you feel on the day and finished with quiet time to rest.",
   action: { label: "Book the ritual", href: "/book" },
-  imageSrc: "/images/banners/signature-ritual.webp",
+  imageSrc: PHOTOS.signatureRestora.src,
 };
 
-/** Photos reuse existing site images until dedicated shots are supplied. */
+/** Photographs come from the shared library in `constants/photos.ts`. */
 export const HOME_EDITORIAL: EditorialProps = {
   carousel: {
     heading: "Treatment add-ons",
-    imageSrc: "/images/services/photos/deep-tissue.webp",
+    imageSrc: PHOTOS.warmOil.src,
     slides: [
       {
         name: "Hot Stone",
         description: "Warm basalt stones to melt deep tension",
-        imageSrc: "/images/services/icons/swedish-relaxation.webp",
+        imageSrc: ICONS.swedishRelaxation.src,
         action: { label: "Add to booking", href: "/book" },
       },
       {
         name: "Back Focus",
         description: "Extra time for back, neck and shoulders",
-        imageSrc: "/images/services/icons/deep-tissue.webp",
+        imageSrc: ICONS.deepTissue.src,
         action: { label: "Add to booking", href: "/book" },
       },
       {
         name: "Recovery Stretch",
         description: "Assisted stretching to close your session",
-        imageSrc: "/images/services/icons/post-recovery.webp",
+        imageSrc: ICONS.sportsRecovery.src,
         action: { label: "Add to booking", href: "/book" },
       },
     ],
@@ -49,59 +51,75 @@ export const HOME_EDITORIAL: EditorialProps = {
     {
       heading: "the gift of rest",
       body: `Give someone an hour that is entirely their own. ${SITE_NAME} gift cards cover any treatment and arrive beautifully presented, ready to give or to send.`,
-      imageSrc: "/images/services/photos/swedish-relaxation.webp",
+      imageSrc: PHOTOS.towel.src,
       action: { label: "Buy a gift card", href: "/contact" },
     },
     {
       heading: "your first visit",
       body: "Every first appointment begins with a short consultation, so your therapist can tailor pressure, focus and pace to you. Arrive a little early and leave the rest to us.",
-      imageSrc: "/images/services/photos/post-recovery.webp",
+      imageSrc: PHOTOS.headAndFace.src,
       action: { label: "Learn more", href: "/about" },
     },
   ],
 };
 
-/** Gallery photos reuse existing site images until dedicated shots are supplied. */
+/** Gallery photographs come from the shared library in `constants/photos.ts`. */
 export const HOME_BRAND_STORY: BrandStoryProps = {
   gallery: {
     heading: `you + ${SITE_NAME}`,
     action: { label: "Find us on social", href: "https://www.instagram.com/" },
-    // Order: the men's video first, then the photos, then the women's video.
+    // Videos and photos alternate, opening and closing on a video.
     items: [
-      {
-        type: "video",
-        src: "/videos/gallery/men.mp4",
-        alt: "A man relaxing during a back massage",
-      },
+      { type: "video", video: VIDEOS.galleryRobe, alt: "A woman wearing a white Restora robe" },
       {
         type: "image",
-        src: "/images/banners/signature-ritual.webp",
-        alt: "Client relaxing during a back massage",
-      },
-      {
-        type: "image",
-        src: "/images/services/photos/deep-tissue.webp",
-        alt: "Massage oil poured into an open palm",
-      },
-      {
-        type: "image",
-        src: "/images/services/photos/swedish-relaxation.webp",
-        alt: "Therapist massaging a client's hand and wrist",
-      },
-      {
-        type: "image",
-        src: "/images/services/photos/post-recovery.webp",
-        alt: "Therapist massaging a client's forearm",
-      },
-      {
-        type: "image",
-        src: "/images/brand-story/values.webp",
-        alt: "Body care products beside a rolled towel and flowers",
+        src: PHOTOS.deepTissue.src,
+        alt: "A therapist working along a client's back with their forearm",
       },
       {
         type: "video",
-        src: "/videos/gallery/woman.mp4",
-        alt: "A woman relaxing during a back massage",
+        video: VIDEOS.galleryCityView,
+        alt: "A therapist massaging a client's legs beside a window over the city",
+      },
+      {
+        type: "image",
+        src: PHOTOS.towel.src,
+        alt: "A folded Restora towel with the name embroidered in black",
+      },
+      {
+        type: "video",
+        video: VIDEOS.galleryTerrace,
+        alt: "Therapists giving massages side by side on a terrace above the city",
+      },
+      {
+        type: "image",
+        src: PHOTOS.reflexology.src,
+        alt: "Close-up of a foot massage, thumbs pressing into the sole",
+      },
+      {
+        type: "video",
+        video: VIDEOS.galleryLegCloseUp,
+        alt: "Close-up of a therapist's hands working along an oiled leg",
+      },
+      {
+        type: "image",
+        src: PHOTOS.sportsRecovery.src,
+        alt: "A therapist guiding a client through an assisted stretch",
+      },
+      {
+        type: "video",
+        video: VIDEOS.galleryBackMassage,
+        alt: "A therapist massaging a man's back",
+      },
+      {
+        type: "image",
+        src: PHOTOS.handsAndWrists.src,
+        alt: "A therapist massaging a client's hands over a Restora towel",
+      },
+      {
+        type: "video",
+        video: VIDEOS.galleryTable,
+        alt: "A massage table dressed in a Restora towel",
       },
     ],
   },
@@ -124,11 +142,11 @@ export const HOME_BRAND_STORY: BrandStoryProps = {
         body: "Plant-based oils, refillable bottles and freshly laundered linens, chosen to be gentle on skin and on the planet.",
       },
     ],
-    imageSrc: "/images/brand-story/values.webp",
+    imageSrc: PHOTOS.careProducts.src,
   },
   milestone: {
     heading: "make time for you",
     action: { label: "Plan your visit", href: "/book" },
-    imageSrc: "/images/brand-story/milestone.webp",
+    imageSrc: PHOTOS.swedishRelaxation.src,
   },
 };

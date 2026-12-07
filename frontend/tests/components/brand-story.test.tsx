@@ -4,12 +4,14 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { BrandStory } from "@/components/brand-story";
 import type { BrandStoryProps } from "@/components/brand-story";
 
+import { videoAsset } from "../helpers/video-asset";
+
 const content: BrandStoryProps = {
   gallery: {
     heading: "you + test",
     action: { label: "Find us on social", href: "https://example.com/social" },
     items: [
-      { type: "video", src: "/videos/gallery/one.mp4", alt: "First clip" },
+      { type: "video", video: videoAsset("one"), alt: "First clip" },
       { type: "image", src: "/images/gallery/one.webp", alt: "First photo" },
       { type: "image", src: "/images/gallery/two.webp", alt: "Second photo" },
     ],

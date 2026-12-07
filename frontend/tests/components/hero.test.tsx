@@ -4,6 +4,8 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { Hero } from "@/components/hero";
 import type { HeroProps } from "@/components/hero";
 
+import { videoAsset } from "../helpers/video-asset";
+
 const content: HeroProps = {
   eyebrow: "Test eyebrow",
   heading: "Test heading",
@@ -38,24 +40,29 @@ describe("Hero", () => {
   });
 
   it("renders a muted, looping, inline background video when supplied", () => {
-    const { container } = render(
-      <Hero {...content} video={{ src: "/videos/hero.mp4", posterSrc: "/images/poster.jpg" }} />,
-    );
+    const { container } = render(<Hero {...content} video={videoAsset("hero")} />);
 
     const video = container.querySelector("video");
 
     expect(video).not.toBeNull();
-    expect(video).toHaveAttribute("src", "/videos/hero.mp4");
-    expect(video).toHaveAttribute("poster", "/images/poster.jpg");
+    expect(video?.querySelectorAll("source")).toHaveLength(3);
     expect(video?.muted).toBe(true);
     expect(video?.loop).toBe(true);
-    expect(video?.autoplay).toBe(true);
     expect(video).toHaveAttribute("playsinline");
     expect(container.querySelector("[data-hero-placeholder]")).toBeNull();
   });
 
+  it("shows the poster straight away, full width and at high priority (it is above the fold)", () => {
+    const { container } = render(<Hero {...content} video={videoAsset("hero")} />);
+
+    const poster = container.querySelector("picture img");
+    expect(poster).toHaveAttribute("sizes", "100vw");
+    expect(poster).toHaveAttribute("loading", "eager");
+    expect(poster).toHaveAttribute("fetchpriority", "high");
+  });
+
   describe("video playback", () => {
-    const video = { src: "/videos/hero.mp4" };
+    const video = videoAsset("hero");
     // `play` is stubbed in tests/setup.ts because jsdom has no media playback.
     const play = vi.mocked(HTMLMediaElement.prototype.play);
 
