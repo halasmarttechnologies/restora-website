@@ -1,5 +1,5 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { ServicePage, type ServicePageProps } from "@/components/service-page";
 import type { Service } from "@/types/service";
@@ -144,6 +144,54 @@ describe("ServicePage", () => {
         "type",
         "submit",
       );
+    });
+  });
+
+  describe("booking", () => {
+    afterEach(() => vi.useRealTimers());
+
+    it("shows each length's price, with the usual price struck through", () => {
+      render(<ServicePage {...content} />);
+
+      const form = screen.getByRole("form", { name: "Book Test Massage" });
+      expect(within(form).getByRole("radio", { name: "60 min" })).toHaveAccessibleDescription(
+        "AED 350, Usually AED 450 per person",
+      );
+    });
+
+    it("sends the chosen date and time on to /book", () => {
+      vi.useFakeTimers({ toFake: ["Date"] });
+      vi.setSystemTime(new Date("2026-12-08T12:00:00+04:00"));
+      render(<ServicePage {...content} />);
+
+      const form = screen.getByRole("form", { name: "Book Test Massage" });
+      const time = within(form).getByRole("combobox", { name: "Time" });
+      expect(time).toBeDisabled();
+
+      fireEvent.click(within(form).getByRole("radio", { name: "Thursday, 10 December 2026" }));
+      fireEvent.change(time, { target: { value: "18:30" } });
+
+      expect(Object.fromEntries(new FormData(form as HTMLFormElement))).toEqual({
+        service: "test-massage",
+        duration: "60",
+        date: "2026-12-10",
+        time: "18:30",
+      });
+    });
+
+    it("offers today only from two hours ahead, in UAE time", () => {
+      vi.useFakeTimers({ toFake: ["Date"] });
+      vi.setSystemTime(new Date("2026-12-08T13:10:00+04:00"));
+      render(<ServicePage {...content} />);
+
+      const form = screen.getByRole("form", { name: "Book Test Massage" });
+      fireEvent.click(within(form).getByRole("radio", { name: "Tuesday, 8 December 2026" }));
+
+      const options = within(within(form).getByRole("combobox", { name: "Time" })).getAllByRole(
+        "option",
+      );
+      expect(options[1]).toHaveTextContent("3:30 pm");
+      expect(options.at(-1)).toHaveTextContent("Midnight");
     });
   });
 

@@ -4,12 +4,12 @@ import { useActionState, type ClipboardEvent } from "react";
 
 import { sendContactMessage } from "@/actions/contact";
 import { CONTACT_IDLE, CONTACT_LIMITS } from "@/lib/contact";
+import { SelectField, TextAreaField, TextField } from "@/components/form-field";
 import { TextLink } from "@/components/text-link";
 import { messages } from "@/i18n";
 
 import { AttachmentField } from "./attachment-field";
 import type { ContactFormProps } from "./contact.types";
-import { SelectField, TextAreaField, TextField } from "./form-field";
 import { useAttachments } from "./use-attachments";
 
 /**

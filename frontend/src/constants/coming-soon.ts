@@ -1,4 +1,5 @@
 import type { ComingSoonProps } from "@/components/coming-soon";
+import { WHATSAPP } from "@/constants/booking";
 import { SERVICES } from "@/constants/services";
 
 /**
@@ -37,8 +38,8 @@ export const COMING_SOON: ComingSoonProps = {
   contact: {
     whatsapp: {
       label: "Book on WhatsApp",
-      number: "+971 55 968 5833",
-      href: "https://wa.me/971559685833",
+      number: WHATSAPP.display,
+      href: `https://wa.me/${WHATSAPP.number}`,
     },
     online: { label: "Online", value: "restora.ae" },
     hoursLabel: "Hours",

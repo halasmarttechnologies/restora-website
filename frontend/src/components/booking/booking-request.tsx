@@ -2,37 +2,43 @@
 
 import { useSearchParams } from "next/navigation";
 
-import { ContactForm } from "@/components/contact";
-import { messages } from "@/i18n";
 import { getBookingSelection } from "@/lib/booking";
 
-import { BookingSummary } from "./booking-summary";
+import { BookingForm } from "./booking-form";
 import type { BookingRequestProps } from "./booking.types";
+import { useNow } from "./use-now";
 
 /**
- * The booking request on /book: the contact form with the booking reason preselected, and,
- * when arriving from a service page's "Book now", that service and length filled in.
+ * /book with the choice made on a service page (`?service=…&duration=…&date=…&time=…`) filled
+ * in. Every value is checked against the menu and the calendar first (`getBookingSelection`),
+ * so a crafted link can't pre-fill anything that isn't on offer.
  *
- * Reads the URL, so the page renders it inside `<Suspense>`; the rest of the page stays
- * pre-built.
+ * Reads the URL, so the page renders it inside `<Suspense>`: the rest of the page stays
+ * pre-built, and this part renders in the browser, where the clock is known.
  */
-export function BookingRequest({ services, reasons, reason }: BookingRequestProps) {
+export function BookingRequest({ services }: BookingRequestProps) {
   const params = useSearchParams();
-  const selection = getBookingSelection(params.get("service"), params.get("duration"), services);
-  const topic = selection
-    ? messages.booking.requestTopic(selection.service.name, selection.minutes)
-    : undefined;
+  const now = useNow();
+  const initial = now
+    ? getBookingSelection(
+        {
+          service: params.get("service"),
+          duration: params.get("duration"),
+          date: params.get("date"),
+          time: params.get("time"),
+        },
+        services,
+        now,
+      )
+    : null;
 
+  // Starting values are read once, so start again when they change: another link followed, or
+  // the clock becoming known (dates and times are only checked once it is).
   return (
-    <>
-      {selection && <BookingSummary {...selection} />}
-      <ContactForm
-        // Remount when the selection changes so the form picks up the new starting values.
-        key={topic ?? ""}
-        reasons={reasons}
-        label={messages.booking.formLabel}
-        initialValues={{ reason, topic }}
-      />
-    </>
+    <BookingForm
+      key={`${params.toString()}|${now ? "ready" : "waiting"}`}
+      services={services}
+      initial={initial}
+    />
   );
 }

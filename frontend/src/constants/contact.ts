@@ -8,9 +8,6 @@ export const CONTACT_REASONS = [
   "Something else",
 ] as const;
 
-/** Reason preselected on the booking page. */
-export const BOOKING_REASON = CONTACT_REASONS[0];
-
 /** Placeholder copy; the hours match the footer's support note. */
 export const CONTACT_CONTENT = {
   heading: "contact us",
@@ -20,11 +17,11 @@ export const CONTACT_CONTENT = {
   ],
 } as const;
 
-/** The /book page. Placeholder copy; requests arrive through the contact form. */
+/** The /book page. */
 export const BOOKING_CONTENT = {
   heading: "book a treatment",
   intro: [
-    "Tell us which treatment you'd like and when suits you. We'll confirm your appointment by email, usually within one business day.",
-    "Coming from a service page? We've filled in your choice below.",
+    "Choose your treatment, date and time, then tell us where to come. Our therapists visit you at home, at a hotel or at the office, anywhere in the UAE.",
+    "When you send your booking, WhatsApp opens with it written out. Tap send, and our team confirms your appointment there.",
   ],
 } as const;

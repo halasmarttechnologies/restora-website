@@ -1,9 +1,9 @@
-import { screen, within } from "@testing-library/react";
+import { fireEvent, screen, within } from "@testing-library/react";
 import type * as NextNavigation from "next/navigation";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import BookPage, { metadata } from "@/app/(site)/book/page";
-import { BOOKING_REASON } from "@/constants/contact";
+import { WHATSAPP } from "@/constants/booking";
 
 import { renderPage } from "./render-page";
 
@@ -13,15 +13,42 @@ vi.mock("next/navigation", async (importOriginal) => ({
   useSearchParams: () => query,
 }));
 
-const topic = () => screen.getByRole("textbox", { name: /Topic/ });
-const reason = () => screen.getByRole("combobox", { name: /Contact reason/ });
+/** A Tuesday at noon in the UAE. */
+const NOW = new Date("2026-12-08T12:00:00+04:00");
+const FROM_SERVICE_PAGE = "service=sports-recovery&duration=90&date=2026-12-10&time=18:30";
+
+const form = () => screen.getByRole("form", { name: "Book a treatment" });
+const field = (role: "combobox" | "textbox", name: string) =>
+  within(form()).getByRole(role, { name });
+const type = (name: string, value: string) =>
+  fireEvent.change(field("textbox", name), { target: { value } });
+const choose = (name: string, value: string) =>
+  fireEvent.change(field("combobox", name), { target: { value } });
+const submit = () => fireEvent.click(within(form()).getByRole("button", { name: /WhatsApp/ }));
+const quote = () => screen.getByRole("region", { name: "Your booking" });
+
+function fillDetails() {
+  type("Your name", "Jane Doe");
+  choose("Emirate", "Dubai");
+  type("Area, building and flat or villa", "Marina Gate 1, apt 1203");
+}
 
 describe("Book page", () => {
+  let open: ReturnType<typeof vi.spyOn>;
+
   beforeEach(() => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(NOW);
     query = new URLSearchParams();
+    open = vi.spyOn(window, "open").mockReturnValue(null);
   });
 
-  it("renders a booking request form inside main", () => {
+  afterEach(() => {
+    vi.useRealTimers();
+    open.mockRestore();
+  });
+
+  it("renders the booking form inside main", () => {
     renderPage(<BookPage />);
 
     const main = screen.getByRole("main");
@@ -32,34 +59,103 @@ describe("Book page", () => {
     expect(metadata.title).toBe("Book");
   });
 
-  it("preselects the booking reason", () => {
+  it("fills in the treatment, length, date and time chosen on a service page", () => {
+    query = new URLSearchParams(FROM_SERVICE_PAGE);
     renderPage(<BookPage />);
 
-    expect(reason()).toHaveValue(BOOKING_REASON);
+    expect(field("combobox", "Treatment")).toHaveValue("sports-recovery");
+    expect(within(form()).getByRole("radio", { name: "90 min" })).toBeChecked();
+    expect(within(form()).getByRole("radio", { name: "Thursday, 10 December 2026" })).toBeChecked();
+    expect(field("combobox", "Time")).toHaveValue("18:30");
+    expect(quote()).toHaveTextContent("Thursday, 10 December 2026, 6:30 pm");
+    expect(quote()).toHaveTextContent("AED 540");
   });
 
-  it("fills in the service and duration chosen on a service page", () => {
-    query = new URLSearchParams("service=deep-tissue&duration=90");
+  it("ignores an unknown treatment and a date that has passed", () => {
+    query = new URLSearchParams("service=<script>&duration=60&date=2026-12-01&time=18:30");
     renderPage(<BookPage />);
 
-    expect(topic()).toHaveValue("Deep Tissue, 90 min");
-    const selection = screen.getByRole("region", { name: "Your selection" });
-    expect(within(selection).getByText("Deep Tissue")).toBeInTheDocument();
-    expect(within(selection).getByText("90 min")).toBeInTheDocument();
+    expect(field("combobox", "Treatment")).toHaveValue("");
+    expect(within(form()).queryByRole("radio", { checked: true })).toBeNull();
   });
 
-  it("ignores a duration the service does not offer", () => {
-    query = new URLSearchParams("service=deep-tissue&duration=999");
+  it("prices the booking for everyone in it", () => {
+    query = new URLSearchParams(FROM_SERVICE_PAGE);
     renderPage(<BookPage />);
 
-    expect(topic()).toHaveValue("Deep Tissue");
+    choose("People", "2");
+
+    expect(quote()).toHaveTextContent("AED 1,080");
+    expect(quote()).toHaveTextContent("You save AED 300");
   });
 
-  it("ignores an unknown service", () => {
-    query = new URLSearchParams("service=<script>&duration=60");
+  it("explains what's missing and opens nothing until the booking is complete", () => {
     renderPage(<BookPage />);
 
-    expect(topic()).toHaveValue("");
-    expect(screen.queryByRole("region", { name: "Your selection" })).toBeNull();
+    submit();
+
+    expect(screen.getByRole("alert")).toHaveTextContent("Please check the highlighted fields.");
+    expect(field("combobox", "Treatment")).toHaveAccessibleDescription(
+      "Please choose a treatment.",
+    );
+    expect(field("textbox", "Your name")).toHaveAccessibleDescription("Please enter your name.");
+    expect(field("combobox", "Treatment")).toHaveFocus();
+    expect(open).not.toHaveBeenCalled();
+  });
+
+  it("opens WhatsApp to Restora with the whole booking written out", () => {
+    query = new URLSearchParams(FROM_SERVICE_PAGE);
+    renderPage(<BookPage />);
+
+    fillDetails();
+    submit();
+
+    expect(open).toHaveBeenCalledTimes(1);
+    const [url, target, features] = open.mock.calls[0]!;
+    const link = new URL(String(url));
+    expect(link.origin + link.pathname).toBe(`https://wa.me/${WHATSAPP.number}`);
+    expect(target).toBe("_blank");
+    expect(features).toContain("noopener");
+
+    const message = link.searchParams.get("text");
+    expect(message).toContain("*Treatment:* Sports Recovery");
+    expect(message).toContain("*Date:* Thursday, 10 December 2026");
+    expect(message).toContain("*Time:* 6:30 pm (UAE time)");
+    expect(message).toContain("*Quote:* AED 540 (grand opening price; usually AED 690)");
+    expect(message).toContain("*Name:* Jane Doe");
+    expect(message).toContain("*Location:* Marina Gate 1, apt 1203, Dubai");
+  });
+
+  it("confirms, with the reference and a link to open WhatsApp again", () => {
+    query = new URLSearchParams(FROM_SERVICE_PAGE);
+    renderPage(<BookPage />);
+
+    fillDetails();
+    submit();
+
+    const sent = screen.getByRole("region", { name: /tap send in WhatsApp/ });
+    expect(within(sent).getByText(/^RST-[2-9A-HJKMNP-Z]{6}$/).parentElement).toHaveTextContent(
+      /^Booking reference RST-/,
+    );
+    expect(within(sent).getByRole("link", { name: "Open WhatsApp" })).toHaveAttribute(
+      "href",
+      String(open.mock.calls[0]![0]),
+    );
+    expect(within(sent).getByRole("link", { name: "Open WhatsApp" })).toHaveAttribute(
+      "rel",
+      "noopener noreferrer",
+    );
+  });
+
+  it("goes back to the form, as typed, to change the booking", () => {
+    query = new URLSearchParams(FROM_SERVICE_PAGE);
+    renderPage(<BookPage />);
+
+    fillDetails();
+    submit();
+    fireEvent.click(screen.getByRole("button", { name: "Change booking" }));
+
+    expect(field("textbox", "Your name")).toHaveValue("Jane Doe");
+    expect(field("combobox", "Time")).toHaveValue("18:30");
   });
 });

@@ -2,9 +2,9 @@ import Image from "next/image";
 
 import { messages } from "@/i18n";
 
-import { BookingForm } from "./booking-form";
 import { RatingSummary } from "./rating-summary";
 import { ServiceFacts } from "./service-facts";
+import { ServiceBooking } from "./service-booking";
 import { ServiceIncluded } from "./service-included";
 import type { ServiceHeroProps } from "./service-page.types";
 
@@ -59,7 +59,7 @@ export function ServiceHero({ slug, service, specs, included, reviews }: Service
         <ServiceFacts specs={specs} />
         <ServiceIncluded items={included} />
 
-        <BookingForm slug={slug} serviceName={service.name} durations={service.durations} />
+        <ServiceBooking slug={slug} serviceName={service.name} durations={service.durations} />
       </div>
     </section>
   );

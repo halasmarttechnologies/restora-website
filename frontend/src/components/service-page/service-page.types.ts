@@ -99,7 +99,7 @@ export interface ServiceHeroProps {
   readonly reviews: readonly ServiceReview[];
 }
 
-export interface BookingFormProps {
+export interface ServiceBookingProps {
   readonly slug: string;
   readonly serviceName: string;
   readonly durations: readonly number[];
