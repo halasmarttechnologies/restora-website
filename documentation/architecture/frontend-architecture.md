@@ -326,8 +326,10 @@ the viewport. On smaller screens the gutter shrinks to 12–24px.
   `brand-black/55` placeholder; with `video={VIDEOS.hero}` (a `VideoAsset`) it renders the
   shared `AutoplayVideo` (`eager`, decorative, `sizes="100vw"`) with its pause button in the
   bottom-right corner. A bottom scrim (brand black, 50% to transparent) keeps text legible over
-  footage. Laptops and desktops play the wide film; phones and tablets held upright play a
-  separate upright film (`hero-mobile.mp4`, with its own poster), and only that file downloads.
+  footage. One film serves every screen: phones and tablets held upright play it whole
+  (`hero-mobile.mp4`), wider screens a 16:9 band from the middle of the same frame
+  (`hero-wide-1080p.mp4`, `hero-wide-720p.mp4`). Each has its own poster, and only the file
+  that matches downloads.
 
 ### Shared video (`components/autoplay-video/`)
 
@@ -560,15 +562,16 @@ indistinguishable): AVIF at the default quality 75 scored 87-89, AVIF at its bes
 
 ### Gallery videos
 
-Six portrait clips fill the "you + restora" strip: the `gallery*` entries in `VIDEOS`
-(files in `public/videos/gallery/`, one file each, named after what they show). They are
-items with `type: "video"` and a `video` in `HOME_BRAND_STORY.gallery.items`
-(`constants/home.ts`), alternating with the photos and opening and closing on a video. Each
-needs an `alt` description. The service pages reuse the same strip ("felt by you").
+Five portrait clips fill the six video tiles of the "you + restora" strip: the `gallery*`
+entries in `VIDEOS` (files in `public/videos/gallery/`, one file each, named after what they
+show). They are items with `type: "video"` and a `video` in `HOME_BRAND_STORY.gallery.items`
+(`constants/home.ts`), alternating with the photos and opening and closing on a video
+(`galleryCityView` appears twice). Each needs an `alt` description. The service pages reuse
+the same strip ("felt by you").
 
 Only the tiles on screen play: each clip downloads nothing until its tile scrolls into view
 (`preload="none"`), and pauses again when it leaves. `tests/app/page.test.tsx` checks the
-alternation and that every gallery video is shown exactly once.
+alternation and that every gallery video is shown at least once.
 
 ### Responsive design
 
@@ -602,8 +605,12 @@ declared size is wrong, or if a file in `public/videos/` is not used.
 Gyan.FFmpeg.Essentials`). H.264 plays everywhere with hardware decoding; `-an` drops the
    audio track (the video is always muted); `+faststart` lets playback begin before the whole
    file has arrived. `-crf` sets quality: lower is better and bigger. 26–27 suits the wide
-   hero (drawn under text and a tint); the mobile hero is 1080 x 1920 at 24 (720 px wide
-   measured 85–87 on a 1080 px phone screen, so it is not worth the saving); the gallery uses 22,
+   hero, which is drawn under text and a tint: the upright file is 1080 x 1920 at 24 (VMAF
+   91.8; 720 px wide measured 85–87 on a 1080 px phone screen, so it is not worth the saving)
+   and the wide crop 1920 x 1080 at 27 (VMAF 86.0 at 1.74 Mbit/s; a crop keeps more detail per
+   pixel than a downscale, so it needs more bits for the same score — 26 measured 87.4 but ran
+   over the 2 Mbit/s cap across the whole film). Measure the whole film, not a sample: a busy
+   stretch can push the average over a cap a 10 s test clears. The gallery uses 22,
    which measured VMAF 92.7–97.2 against the
    4K camera files (95+ is indistinguishable) at 0.7–1.2 Mbit/s. Camera footage in 10-bit
    4:2:2 is converted to the 8-bit 4:2:0 every browser plays by `-pix_fmt yuv420p`, and
@@ -612,13 +619,17 @@ Gyan.FFmpeg.Essentials`). H.264 plays everywhere with hardware decoding; `-an` d
    ```sh
    H264="-c:v libx264 -preset veryslow -profile:v high -pix_fmt yuv420p -movflags +faststart -an"
 
-   # Wide (landscape) video, e.g. the hero on desktop: 1080p and 720p.
+   # Wide (landscape) source: 1080p and 720p.
    # Use fps=25 if the source is 50/60 fps; slow motion doesn't need more.
-   ffmpeg -i in.mp4 -vf "fps=25,scale=1920:-2:flags=lanczos" $H264 -crf 27 name-1080p.mp4
-   ffmpeg -i in.mp4 -vf "fps=25,scale=1280:-2:flags=lanczos" $H264 -crf 26 name-720p.mp4
+   ffmpeg -i in.mp4 -vf "fps=25,scale=1920:-2:flags=lanczos" $H264 -crf 27 name-wide-1080p.mp4
+   ffmpeg -i in.mp4 -vf "fps=25,scale=1280:-2:flags=lanczos" $H264 -crf 26 name-wide-720p.mp4
 
-   # Upright film for the mobile hero: full phone resolution.
+   # Upright source, e.g. the hero film: whole frame for phones, 16:9 band for wider screens.
+   # Pick the band by eye (`crop=W:H:0:<y>`): a tight upright shot has little to spare.
+   UPRIGHT="scale=2160:3840,crop=2160:1216:0:950"
    ffmpeg -i in.mp4 -map 0:v:0 -vf "fps=25,scale=1080:1920:flags=lanczos" $H264 -crf 24 name-mobile.mp4
+   ffmpeg -i in.mp4 -map 0:v:0 -vf "fps=25,$UPRIGHT,scale=1920:1080:flags=lanczos" $H264 -crf 27 name-wide-1080p.mp4
+   ffmpeg -i in.mp4 -map 0:v:0 -vf "fps=25,$UPRIGHT,scale=1280:720:flags=lanczos" $H264 -crf 25 name-wide-720p.mp4
 
    # Portrait clip, e.g. the gallery: one 720px-wide file, named after what it shows.
    ffmpeg -i in.mp4 -map 0:v:0 -vf "fps=25,scale=720:-2:flags=lanczos" $H264 -crf 22 name.mp4
@@ -633,8 +644,8 @@ Gyan.FFmpeg.Essentials`). H.264 plays everywhere with hardware decoding; `-an` d
 
    ```sh
    WEBP="-frames:v 1 -c:v libwebp -quality 95"
-   ffmpeg -i in.mp4 -vf "scale=1920:-2:flags=lanczos" $WEBP name-poster.webp
-   ffmpeg -i in-upright.mp4 -vf "scale=1080:1920:flags=lanczos,format=yuv420p" $WEBP name-poster-mobile.webp
+   ffmpeg -i in.mp4 -vf "scale=1920:-2:flags=lanczos" $WEBP name-poster-wide.webp
+   ffmpeg -i in.mp4 -vf "scale=1080:1920:flags=lanczos,format=yuv420p" $WEBP name-poster-mobile.webp
 
    # Portrait clip: same scale as its video.
    ffmpeg -i in.mp4 -vf "scale=720:-2:flags=lanczos,format=yuv420p" $WEBP name-poster.webp

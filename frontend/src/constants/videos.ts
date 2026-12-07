@@ -15,19 +15,21 @@ const MOBILE_UPRIGHT = "(max-width: 1023px) and (orientation: portrait)";
 
 export const VIDEOS = {
   /**
-   * Home page hero. Laptops and desktops get the wide 1080p video. Phones and tablets held
-   * upright get their own film, shot upright for the mobile layout: 1080 x 1920, 25 fps,
-   * 30 s at CRF 24 (about 1.8 Mbit/s, VMAF 91.8). Anything else (a phone on its side) gets the wide video
-   * at 720p. Browsers that ignore `media` take the first file, so 1080p is listed first.
+   * Home page hero: one 30 s film, cut for the shape of the screen. It was shot upright, so
+   * phones and tablets held upright get it whole (1080 x 1920). Wider screens get a 16:9
+   * band taken from the middle of the same frame (1920 x 1080, and 1280 x 720 for anything
+   * in between, such as a phone on its side) — a crop, because there is no wider footage of
+   * this take. All of it is 25 fps. Browsers that ignore `media` take the first file, so the
+   * wide one, which suits any landscape screen, is listed first.
    */
   hero: {
     sources: [
-      { src: "/videos/hero/hero-1080p.mp4", media: WIDE_SCREEN },
+      { src: "/videos/hero/hero-wide-1080p.mp4", media: WIDE_SCREEN },
       { src: "/videos/hero/hero-mobile.mp4", media: MOBILE_UPRIGHT },
-      { src: "/videos/hero/hero-720p.mp4" },
+      { src: "/videos/hero/hero-wide-720p.mp4" },
     ],
     poster: {
-      src: "/videos/hero/hero-poster.webp",
+      src: "/videos/hero/hero-poster-wide.webp",
       width: 1920,
       height: 1080,
       variants: [
@@ -63,11 +65,6 @@ export const VIDEOS = {
   galleryLegCloseUp: {
     sources: [{ src: "/videos/gallery/leg-massage-close-up.mp4" }],
     poster: { src: "/videos/gallery/leg-massage-close-up-poster.webp", width: 720, height: 1280 },
-  },
-  /** Back massage. Phone footage, kept at its own 464 x 848 and 30 fps. */
-  galleryBackMassage: {
-    sources: [{ src: "/videos/gallery/back-massage.mp4" }],
-    poster: { src: "/videos/gallery/back-massage-poster.webp", width: 464, height: 848 },
   },
   /** A massage table dressed in a Restora towel. */
   galleryTable: {

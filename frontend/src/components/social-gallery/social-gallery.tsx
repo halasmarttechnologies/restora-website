@@ -56,9 +56,9 @@ export function SocialGallery({ heading, action, items }: SocialGalleryProps) {
         onScroll={onScroll}
         className="mt-5 flex snap-x snap-mandatory scroll-smooth gap-3 overflow-x-auto [scrollbar-width:none] motion-reduce:scroll-auto sm:mt-[30px] lg:gap-6"
       >
-        {items.map((item) => (
+        {items.map((item, index) => (
           <li
-            key={item.type === "video" ? item.video.poster.src : item.src}
+            key={`${item.type === "video" ? item.video.poster.src : item.src}-${index}`}
             className="relative aspect-[4/5] w-[70%] shrink-0 snap-start overflow-hidden rounded-lg sm:w-[40%] lg:w-[28%]"
           >
             {item.type === "video" ? (

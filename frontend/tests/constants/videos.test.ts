@@ -78,8 +78,11 @@ describe("the video library", () => {
 describe("the home hero", () => {
   const [desktop, mobile, fallback] = VIDEOS.hero.sources;
 
-  it("keeps the wide 1080p video on laptops and desktops", () => {
-    expect(desktop).toEqual({ src: "/videos/hero/hero-1080p.mp4", media: "(min-width: 1024px)" });
+  it("plays a wide crop of the same film on laptops and desktops", () => {
+    expect(desktop).toEqual({
+      src: "/videos/hero/hero-wide-1080p.mp4",
+      media: "(min-width: 1024px)",
+    });
   });
 
   it("plays its own upright video on phones and tablets held upright", () => {
@@ -95,7 +98,13 @@ describe("the home hero", () => {
     ]);
   });
 
-  it("falls back to the wide 720p video elsewhere, e.g. a phone on its side", () => {
-    expect(fallback).toEqual({ src: "/videos/hero/hero-720p.mp4" });
+  it("falls back to a smaller wide file elsewhere, e.g. a phone on its side", () => {
+    expect(fallback).toEqual({ src: "/videos/hero/hero-wide-720p.mp4" });
+  });
+
+  it("cuts every version from the same film, so each screen sees one piece of footage", () => {
+    const lengths = VIDEOS.hero.sources.map(({ src }) => mp4Info(src).seconds);
+
+    lengths.forEach((seconds) => expect(seconds).toBeCloseTo(lengths[0]!, 1));
   });
 });

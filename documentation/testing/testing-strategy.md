@@ -135,11 +135,12 @@ Tests live in each workspace's `tests/` directory, mirroring `src/`.
   `<main>`, navbar and footer outside it.
 - `frontend/tests/app/page.test.tsx`: home hero and every home section inside `<main>`; the
   gallery alternates videos and photos, opening and closing on a video, and shows every
-  gallery video exactly once.
+  gallery video at least once.
 - `frontend/tests/constants/videos.test.ts`: every video ends with a fallback file; each file
   starts playing before it has fully downloaded (`moov` before `mdat`), runs at most 60 s and
   averages under 2 Mbit/s; posters are the size they declare; no unused file in
-  `public/videos/`.
+  `public/videos/`; and the home hero serves the upright film to phones held upright, a wide
+  crop to everything else, all cut from one take (same length).
 - `frontend/tests/constants/photos.test.ts`: every photo and icon is on disk at the size it
   declares and within its size budget, no file is listed twice, and no unused file sits in
   `public/images/`.

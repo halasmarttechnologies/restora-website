@@ -108,8 +108,8 @@ export const HOME_BRAND_STORY: BrandStoryProps = {
       },
       {
         type: "video",
-        video: VIDEOS.galleryBackMassage,
-        alt: "A therapist massaging a man's back",
+        video: VIDEOS.galleryCityView,
+        alt: "A therapist massaging a client's legs beside a window over the city",
       },
       {
         type: "image",

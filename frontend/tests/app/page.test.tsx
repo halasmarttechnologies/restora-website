@@ -16,7 +16,7 @@ describe("Home page", () => {
     );
   });
 
-  it("shows every gallery video exactly once", () => {
+  it("shows every gallery video at least once", () => {
     const shown = HOME_BRAND_STORY.gallery.items.flatMap((item) =>
       item.type === "video" ? [item.video] : [],
     );
@@ -24,7 +24,6 @@ describe("Home page", () => {
       .filter(([name]) => name.startsWith("gallery"))
       .map(([, video]) => video);
 
-    expect(shown).toHaveLength(galleryVideos.length);
     expect(new Set(shown)).toEqual(new Set(galleryVideos));
   });
 
