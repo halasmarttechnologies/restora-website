@@ -4,6 +4,7 @@ import type {
   ServicePageProps,
   ServiceReview,
   ServiceSpec,
+  TitledText,
 } from "@/components/service-page";
 import type { Service } from "@/types/service";
 
@@ -21,6 +22,8 @@ export interface ServiceContent {
   readonly details: readonly DisclosureItem[];
   /** Slugs of related services, e.g. ["sports-recovery"]. */
   readonly pairings: readonly string[];
+  /** What happens during this treatment. Left out, the shared steps are used. */
+  readonly steps?: readonly TitledText[];
   /** Verified reviews only. Leave out until there are real ones. */
   readonly reviews?: readonly ServiceReview[];
 }
@@ -62,6 +65,7 @@ export function createServicePage(slug: string, content: ServiceContent): Servic
 
   return {
     ...shared,
+    ...(content.steps && { steps: { heading: shared.steps.heading, items: content.steps } }),
     slug,
     service,
     images: rowImages(photos, service.imageSrc),

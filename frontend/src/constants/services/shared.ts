@@ -20,9 +20,9 @@ export const SERVICE_PAGE_SHARED = {
   /** "What's included" checklist in every service hero. */
   included: [
     "A short consultation first",
-    "Warm, plant-based oils",
-    "Fresh linens and a private room",
-    "Water or herbal tea to finish",
+    "A professional massage table",
+    "Fresh linens and warm, plant-based oils",
+    "Salt&Mūd products",
   ],
   steps: {
     heading: "your session",
@@ -49,16 +49,16 @@ export const SERVICE_PAGE_SHARED = {
     heading: "aftercare",
     items: [
       {
-        title: "Drink water",
-        body: "Keep sipping water through the rest of the day to help your muscles recover.",
+        title: "Stand up slowly",
+        body: "You may feel a little lightheaded. Drink water and eat something light.",
       },
       {
-        title: "Take it slow",
-        body: "Give yourself a quiet evening if you can, and leave strenuous exercise until tomorrow.",
+        title: "Keep the day easy",
+        body: "Skip hard exercise for the rest of the day. Gentle stretching and a warm shower can help your muscles settle.",
       },
       {
-        title: "Stay warm",
-        body: "A warm shower or bath helps relaxed muscles stay loose for longer.",
+        title: "Speak to a doctor if needed",
+        body: "Contact your doctor if pain feels severe, keeps getting worse or comes with swelling, numbness or unusual bruising.",
       },
     ],
   },

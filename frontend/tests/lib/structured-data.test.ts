@@ -73,7 +73,7 @@ describe("serviceNode", () => {
       areaServed: { name: "United Arab Emirates" },
       url: `${siteConfig.url}/services/deep-tissue`,
     });
-    expect(node.offers.map(({ price }) => price)).toEqual([350, 540]);
+    expect(node.offers.map(({ price }) => price)).toEqual([350, 540, 620]);
     expect(node.offers.every(({ priceCurrency }) => priceCurrency === "AED")).toBe(true);
   });
 
