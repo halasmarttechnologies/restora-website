@@ -8,12 +8,12 @@ export const CONTACT_REASONS = [
   "Something else",
 ] as const;
 
-/** Placeholder copy; the hours match the footer's support note. */
+/** Approved brand copy; the hours match the booking hours in `constants/booking.ts`. */
 export const CONTACT_CONTENT = {
   heading: "contact us",
   intro: [
-    "Get in touch any time. We're happy to help with bookings, treatments, gift cards or any feedback you have.",
-    "Our team replies every day, 9am to 9pm. We aim to get back to you within one business day.",
+    "Long day? Tight shoulders? One message starts your booking. Restora brings the massage table, fresh linens and Salt&Mūd products to your door, for men and women alike.",
+    "Daily from 9 am, last booking at midnight. Tell us what your body needs today, and we will help you compare the options.",
   ],
 } as const;
 

@@ -2,63 +2,63 @@ import type { BrandStoryProps } from "@/components/brand-story";
 import type { EditorialProps } from "@/components/editorial";
 import type { FeatureBannerProps } from "@/components/feature-banner";
 import type { HeroProps } from "@/components/hero";
-import { ICONS, PHOTOS } from "@/constants/photos";
+import { PHOTOS } from "@/constants/photos";
 import { SITE_NAME } from "@/constants/site";
 import { VIDEOS } from "@/constants/videos";
 
-// Placeholder copy — to be replaced with approved brand copy.
+/** Approved brand copy. */
 export const HOME_HERO: HeroProps = {
-  eyebrow: "At-home massage across the UAE",
-  heading: "Considered treatments for body and mind, delivered with quiet precision.",
-  action: { label: "Discover services", href: "/services" },
+  eyebrow: "Premium home massage in Dubai",
+  heading: "Luxury Massage in Dubai, Delivered to Your Door",
+  action: { label: "Explore the treatments", href: "/services" },
   video: VIDEOS.hero,
 };
 
 export const HOME_FEATURE_BANNER: FeatureBannerProps = {
-  heading: "the signature ritual",
-  body: "Ninety unhurried minutes of warm oil, long flowing strokes and focused pressure, shaped around how you feel on the day and finished with quiet time to rest.",
-  action: { label: "Book the ritual", href: "/book" },
+  heading: "experience luxury home massage in dubai",
+  body: "Travelling to a spa or wellness centre can take time away from your schedule. Restora offers a convenient alternative by bringing a luxury spa experience directly to your home.",
+  action: { label: "Book your session", href: "/book" },
   imageSrc: PHOTOS.signatureRestora.src,
 };
 
 /** Photographs come from the shared library in `constants/photos.ts`. */
 export const HOME_EDITORIAL: EditorialProps = {
   carousel: {
-    heading: "Treatment add-ons",
+    heading: "Other treatments",
     imageSrc: PHOTOS.warmOil.src,
     slides: [
       {
-        name: "Hot Stone",
-        description: "Warm basalt stones to melt deep tension",
-        imageSrc: ICONS.swedishRelaxation.src,
-        action: { label: "Add to booking", href: "/book" },
+        name: "Prenatal",
+        description: "A gentle, carefully positioned session for expecting mothers",
+        imageSrc: PHOTOS.prenatal.src,
+        action: { label: "View treatment", href: "/services/prenatal" },
       },
       {
-        name: "Back Focus",
-        description: "Extra time for back, neck and shoulders",
-        imageSrc: ICONS.deepTissue.src,
-        action: { label: "Add to booking", href: "/book" },
+        name: "Signature Restora",
+        description: "A blend of deep tissue and relaxation techniques, tailored to your body",
+        imageSrc: PHOTOS.signatureRestora.src,
+        action: { label: "View treatment", href: "/services/signature-restora" },
       },
       {
-        name: "Recovery Stretch",
-        description: "Assisted stretching to close your session",
-        imageSrc: ICONS.sportsRecovery.src,
-        action: { label: "Add to booking", href: "/book" },
+        name: "Reflexology",
+        description: "Pressure-point work on the feet, hands and ears to release tension",
+        imageSrc: PHOTOS.reflexology.src,
+        action: { label: "View treatment", href: "/services/reflexology" },
       },
     ],
   },
   stories: [
     {
-      heading: "the gift of rest",
-      body: `Give someone an hour that is entirely their own. ${SITE_NAME} gift cards cover any treatment and arrive beautifully presented, ready to give or to send.`,
+      heading: "relax, recharge and restore your wellbeing",
+      body: "Busy schedules, long working hours and everyday responsibilities can make it difficult to find time for yourself. A relaxation massage in Dubai offers an opportunity to step away from daily activities and enjoy some personal time.",
       imageSrc: PHOTOS.towel.src,
-      action: { label: "Buy a gift card", href: "/contact" },
+      action: { label: "Choose your treatment", href: "/services" },
     },
     {
-      heading: "your first visit",
-      body: "Every first appointment begins with a short consultation, so your therapist can tailor pressure, focus and pace to you. Arrive a little early and leave the rest to us.",
+      heading: "professional massage services at your doorstep",
+      body: "Instead of planning a trip to a spa, you can book a preferred treatment and arrange an appointment at your location. Our mobile massage services are available for apartments, villas, townhouses and penthouses.",
       imageSrc: PHOTOS.headAndFace.src,
-      action: { label: "Learn more", href: "/about" },
+      action: { label: "Arrange your appointment", href: "/book" },
     },
   ],
 };
@@ -124,29 +124,37 @@ export const HOME_BRAND_STORY: BrandStoryProps = {
     ],
   },
   values: {
-    heading: "Our values",
+    heading: "Why choose Restora",
     statement:
-      "To RESTORE, RELAX, and RENEW the body you live in every day, with care that keeps working long after you leave.",
-    action: { label: "Our values", href: "/about" },
+      "Choosing a massage service involves more than selecting a treatment. Comfort, convenience and the overall experience also matter.",
+    action: { label: "About Restora", href: "/about" },
     items: [
       {
-        title: "our approach",
-        body: "Every treatment starts with listening. Pressure, pace and focus are shaped around you, never a script.",
+        title: "convenience at your doorstep",
+        body: "Enjoy massage services without travelling across Dubai. Restora brings the experience to your preferred location, subject to availability.",
       },
       {
-        title: "our therapists",
-        body: "Experienced therapists, trained to one consistent standard of care across every treatment.",
+        title: "personalised treatment options",
+        body: "Different people have different relaxation preferences. Our range of treatments allows you to select an experience that suits your needs and comfort level.",
       },
       {
-        title: "sustainability",
-        body: "Plant-based oils, refillable bottles and freshly laundered linens, chosen to be gentle on skin and on the planet.",
+        title: "flexible session durations",
+        body: "Choose from 60-, 90- or 120-minute sessions depending on the treatment and your preferred experience.",
+      },
+      {
+        title: "comfort and privacy",
+        body: "Enjoy your massage in a familiar environment where you can relax without the distractions of travelling or visiting a busy location.",
+      },
+      {
+        title: "options for men and women",
+        body: "Restora provides massage and wellness options for both men and women, with different treatments available to suit individual preferences.",
       },
     ],
     imageSrc: PHOTOS.prenatal.src,
   },
   milestone: {
-    heading: "make time for you",
-    action: { label: "Plan your visit", href: "/book" },
+    heading: "make relaxation part of your routine",
+    action: { label: "Book your session today", href: "/book" },
     imageSrc: PHOTOS.swedishRelaxation.src,
   },
 };

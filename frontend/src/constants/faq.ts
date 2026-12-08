@@ -20,6 +20,26 @@ export const FAQ_CONTENT: {
           body: "Choose a treatment, pick a date and time, and add your details on our booking page. WhatsApp then opens with your booking written out: tap send, and our team confirms it there. You can also message us on WhatsApp at +971 55 968 5833.",
         },
         {
+          title: "How early should I book?",
+          body: "Message us as early as you can, especially if you have a fixed time in mind.",
+        },
+        {
+          title: "Can I request a same-day session?",
+          body: "Yes, you can send a request. Our team will check availability and reply with your options.",
+        },
+        {
+          title: "How long does each session last?",
+          body: "You can select 60, 90 or 120 minutes. Available durations depend on the treatment, and longer sessions allow more time for specific areas.",
+        },
+        {
+          title: "Can I book for someone else?",
+          body: "Send us their name, contact number and location, along with your own details.",
+        },
+        {
+          title: "How do I reschedule?",
+          body: "Message us on the same WhatsApp number with your name and booking time.",
+        },
+        {
           title: "What is your cancellation policy?",
           body: "Please give us at least 24 hours' notice to cancel or reschedule. Late cancellations and missed appointments may be charged.",
         },
@@ -35,6 +55,10 @@ export const FAQ_CONTENT: {
         {
           title: "Which massage is right for me?",
           body: "Swedish Relaxation suits stress relief and general wellbeing; Deep Tissue and Sports Recovery focus on tension, knots and active bodies. Not sure? Our Signature Restora treatment is tailored to what your body needs on the day.",
+        },
+        {
+          title: "Does Restora serve both men and women?",
+          body: "Yes. Restora welcomes both men and women. Mention any therapist preference while booking, and our team will confirm availability.",
         },
         {
           title: "Can I choose the pressure?",
@@ -56,6 +80,10 @@ export const FAQ_CONTENT: {
         {
           title: "What should I wear?",
           body: "Wear whatever is comfortable. You'll undress to your level of comfort, and you'll be covered with fresh linens throughout, with only the area being treated uncovered.",
+        },
+        {
+          title: "What should I prepare before my visit?",
+          body: "Keep a quiet area clear for the table. A quick shower and a light meal beforehand can help you feel comfortable.",
         },
         {
           title: "Do you offer fragrance-free treatments?",

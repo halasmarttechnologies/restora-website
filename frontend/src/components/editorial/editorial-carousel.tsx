@@ -29,8 +29,9 @@ export function EditorialCarousel({ slides }: CarouselProps) {
         className="flex flex-1 animate-fade-in flex-col motion-reduce:animate-none"
       >
         <div className="flex flex-1 items-center justify-center py-6">
-          <div className="relative aspect-square w-1/2 max-w-[320px]">
-            <Image src={slide.imageSrc} alt="" fill sizes="320px" className="object-contain" />
+          {/* Slides show a treatment photograph, so it fills the square and is cropped. */}
+          <div className="relative aspect-square w-2/3 max-w-[320px] overflow-hidden rounded-lg">
+            <Image src={slide.imageSrc} alt="" fill sizes="320px" className="object-cover" />
           </div>
         </div>
         <p className="text-sm uppercase sm:text-[15px]">{slide.name}</p>

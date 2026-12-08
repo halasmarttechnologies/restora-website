@@ -1,76 +1,75 @@
 import type { AboutProps } from "@/components/about";
 import { PHOTOS } from "@/constants/photos";
-import { FEATURED_SERVICES } from "@/constants/services";
+import { FEATURED_SERVICES, SERVICES } from "@/constants/services";
 import { SITE_NAME } from "@/constants/site";
 
-/** Placeholder copy; photographs come from the shared library in `constants/photos.ts`. */
+/** Approved brand copy; photographs come from the shared library in `constants/photos.ts`. */
 export const ABOUT_CONTENT: AboutProps = {
   hero: {
-    heading: `Welcome to the WORLD of ${SITE_NAME.toLowerCase()}.`,
-    action: { label: "Come in", href: "/book" },
-    imageSrc: PHOTOS.headAndFace.src,
+    heading: "Luxury mobile massage for men and women.",
+    action: { label: "Book on WhatsApp", href: "/book" },
+    imageSrc: PHOTOS.signatureRestora.src,
   },
   founderNote: {
-    heading: "A note from our founders",
-    quote: `At ${SITE_NAME}, our philosophy is simple: make time for the body you live in. Every treatment is built around careful listening, skilled hands and quiet rooms, so you can step out of a busy day and leave feeling lighter, looser and more like yourself.`,
+    heading: "Who we are",
+    quote: `${SITE_NAME} is a massage and bodywork brand built around the way people live today. A spa visit usually means traffic, parking and a waiting room. We remove those steps. Our therapists visit villas, townhouses, penthouses and hotel suites. They arrive with a professional table, fresh linens and Salt&Mūd products. When your session ends, you are already home.`,
     signOff: `The ${SITE_NAME} team`,
   },
   offering: {
-    heading: "curated treatments",
-    body: "Our menu is short on purpose: a handful of massages we do exceptionally well, each one adapted to how your body feels on the day.",
+    heading: "our treatments",
+    body: "Choose from six treatments, each with a clear purpose.",
     action: { label: "The menu", href: "/services" },
-    // Same services as the cards below, so names and links stay in sync.
-    links: FEATURED_SERVICES.map(({ name, href }) => ({ label: name, href })),
+    // Every treatment on the menu, so names and links stay in sync.
+    links: SERVICES.map(({ name, href }) => ({ label: name, href })),
     imageSrc: PHOTOS.swedishRelaxation.src,
   },
   services: FEATURED_SERVICES,
   statement: {
-    heading: "CALM, considered, RESTORATIVE.",
+    heading: "Our name reflects our purpose: to help you RESTORE, RELAX and RENEW.",
     imageSrc: PHOTOS.deepTissue.src,
   },
   philosophy: {
-    heading: "our philosophy",
-    body: "Three ideas shape every visit, from the first conversation to the last quiet minute on the table.",
+    heading: "what makes the experience different",
+    body: "A good massage involves more than pressure. The setting, the preparation and the attention to your needs also shape how you feel.",
     items: [
       {
-        title: "care that listens",
-        body: "Each session starts with a short consultation, so pressure, pace and focus follow how you feel today.",
+        title: "we listen first",
+        body: "Every body carries a different day. Tell us where you feel tight, how much pressure you enjoy and which areas to avoid. Your therapist then shapes the session around you.",
       },
       {
-        title: "skilled, practised hands",
-        body: "Our therapists train in established techniques and refresh them together, so every treatment meets one standard.",
+        title: "we bring the spa to you",
+        body: "You do not need to prepare equipment. Just choose a quiet spot with enough room for a massage table. Your luxury mobile massage turns that corner into a calm retreat.",
       },
       {
-        title: "a lighter footprint",
-        body: "Plant-based oils, refillable bottles and linens laundered at low temperatures: gentle on skin and on the planet.",
+        title: "we respect your space",
+        body: "Your home is personal. We aim to keep every visit calm, neat and discreet, from arrival to goodbye.",
+      },
+      {
+        title: "we fit your schedule",
+        body: "Early starts and late finishes are part of modern life. You can book daily from 9 am, with the last booking at midnight.",
       },
     ],
-    imageSrc: PHOTOS.towel.src,
+    imageSrc: PHOTOS.warmOil.src,
   },
   techniques: {
-    heading: "time-honoured techniques",
-    body: "Proven methods, combined with care and adapted to you. These are the foundations of every treatment on our menu.",
+    heading: "how your visit works",
+    body: "Five-star care should feel simple.",
     techniques: [
       {
-        name: "Warm oils",
-        description: "Gently heated plant oils that help muscles soften and skin stay nourished.",
-        imageSrc: PHOTOS.warmOil.src,
-      },
-      {
-        name: "Long strokes",
-        description: "Flowing, rhythmic movements that ease tension and calm the nervous system.",
-        imageSrc: PHOTOS.signatureRestora.src,
-      },
-      {
-        name: "Pressure points",
+        name: "Book",
         description:
-          "Slow, focused pressure on knots and trigger points to release deep tightness.",
-        imageSrc: PHOTOS.reflexology.src,
+          "Send us your treatment, session length, location and preferred time. You can choose 60, 90 or 120 minutes.",
+        imageSrc: PHOTOS.towel.src,
       },
       {
-        name: "Mindful rest",
+        name: "Relax",
+        description: "Your therapist arrives with the essentials and sets up your space.",
+        imageSrc: PHOTOS.headAndFace.src,
+      },
+      {
+        name: "Restore",
         description:
-          "Unhurried time to breathe and settle, so the benefits last beyond the session.",
+          "Settle in and enjoy your session. Afterwards, rest, drink some water and keep your evening easy.",
         imageSrc: PHOTOS.robeAndSerum.src,
       },
     ],
@@ -78,13 +77,13 @@ export const ABOUT_CONTENT: AboutProps = {
   promise: {
     heading: "Our promise",
     claims: [
-      "trained therapists",
-      "plant-based oils",
-      "private treatment rooms",
-      "fresh linens every visit",
-      "fragrance-free on request",
+      "professional table",
+      "fresh linens",
+      "Salt&Mūd products",
+      "men and women welcome",
+      "daily from 9 am to midnight",
     ],
-    action: { label: "Book now", href: "/book" },
+    action: { label: "Book on WhatsApp", href: "/book" },
     imageSrc: PHOTOS.handsAndWrists.src,
   },
 };
