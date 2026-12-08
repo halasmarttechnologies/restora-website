@@ -393,8 +393,10 @@ the viewport. On smaller screens the gutter shrinks to 12–24px.
   shared `AutoplayVideo` (`eager`, decorative, `sizes="100vw"`) with its pause button in the
   bottom-right corner. A bottom scrim (brand black, 50% to transparent) keeps text legible over
   footage. One film serves every screen: phones and tablets held upright play it whole
-  (`hero-mobile.mp4`), wider screens a 16:9 band from the middle of the same frame
-  (`hero-wide-1080p.mp4`, `hero-wide-720p.mp4`). Each has its own poster, and only the file
+  (`hero-mobile-v2.mp4`), wider screens a 16:9 band from the middle of the same frame
+  (`hero-wide-1080p-v2.mp4`, `hero-wide-720p-v2.mp4`; the `-v2` files start 5 s into the take,
+  and carry a new name because `public/videos` is cached for 30 days). Each has its own
+  poster, and only the file
   that matches downloads.
 
 ### Shared video (`components/autoplay-video/`)

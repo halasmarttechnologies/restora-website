@@ -15,7 +15,7 @@ const MOBILE_UPRIGHT = "(max-width: 1023px) and (orientation: portrait)";
 
 export const VIDEOS = {
   /**
-   * Home page hero: one 30 s film, cut for the shape of the screen. It was shot upright, so
+   * Home page hero: one film, cut for the shape of the screen and trimmed to start 5 s in. It was shot upright, so
    * phones and tablets held upright get it whole (1080 x 1920). Wider screens get a 16:9
    * band taken from the middle of the same frame (1920 x 1080, and 1280 x 720 for anything
    * in between, such as a phone on its side) — a crop, because there is no wider footage of
@@ -24,18 +24,18 @@ export const VIDEOS = {
    */
   hero: {
     sources: [
-      { src: "/videos/hero/hero-wide-1080p.mp4", media: WIDE_SCREEN },
-      { src: "/videos/hero/hero-mobile.mp4", media: MOBILE_UPRIGHT },
-      { src: "/videos/hero/hero-wide-720p.mp4" },
+      { src: "/videos/hero/hero-wide-1080p-v2.mp4", media: WIDE_SCREEN },
+      { src: "/videos/hero/hero-mobile-v2.mp4", media: MOBILE_UPRIGHT },
+      { src: "/videos/hero/hero-wide-720p-v2.mp4" },
     ],
     poster: {
-      src: "/videos/hero/hero-poster-wide.webp",
+      src: "/videos/hero/hero-poster-wide-v2.webp",
       width: 1920,
       height: 1080,
       variants: [
         {
           media: MOBILE_UPRIGHT,
-          src: "/videos/hero/hero-poster-mobile.webp",
+          src: "/videos/hero/hero-poster-mobile-v2.webp",
           width: 1080,
           height: 1920,
         },

@@ -25,7 +25,7 @@ describe("proxy (coming-soon mode)", () => {
     "/_next/static/chunks/app.js",
     "/images/banners/x.webp",
     "/icons/favicon.ico",
-    "/videos/hero/hero-wide-1080p.mp4",
+    "/videos/hero/hero-wide-1080p-v2.mp4",
     "/favicon.ico",
     "/manifest.webmanifest",
   ])("never runs for assets such as %s", (url) => {
