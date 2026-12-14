@@ -128,6 +128,32 @@ limited. So a visitor can't type a bold "_Quote:_ AED 1" that passes for one of 
 own lines, or hide or reverse text. The price always comes from the price list, never from
 the form.
 
+### Analytics (the Google tag)
+
+Google Tag Manager container **GTM-5VC7N3VM**, added by `GoogleTag`
+(`components/analytics/`) in the root layout, so it is on every page exactly once — Google
+refuses more than one tag per page. `next/script` loads it `afterInteractive`, so it never
+competes with the hero video or the first paint.
+
+- **Settings** are in `config/analytics.ts`. `NEXT_PUBLIC_GTM_ID` points a deployment at a
+  different container without a code change.
+- **It only loads on the real production site** (`isAnalyticsEnabled`): never in `next dev`,
+  never on a Vercel preview. A copy of the site should not report its page views as real
+  visits. GTM's own Preview mode is unaffected, since it runs against the live site.
+- **The Content-Security-Policy had to be opened for it** (`GOOGLE_TAG` in `next.config.ts`):
+  `googletagmanager.com` for the container and any Google tag it loads, the
+  `google-analytics.com` / `analytics.google.com` hosts for the measurements (GA4 picks a
+  regional one, hence the wildcards), and `tagassistant.google.com` for Preview mode. Without
+  these the container is blocked and no tag runs. **Anyone who can publish in the container
+  can run JavaScript on this site**, so keep access to it tight; if GTM goes, remove the
+  entries with it.
+- **The privacy policy says so** (`constants/legal.ts`, "Cookies and analytics"). It
+  previously promised no analytics cookies, which this makes untrue. There is no consent
+  banner: visitors are told, not asked. See the note there before launching in a market that
+  requires consent first.
+- `tests/config/analytics.test.ts` fails if the tag would load outside production, or if the
+  policy stops allowing Google, or starts allowing anything else.
+
 ### Search (SEO)
 
 Every page is found by its own title and description, has one canonical address, previews as

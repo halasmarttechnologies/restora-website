@@ -152,6 +152,9 @@ Tests live in each workspace's `tests/` directory, mirroring `src/`.
 - `frontend/tests/app/book-page.test.tsx`: the form pre-filled from a service page link, live
   quote for groups, errors and focus on an incomplete booking, WhatsApp opened (new tab,
   `noopener`) with the whole booking, the confirmation and "Change booking".
+- `frontend/tests/config/analytics.test.ts`: the Google tag loads only on the production site
+  (not in development, not on a preview deployment), uses the configured container, and the
+  Content-Security-Policy allows Google's hosts while still refusing every other origin.
 - `frontend/tests/app/seo.test.ts`: every page's canonical, own preview, title and
   description length, and that no two pages share a title or description.
 - `frontend/tests/app/sitemap.test.ts`: the sitemap lists every page once on the site's

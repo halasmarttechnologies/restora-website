@@ -5,6 +5,7 @@ import { siteConfig } from "@/config/site";
 import { LANGUAGE } from "@/i18n";
 
 import "./globals.css";
+import { GoogleTag } from "@/components/analytics";
 import { StructuredData } from "@/components/structured-data";
 import { businessGraph } from "@/lib/structured-data";
 
@@ -36,6 +37,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang={LANGUAGE} className="antialiased">
       <body>
+        <GoogleTag />
         <StructuredData data={businessGraph()} />
         {children}
       </body>

@@ -55,9 +55,9 @@ root: `npx vercel link` (choose Root Directory `frontend`), then `npx vercel --p
 
 Notes:
 
-- The Content-Security-Policy only allows this site's own origin, so the Vercel Toolbar
-  (comments on preview deployments) is blocked. Add `https://vercel.live` to the relevant
-  directives in `next.config.ts` if the team wants it.
+- The Content-Security-Policy allows this site's own origin plus Google Tag Manager (see
+  `GOOGLE_TAG` in `next.config.ts`). The Vercel Toolbar (comments on preview deployments) is
+  still blocked; add `https://vercel.live` to the relevant directives if the team wants it.
 - `npm audit` reports a ReDoS advisory in `picomatch`, pulled in only by development tools
   (Vitest, Vite, ESLint). Production dependencies have no known vulnerabilities
   (`npm audit --omit=dev`).
@@ -97,7 +97,8 @@ Set in `frontend/next.config.ts` and covered by `frontend/tests/config/next-conf
 - **React Strict Mode** (`reactStrictMode: true`): extra development-only checks; no effect on
   production output.
 - **Headers on every route:**
-  - `Content-Security-Policy`: everything same-origin only; no plugins (`object-src 'none'`);
+  - `Content-Security-Policy`: same-origin only, apart from the Google Tag Manager hosts
+    listed in `GOOGLE_TAG`; no plugins (`object-src 'none'`);
     forms post only to this site; the site cannot be framed (`frame-ancestors 'none'`); HTTP
     sub-resources upgraded to HTTPS. Nonces are not used because they force every page to
     render dynamically; `'unsafe-inline'` is therefore allowed for scripts and styles

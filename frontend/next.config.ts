@@ -3,6 +3,23 @@ import type { NextConfig } from "next";
 const isDev = process.env.NODE_ENV === "development";
 
 /**
+ * Hosts Google Tag Manager needs. Without these the container is blocked and no tag runs:
+ * `googletagmanager.com` serves the container and any Google tag it loads, and the
+ * `google-analytics.com` / `analytics.google.com` hosts receive the measurements (GA4 picks a
+ * regional one, hence the wildcards). `tagassistant.google.com` is GTM's own Preview mode.
+ *
+ * This is a real widening of what may run here: whoever can publish in the container can run
+ * JavaScript on the site, so keep access to it tight. Remove these entries if GTM goes.
+ */
+const GOOGLE_TAG = {
+  script: "https://www.googletagmanager.com",
+  connect:
+    "https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com",
+  image: "https://www.googletagmanager.com https://*.google-analytics.com",
+  frame: "https://www.googletagmanager.com https://tagassistant.google.com",
+};
+
+/**
  * Content-Security-Policy without nonces, so pages stay statically prerendered
  * (see node_modules/next/dist/docs/01-app/02-guides/content-security-policy.md).
  * `'unsafe-inline'` is required by Next.js inline bootstrap scripts and React `style` props;
@@ -10,12 +27,13 @@ const isDev = process.env.NODE_ENV === "development";
  */
 const contentSecurityPolicy = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
+  `script-src 'self' 'unsafe-inline' ${GOOGLE_TAG.script}${isDev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' blob: data:",
+  `img-src 'self' blob: data: ${GOOGLE_TAG.image}`,
   "media-src 'self'",
   "font-src 'self'",
-  "connect-src 'self'",
+  `connect-src 'self' ${GOOGLE_TAG.connect}`,
+  `frame-src 'self' ${GOOGLE_TAG.frame}`,
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",

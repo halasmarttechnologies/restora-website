@@ -35,9 +35,10 @@ export const PRIVACY_POLICY: ContentPage = {
       ],
     },
     {
-      heading: "Cookies",
+      heading: "Cookies and analytics",
       paragraphs: [
-        "This website does not use advertising or analytics cookies. If that changes, we will update this policy and ask for your consent where required.",
+        "We use Google Tag Manager and Google Analytics to understand how the site is used: which pages people visit, which treatments they look at and how they reached us. These set cookies in your browser and send Google information about your visit, including your approximate location and the device you are on.",
+        "We use this only to improve the site. We do not use advertising cookies and we do not sell your information. You can stop this with your browser's cookie settings, or with Google's opt-out add-on.",
       ],
     },
     {
