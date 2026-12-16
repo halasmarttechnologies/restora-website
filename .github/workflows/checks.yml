@@ -1,0 +1,38 @@
+# Runs the same checks as `npm run verify` locally: formatting, lint, types, tests and a
+# production build of both workspaces. No secrets are needed; the build reads none.
+#
+# This does not hold back a deploy. Vercel builds from the same push independently, so a red
+# run here tells you a problem shipped rather than stopping it. To make it a gate, work on
+# branches and require this check to pass before merging to main.
+name: Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# A new push to the same branch cancels the run still going for the old one.
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Format, lint, types, tests, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          # Matches `engines.node` in frontend/package.json.
+          node-version: 24
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Verify
+        run: npm run verify
