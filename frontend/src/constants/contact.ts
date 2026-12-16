@@ -21,7 +21,7 @@ export const CONTACT_CONTENT = {
 export const BOOKING_CONTENT = {
   heading: "book a treatment",
   intro: [
-    "Choose your treatment, date and time, then tell us where to come. Our therapists visit you at home, at a hotel or at the office, anywhere in the UAE.",
+    "Choose your treatment, date and time, then tell us where to come. Our therapists visit you at home, at a hotel or at the office, anywhere in Dubai.",
     "When you send your booking, WhatsApp opens with it written out. Tap send, and our team confirms your appointment there.",
   ],
 } as const;

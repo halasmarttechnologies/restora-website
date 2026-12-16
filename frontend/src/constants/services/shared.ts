@@ -74,11 +74,11 @@ export const SERVICE_PAGE_SHARED = {
    */
   photos: [
     PHOTOS.headAndFace.src,
-    PHOTOS.warmOil.src,
+    PHOTOS.legsAndFeet.src,
     PHOTOS.signatureRestora.src,
     PHOTOS.handsAndWrists.src,
     PHOTOS.sportsRecovery.src,
-    PHOTOS.robeAndSerum.src,
+    PHOTOS.reflexology.src,
   ],
 } as const satisfies Pick<
   ServicePageProps,

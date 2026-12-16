@@ -49,7 +49,7 @@ export const ABOUT_CONTENT: AboutProps = {
         body: "Early starts and late finishes are part of modern life. You can book daily from 9 am, with the last booking at midnight.",
       },
     ],
-    imageSrc: PHOTOS.warmOil.src,
+    imageSrc: PHOTOS.reflexology.src,
   },
   techniques: {
     heading: "how your visit works",
@@ -70,7 +70,7 @@ export const ABOUT_CONTENT: AboutProps = {
         name: "Restore",
         description:
           "Settle in and enjoy your session. Afterwards, rest, drink some water and keep your evening easy.",
-        imageSrc: PHOTOS.robeAndSerum.src,
+        imageSrc: PHOTOS.legsAndFeet.src,
       },
     ],
   },

@@ -45,7 +45,7 @@ export const FAQ_CONTENT: {
         },
         {
           title: "Where does the treatment take place?",
-          body: "Wherever suits you, anywhere in the UAE: at home, at your hotel or at the office. Your therapist comes to you and starts with a short consultation before your treatment begins.",
+          body: "Wherever suits you in Dubai: at home, at your hotel or at the office. Your therapist comes to you and starts with a short consultation before your treatment begins.",
         },
       ],
     },

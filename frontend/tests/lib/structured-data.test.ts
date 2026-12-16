@@ -34,13 +34,13 @@ describe("businessGraph", () => {
   const [business, website] = businessGraph(now)["@graph"];
   if (!business || !website) throw new Error("business graph is incomplete");
 
-  it("describes Restora as a business serving the whole UAE", () => {
+  it("describes Restora as a business serving Dubai", () => {
     expect(business).toMatchObject({
       "@type": "HealthAndBeautyBusiness",
       name: "Restora",
       url: `${siteConfig.url}/`,
       telephone: `+${WHATSAPP.number}`,
-      areaServed: { "@type": "Country", name: "United Arab Emirates" },
+      areaServed: { "@type": "City", name: "Dubai" },
       currenciesAccepted: "AED",
     });
   });
@@ -70,7 +70,7 @@ describe("serviceNode", () => {
     expect(node).toMatchObject({
       "@type": "Service",
       name: "Deep Tissue",
-      areaServed: { name: "United Arab Emirates" },
+      areaServed: { name: "Dubai" },
       url: `${siteConfig.url}/services/deep-tissue`,
     });
     expect(node.offers.map(({ price }) => price)).toEqual([350, 540, 620]);

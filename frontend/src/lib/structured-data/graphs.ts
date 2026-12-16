@@ -26,7 +26,12 @@ const absolute = (path: string) => new URL(path, siteConfig.url).href;
 const BUSINESS_ID = absolute("/#business");
 const WEBSITE_ID = absolute("/#website");
 
-const UAE = { "@type": "Country", name: "United Arab Emirates" } as const;
+/** Where treatments are offered. Bookings are Dubai only (see EMIRATES in constants/booking.ts). */
+const SERVICE_AREA = {
+  "@type": "City",
+  name: "Dubai",
+  containedInPlace: { "@type": "Country", name: "United Arab Emirates" },
+} as const;
 const EVERY_DAY = [
   "Monday",
   "Tuesday",
@@ -73,7 +78,7 @@ export const HOME_CRUMB: Crumb = { name: SITE_NAME, path: "/" };
 
 /**
  * Restora itself, on every page: a health and beauty business that comes to its clients
- * anywhere in the UAE (so no street address), with its hours, phone and price range; and the
+ * anywhere in Dubai (so no street address), with its hours, phone and price range; and the
  * website it publishes.
  */
 export function businessGraph(now: Date | null = null) {
@@ -92,7 +97,7 @@ export function businessGraph(now: Date | null = null) {
         telephone: phone,
         priceRange: priceRange(now),
         currenciesAccepted: "AED",
-        areaServed: UAE,
+        areaServed: SERVICE_AREA,
         openingHoursSpecification: {
           "@type": "OpeningHoursSpecification",
           dayOfWeek: EVERY_DAY,
@@ -132,7 +137,7 @@ export function serviceNode(service: Service, description: string, now: Date | n
     url,
     image: absolute(service.imageSrc),
     provider: { "@id": BUSINESS_ID },
-    areaServed: UAE,
+    areaServed: SERVICE_AREA,
     offers: service.durations.flatMap((minutes) => {
       const price = quote(minutes, 1, now);
       return price

@@ -25,7 +25,7 @@ export const HOME_FEATURE_BANNER: FeatureBannerProps = {
 export const HOME_EDITORIAL: EditorialProps = {
   carousel: {
     heading: "Other treatments",
-    imageSrc: PHOTOS.warmOil.src,
+    imageSrc: PHOTOS.legsAndFeet.src,
     slides: [
       {
         name: "Prenatal",
@@ -150,7 +150,7 @@ export const HOME_BRAND_STORY: BrandStoryProps = {
         body: "Restora provides massage and wellness options for both men and women, with different treatments available to suit individual preferences.",
       },
     ],
-    imageSrc: PHOTOS.prenatal.src,
+    imageSrc: PHOTOS.legsAndFeet.src,
   },
   milestone: {
     heading: "make relaxation part of your routine",

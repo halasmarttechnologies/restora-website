@@ -37,16 +37,11 @@ export const BOOKING_DAYS = 30;
 /** Most people in one booking, e.g. 2 for a couple. */
 export const MAX_GUESTS = 4;
 
-/** Where the treatment takes place: Restora comes to the client, anywhere in the UAE. */
-export const EMIRATES = [
-  "Dubai",
-  "Abu Dhabi",
-  "Sharjah",
-  "Ajman",
-  "Umm Al Quwain",
-  "Ras Al Khaimah",
-  "Fujairah",
-] as const;
+/**
+ * Where the treatment takes place. Restora comes to the client, in Dubai. Add an emirate here
+ * to offer it: the booking form lists these and the server accepts only these.
+ */
+export const EMIRATES = ["Dubai"] as const;
 
 export const THERAPIST_PREFERENCES = [
   "No preference",

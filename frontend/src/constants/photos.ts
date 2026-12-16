@@ -62,19 +62,24 @@ export const PHOTOS = {
     height: 1336,
     alt: "A therapist's hands sweeping the length of a client's back during a full body massage",
   },
+  /**
+   * A pregnant client on the table, a therapist's hands at her shoulders. The one photograph
+   * here that is not Restora's own: Pexels (photo 19666196, Jonathan Borba), whose licence
+   * allows commercial use without attribution. Replace it as soon as there is a real one.
+   */
+  prenatal: {
+    src: "/images/treatments/prenatal-expecting.jpg",
+    width: 2000,
+    height: 1334,
+    alt: "A pregnant woman lying on a massage table while a therapist works on her shoulders",
+  },
+
   /** Thumbs working into the sole of a foot. */
   reflexology: {
     src: "/images/treatments/reflexology.jpg",
     width: 2000,
     height: 1336,
     alt: "A therapist's thumbs pressing into the sole of a foot during reflexology",
-  },
-  /** Lower legs and ankles held over a Restora towel. */
-  prenatal: {
-    src: "/images/treatments/prenatal.jpg",
-    width: 2000,
-    height: 1320,
-    alt: "A therapist holding a client's lower legs and ankles over a Restora towel",
   },
 
   /** Fingertips at the temples and brow, face up. */
@@ -91,19 +96,12 @@ export const PHOTOS = {
     height: 1336,
     alt: "A therapist massaging a client's hands over a Restora towel",
   },
-  /** Massage oil poured into an open palm. */
-  warmOil: {
-    src: "/images/details/warm-oil.webp",
-    width: 1290,
-    height: 1219,
-    alt: "Massage oil poured into an open palm",
-  },
-  /** A serum dropper held in a white robe. */
-  robeAndSerum: {
-    src: "/images/details/robe-and-serum.webp",
-    width: 1076,
-    height: 1462,
-    alt: "A serum dropper held by a client in a white robe",
+  /** Lower legs and ankles held over a Restora towel. */
+  legsAndFeet: {
+    src: "/images/details/legs-and-feet.jpg",
+    width: 2000,
+    height: 1320,
+    alt: "A therapist holding a client's lower legs and ankles over a Restora towel",
   },
 } as const satisfies Record<string, Photo>;
 
