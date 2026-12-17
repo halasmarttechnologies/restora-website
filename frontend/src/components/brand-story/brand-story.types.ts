@@ -17,14 +17,7 @@ export interface ValuesPanelProps extends Omit<ValuesContent, "imageSrc"> {
   readonly headingId: string;
 }
 
-export interface MilestoneBannerProps {
-  readonly heading: string;
-  readonly action: CallToAction;
-  readonly imageSrc: string;
-}
-
 export interface BrandStoryProps {
   readonly gallery: SocialGalleryProps;
   readonly values: ValuesContent;
-  readonly milestone: MilestoneBannerProps;
 }

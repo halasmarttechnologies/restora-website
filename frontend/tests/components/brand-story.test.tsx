@@ -26,11 +26,6 @@ const content: BrandStoryProps = {
     ],
     imageSrc: "/images/values.webp",
   },
-  milestone: {
-    heading: "test milestone",
-    action: { label: "Plan your visit", href: "/book" },
-    imageSrc: "/images/milestone.webp",
-  },
 };
 
 /** Fakes a 1000px-wide strip in a 500px viewport (jsdom has no layout), scrolled to `scrollLeft`. */
@@ -136,19 +131,6 @@ describe("BrandStory", () => {
 
       expect(region.querySelector("img")).toHaveAttribute("alt", "");
       expect(firstImageSrc(region)).toContain(content.values.imageSrc);
-    });
-  });
-
-  describe("milestone banner", () => {
-    it("renders its heading, call to action and decorative photo", () => {
-      render(<BrandStory {...content} />);
-
-      const region = screen.getByRole("region", { name: content.milestone.heading });
-      expect(
-        within(region).getByRole("link", { name: content.milestone.action.label }),
-      ).toHaveAttribute("href", content.milestone.action.href);
-      expect(region.querySelector("img")).toHaveAttribute("alt", "");
-      expect(firstImageSrc(region)).toContain(content.milestone.imageSrc);
     });
   });
 });

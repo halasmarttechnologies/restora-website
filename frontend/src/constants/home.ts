@@ -2,6 +2,7 @@ import type { BrandStoryProps } from "@/components/brand-story";
 import type { EditorialProps } from "@/components/editorial";
 import type { FeatureBannerProps } from "@/components/feature-banner";
 import type { HeroProps } from "@/components/hero";
+import type { MilestoneBannerProps } from "@/components/milestone-banner";
 import { PHOTOS } from "@/constants/photos";
 import { SITE_NAME } from "@/constants/site";
 import { INSTAGRAM } from "@/constants/social";
@@ -153,9 +154,11 @@ export const HOME_BRAND_STORY: BrandStoryProps = {
     ],
     imageSrc: PHOTOS.legsAndFeet.src,
   },
-  milestone: {
-    heading: "make relaxation part of your routine",
-    action: { label: "Book your session today", href: "/book" },
-    imageSrc: PHOTOS.swedishRelaxation.src,
-  },
+};
+
+/** The wide photo banner that closes the home page, above the footer. */
+export const HOME_MILESTONE: MilestoneBannerProps = {
+  heading: "make relaxation part of your routine",
+  action: { label: "Book your session today", href: "/book" },
+  imageSrc: PHOTOS.swedishRelaxation.src,
 };

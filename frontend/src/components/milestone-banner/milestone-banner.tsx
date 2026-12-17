@@ -2,11 +2,14 @@ import Image from "next/image";
 
 import { PillLink } from "@/components/pill-link";
 
-import type { MilestoneBannerProps } from "./brand-story.types";
+import type { MilestoneBannerProps } from "./milestone-banner.types";
 
 const HEADING_ID = "milestone-banner-heading";
 
-/** Wide photo card with an uppercase headline and call to action in the top-left corner. */
+/**
+ * Wide photo card with an uppercase headline and call to action in the top-left corner. The
+ * home page closes with it, just above the footer.
+ */
 export function MilestoneBanner({ heading, action, imageSrc }: MilestoneBannerProps) {
   return (
     <section

@@ -2,7 +2,13 @@ import { screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
 import Home from "@/app/(site)/page";
-import { HOME_BRAND_STORY, HOME_EDITORIAL, HOME_FEATURE_BANNER, HOME_HERO } from "@/constants/home";
+import {
+  HOME_BRAND_STORY,
+  HOME_EDITORIAL,
+  HOME_FEATURE_BANNER,
+  HOME_HERO,
+  HOME_MILESTONE,
+} from "@/constants/home";
 import { VIDEOS } from "@/constants/videos";
 
 import { renderPage } from "./render-page";
@@ -39,16 +45,29 @@ describe("Home page", () => {
     renderPage(<Home />);
 
     const main = screen.getByRole("main");
-    const { gallery, values, milestone } = HOME_BRAND_STORY;
+    const { gallery, values } = HOME_BRAND_STORY;
     [
       "Featured services",
-      "packages & pricing",
       HOME_FEATURE_BANNER.heading,
       HOME_EDITORIAL.carousel.heading,
       ...HOME_EDITORIAL.stories.map(({ heading }) => heading),
       gallery.heading,
       values.heading,
-      milestone.heading,
+      "packages & pricing",
+      HOME_MILESTONE.heading,
     ].forEach((name) => expect(main).toContainElement(screen.getByRole("region", { name })));
+  });
+
+  it("ends with packages and pricing, then the closing banner, just before the footer", () => {
+    renderPage(<Home />);
+
+    const sections = [...screen.getByRole("main").children];
+    const headingOf = (section: Element | undefined) =>
+      section?.getAttribute("aria-labelledby") &&
+      document.getElementById(section.getAttribute("aria-labelledby") ?? "")?.textContent;
+    expect(sections.slice(-2).map(headingOf)).toEqual([
+      "packages & pricing",
+      HOME_MILESTONE.heading,
+    ]);
   });
 });

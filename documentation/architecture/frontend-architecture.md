@@ -69,7 +69,7 @@ group and the contact reason are all left out. Turn it on and every one of them 
 
 ### Packages and pricing (`components/packages/`)
 
-`Packages` is the price list on the home page (after the featured services) and on
+`Packages` is the price list on the home page (last, before the closing banner) and on
 `/services` (after the cards), with `id="packages"` so a link can jump to it. Each group
 ("Sessions", "Packages") is a row of white `PackageCard`s: name, price, an optional note and a
 "Book now" button. Sessions come from `REGULAR_PRICES` through `quote()`, so they follow any
@@ -527,7 +527,7 @@ object-cover`); the poster comes first in the DOM, so the video paints over it o
     reduced motion). Its row heading is visually hidden.
   - Other rows: `StoryPanel` with a lowercase headline, short copy and a dark `PillLink`,
     anchored to the bottom of the panel.
-- `BrandStory`: three blocks from `HOME_BRAND_STORY` in `constants/home.ts`; photographs
+- `BrandStory`: two blocks from `HOME_BRAND_STORY` in `constants/home.ts`; photographs
   from `PHOTOS` (see Images below).
   - `SocialGallery` (Client Component): off-white panel with a lowercase heading, a dark
     "Find us on social" `PillLink`, and a horizontally scrolling photo strip (snap points,
@@ -543,8 +543,10 @@ object-cover`); the poster comes first in the DOM, so the video paints over it o
   - Values row (`SplitRow`, photo on the right): `ValuesPanel` with a large statement, a dark
     `PillLink`, and an expandable list built on native `<details>` (no JavaScript); `+`
     rotates to `×` when open. Row heading is visually hidden.
-  - `MilestoneBanner`: wide photo card (4:5 phones, 16:9 tablets, 9:5 desktop) with an
-    uppercase headline and light `PillLink` in the top-left over a soft top scrim.
+- `Packages` (see Packages and pricing): the price list, after the values row.
+- `MilestoneBanner` (`components/milestone-banner/`, content `HOME_MILESTONE`): the closing
+  wide photo card (4:5 phones, 16:9 tablets, 9:5 desktop) with an uppercase headline and light
+  `PillLink` in the top-left over a soft top scrim, just above the footer.
 - `Footer` (`<footer>`, outside `<main>`): off-white rounded card. Content from
   `constants/footer.ts` (`FOOTER_CONTENT`).
   - Oversized lowercase wordmark, decorative (`aria-hidden`). Sized in container units
