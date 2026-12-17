@@ -15,7 +15,7 @@ import { LOCALE, messages } from "@/i18n";
 const MINUTE = 60_000;
 const DAY_MINUTES = 24 * 60;
 
-/** Every start time of a day, in minutes after midnight (9:00 am … midnight). */
+/** Every start time of a day, in minutes after midnight (10:00 am … midnight). */
 const ALL_START_TIMES: readonly number[] = Array.from(
   { length: (BOOKING_HOURS.last - BOOKING_HOURS.first) / BOOKING_HOURS.step + 1 },
   (_, index) => BOOKING_HOURS.first + index * BOOKING_HOURS.step,

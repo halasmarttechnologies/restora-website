@@ -69,7 +69,7 @@ describe("Book page", () => {
     expect(within(form()).getByRole("radio", { name: "Thursday, 10 December 2026" })).toBeChecked();
     expect(field("combobox", "Time")).toHaveValue("18:30");
     expect(quote()).toHaveTextContent("Thursday, 10 December 2026, 6:30 pm");
-    expect(quote()).toHaveTextContent("AED 540");
+    expect(quote()).toHaveTextContent("AED 690");
   });
 
   it("ignores an unknown treatment and a date that has passed", () => {
@@ -86,8 +86,8 @@ describe("Book page", () => {
 
     choose("People", "2");
 
-    expect(quote()).toHaveTextContent("AED 1,080");
-    expect(quote()).toHaveTextContent("You save AED 300");
+    expect(quote()).toHaveTextContent("AED 1,380");
+    expect(quote()).not.toHaveTextContent("You save");
   });
 
   it("explains what's missing and opens nothing until the booking is complete", () => {
@@ -122,7 +122,7 @@ describe("Book page", () => {
     expect(message).toContain("*Treatment:* Sports Recovery");
     expect(message).toContain("*Date:* Thursday, 10 December 2026");
     expect(message).toContain("*Time:* 6:30 pm (UAE time)");
-    expect(message).toContain("*Quote:* AED 540 (grand opening price; usually AED 690)");
+    expect(message).toContain("*Quote:* AED 690");
     expect(message).toContain("*Name:* Jane Doe");
     expect(message).toContain("*Location:* Marina Gate 1, apt 1203, Dubai");
   });

@@ -127,7 +127,7 @@ export const en = {
     uaeTime: (time: string) => `${time} (UAE time)`,
     midnight: "Midnight, at the end of that day (UAE time)",
     perPersonDetail: (guests: number, each: string) => `${guests} × ${each}`,
-    offerDetail: (usual: string) => `grand opening price; usually ${usual}`,
+    offerDetail: (offer: string, usual: string) => `${offer.toLowerCase()} price; usually ${usual}`,
     priceOnRequest: "Price to be confirmed by the Restora team",
   },
   steps: {
@@ -191,6 +191,17 @@ export const en = {
     subscribing: "Subscribing…",
     agreement: "By signing up, you agree to our",
     privacyPolicy: "Privacy Policy",
+  },
+  whatsapp: {
+    /** Over the phone number, which can be called or messaged. */
+    callOrMessage: "Call or WhatsApp",
+    chat: "Chat on WhatsApp",
+    hours: "Hours",
+    /** Read after a link's own name, for a link that leaves the site for WhatsApp. */
+    opensWhatsApp: "(opens WhatsApp)",
+  },
+  packages: {
+    perPerson: "Per person",
   },
   formMessages: {
     checkFields: "Please check the highlighted fields.",

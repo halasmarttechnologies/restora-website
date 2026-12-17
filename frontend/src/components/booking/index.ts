@@ -5,5 +5,5 @@ export type { BookingScheduleProps } from "./booking-schedule";
 export type { BookingFormProps, BookingRequestProps } from "./booking.types";
 export { DurationOptions } from "./duration-options";
 export type { DurationOptionsProps } from "./duration-options";
-export { PriceTag } from "./price-tag";
+export { AedPrice, PriceTag } from "./price-tag";
 export { useNow } from "./use-now";

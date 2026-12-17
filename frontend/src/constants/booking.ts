@@ -18,15 +18,18 @@ export const WHATSAPP = {
  */
 export const UAE_UTC_OFFSET_MINUTES = 4 * 60;
 
-/** Start times, in minutes after midnight. From the flyer: daily from 9am, last booking 12am. */
+/** Start times, in minutes after midnight: daily from 10am, last booking at midnight. */
 export const BOOKING_HOURS = {
-  /** First start: 9:00 am. */
-  first: 9 * 60,
+  /** First start: 10:00 am. */
+  first: 10 * 60,
   /** Last start: midnight at the end of the chosen day. */
   last: 24 * 60,
   /** Minutes between start times. */
   step: 30,
 } as const;
+
+/** Opening hours as people read them. Keep in step with `BOOKING_HOURS`. */
+export const OPENING_HOURS = "Daily, 10am to 12am (midnight)";
 
 /** A same-day booking must start at least this far ahead, so a therapist can travel. */
 export const MIN_NOTICE_MINUTES = 120;
@@ -55,16 +58,23 @@ export const THERAPIST_PREFERENCES = [
  */
 export const REGULAR_PRICES: Readonly<Record<number, number>> = { 60: 450, 90: 690, 120: 800 };
 
-/** A limited-time price list shown with the regular price struck through. */
-export const OFFER = {
-  name: "Grand opening",
-  note: "First 2 weeks only",
-  /** e.g. "60-minute massage, AED 350 · usually AED 450 · save 22% on every duration". */
-  summary: "60-minute massage AED 350 · usually AED 450 · save 22% on every duration",
-  prices: { 60: 350, 90: 540, 120: 620 } as Readonly<Record<number, number>>,
+/** A limited-time price list, shown with the regular price struck through. */
+export interface Offer {
+  readonly name: string;
+  readonly note: string;
+  /** One line for the service pages, e.g. "60-minute massage AED 350 · usually AED 450". */
+  readonly summary: string;
+  /** Offer price per person in AED, by length. A length missing here costs the regular price. */
+  readonly prices: Readonly<Record<number, number>>;
   /**
    * When the offer ends, as a UAE date and time (e.g. "2026-12-21T00:00:00+04:00"). After it,
-   * regular prices show everywhere without a code change. `null` runs it until removed.
+   * regular prices show without a code change. `null` runs it until removed.
    */
-  endsAt: null as string | null,
-} as const;
+  readonly endsAt: string | null;
+}
+
+/**
+ * The offer running now, or `null` for regular prices everywhere. The grand opening
+ * (60/90/120 min at AED 350/540/620) ended on 16 December 2026.
+ */
+export const OFFER: Offer | null = null;

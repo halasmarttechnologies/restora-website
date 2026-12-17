@@ -30,6 +30,11 @@ export const PAGE_SEO = {
     description:
       "Restora brings considered massage and wellness treatments to your home, hotel or office across Dubai. Our approach, our therapists and what we stand for.",
   },
+  corporate: {
+    title: "Corporate Wellness in Dubai",
+    description:
+      "Corporate wellness for teams in Dubai: Restora brings massage to your office. Ask about packages for your company on WhatsApp at +971 55 968 5833.",
+  },
   book: {
     title: "Book a Massage at Home",
     description:
@@ -38,7 +43,7 @@ export const PAGE_SEO = {
   contact: {
     title: "Contact Restora",
     description:
-      "Questions about bookings, treatments or gift cards? Message Restora on WhatsApp at +971 55 968 5833 or send us a note. We reply every day, 9am to 9pm.",
+      "Questions about bookings or treatments? Call or WhatsApp Restora on +971 55 968 5833, or send us a note. We're here daily, 10am to midnight.",
   },
   faq: {
     title: "Massage FAQ",

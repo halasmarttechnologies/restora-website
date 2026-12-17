@@ -1,5 +1,16 @@
 import type { FaqGroup } from "@/components/faq";
+import { FEATURES } from "@/config/features";
 import { SITE_NAME } from "@/constants/site";
+
+const GIFT_CARDS: FaqGroup = {
+  heading: "Gift cards",
+  items: [
+    {
+      title: "How do gift cards work?",
+      body: `${SITE_NAME} gift cards can be used for any treatment on our menu. They are valid for the period shown on the card and can't be exchanged for cash.`,
+    },
+  ],
+};
 
 /** Placeholder answers; keep them consistent with the Terms (cancellations, gift cards). */
 export const FAQ_CONTENT: {
@@ -91,14 +102,6 @@ export const FAQ_CONTENT: {
         },
       ],
     },
-    {
-      heading: "Gift cards",
-      items: [
-        {
-          title: "How do gift cards work?",
-          body: `${SITE_NAME} gift cards can be used for any treatment on our menu. They are valid for the period shown on the card and can't be exchanged for cash.`,
-        },
-      ],
-    },
+    ...(FEATURES.giftCards ? [GIFT_CARDS] : []),
   ],
 };

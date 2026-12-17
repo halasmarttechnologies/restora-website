@@ -12,6 +12,7 @@ const PAGES = [
   "/services",
   "/book",
   "/about",
+  "/corporate-wellness",
   "/blogs",
   "/faq",
   "/contact",

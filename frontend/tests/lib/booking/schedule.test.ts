@@ -24,12 +24,12 @@ describe("uaeClock", () => {
 });
 
 describe("startTimes", () => {
-  it("offers every half hour from 9 am to midnight on a later day", () => {
+  it("offers every half hour from 10 am to midnight on a later day", () => {
     const times = startTimes("2026-12-10", uae("2026-12-08T12:00:00"));
 
-    expect(times[0]).toBe(9 * 60);
+    expect(times[0]).toBe(10 * 60);
     expect(times.at(-1)).toBe(24 * 60);
-    expect(times).toHaveLength(31);
+    expect(times).toHaveLength(29);
   });
 
   it("starts today's times at least two hours from now", () => {

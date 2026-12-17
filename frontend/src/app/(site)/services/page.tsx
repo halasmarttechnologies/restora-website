@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 
+import { Packages } from "@/components/packages";
 import { ServicesOverview } from "@/components/services-overview";
+import { PACKAGES_CONTENT } from "@/constants/packages";
 import { SERVICES_OVERVIEW } from "@/constants/services-menu";
 import { pageMetadata } from "@/config/metadata";
 import { PAGE_SEO } from "@/constants/seo";
@@ -10,7 +12,7 @@ import { SERVICES } from "@/constants/services";
 
 export const metadata: Metadata = pageMetadata({ ...PAGE_SEO.services, path: "/services" });
 
-/** /services: every service, filterable by category. Each card links to its own page. */
+/** /services: every service, filterable by category, then the price list. */
 export default function ServicesPage() {
   return (
     <>
@@ -21,6 +23,7 @@ export default function ServicesPage() {
         )}
       />
       <ServicesOverview {...SERVICES_OVERVIEW} />
+      <Packages {...PACKAGES_CONTENT} />
     </>
   );
 }

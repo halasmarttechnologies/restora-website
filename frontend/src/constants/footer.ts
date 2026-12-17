@@ -1,10 +1,12 @@
 import type { FooterContent } from "@/components/footer";
+import { FEATURES } from "@/config/features";
+import { OPENING_HOURS } from "@/constants/booking";
 import { SITE_NAME } from "@/constants/site";
+import { SOCIAL_LINKS } from "@/constants/social";
 
 /**
- * Placeholder copy and links: social URLs point to each network's home page until the brand
- * handles exist, and most internal pages are not built yet. The year is fixed (rather than
- * computed) so the footer stays statically prerendered; update it each January.
+ * The year is fixed (rather than computed) so the footer stays statically prerendered;
+ * update it each January.
  */
 export const FOOTER_CONTENT: FooterContent = {
   newsletter: {
@@ -18,19 +20,15 @@ export const FOOTER_CONTENT: FooterContent = {
       items: [
         { label: "Services", href: "/services" },
         { label: "Our story", href: "/about" },
-        { label: "Gift cards", href: "/contact" },
+        { label: "Corporate wellness", href: "/corporate-wellness" },
+        ...(FEATURES.giftCards ? [{ label: "Gift cards", href: "/contact" }] : []),
         { label: "Blogs", href: "/blogs" },
         { label: "Book a treatment", href: "/book" },
       ],
     },
     {
       title: "Social",
-      items: [
-        { label: "Instagram", href: "https://www.instagram.com/" },
-        { label: "TikTok", href: "https://www.tiktok.com/" },
-        { label: "Pinterest", href: "https://www.pinterest.com/" },
-        { label: "YouTube", href: "https://www.youtube.com/" },
-      ],
+      items: SOCIAL_LINKS,
     },
     {
       title: "Official",
@@ -45,7 +43,7 @@ export const FOOTER_CONTENT: FooterContent = {
     {
       title: "Support",
       items: [
-        "We're here every day, 9am to 9pm.",
+        `We're here ${OPENING_HOURS.toLowerCase()}.`,
         "Drop us a note anytime.",
         { label: "Get in touch", href: "/contact" },
       ],

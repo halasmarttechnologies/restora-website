@@ -1,5 +1,6 @@
 import { SocialGallery } from "@/components/social-gallery";
 import { SplitRow } from "@/components/split-row";
+import { FEATURES } from "@/config/features";
 
 import { ServiceAftercare } from "./service-aftercare";
 import { ServiceDetails } from "./service-details";
@@ -29,7 +30,7 @@ const ROW = {
  * 2. Photo strip ("felt by you")
  * 3. Split rows, alternating the text and photo sides:
  *    specs · how you'll feel · your session (steps) · good to know · aftercare · pairs well with
- * 4. Gift card row
+ * 4. Gift card row (while `FEATURES.giftCards` is on)
  * 5. Reviews
  *
  * Every service uses this one layout; only the content differs (see `constants/services/`).
@@ -80,7 +81,7 @@ export function ServicePage({
         <ServicePairings headingId={ROW.pairings} {...pairings} />
       </SplitRow>
 
-      <ServiceGift {...gift} />
+      {FEATURES.giftCards && <ServiceGift {...gift} />}
       <ServiceReviews {...reviews} />
     </>
   );

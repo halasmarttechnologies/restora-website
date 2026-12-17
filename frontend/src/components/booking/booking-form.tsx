@@ -19,6 +19,7 @@ import {
   type BookingErrors,
   type BookingInput,
 } from "@/lib/booking";
+import { PRIMARY_BUTTON } from "@/styles/button";
 
 import { BookingQuote } from "./booking-quote";
 import { BookingSchedule } from "./booking-schedule";
@@ -239,10 +240,7 @@ export function BookingForm({ services, initial }: BookingFormProps) {
               {text.errors.summary}
             </p>
           )}
-          <button
-            type="submit"
-            className="h-12 w-full cursor-pointer rounded-full bg-brand-black text-sm tracking-[0.04em] text-brand-white uppercase transition-opacity hover:opacity-85"
-          >
+          <button type="submit" className={PRIMARY_BUTTON}>
             {text.submit}
           </button>
           <p className="text-center text-xs leading-relaxed text-brand-black/60">

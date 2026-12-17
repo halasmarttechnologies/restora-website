@@ -1,20 +1,22 @@
 import { WHATSAPP } from "@/constants/booking";
 import { messages } from "@/i18n";
 
-import { formatAed, quote, type Quote } from "./pricing";
+import { activeOffer, formatAed, quote, type Quote } from "./pricing";
 import { formatBookingDate, formatTime } from "./schedule";
 import type { Booking } from "./validate";
 
 const MIDNIGHT = 24 * 60;
 
 /** The quote line: total, the per-person split for groups, and the offer's usual price. */
-function quoteText(price: Quote | null): string {
+function quoteText(price: Quote | null, offerName: string | undefined): string {
   const text = messages.bookingMessage;
   if (!price) return text.priceOnRequest;
 
   const details = [
     ...(price.guests > 1 ? [text.perPersonDetail(price.guests, formatAed(price.perPerson))] : []),
-    ...(price.offer ? [text.offerDetail(formatAed(price.regularTotal))] : []),
+    ...(price.offer && offerName
+      ? [text.offerDetail(offerName, formatAed(price.regularTotal))]
+      : []),
   ];
   const total = formatAed(price.total);
   return details.length > 0 ? `${total} (${details.join(", ")})` : total;
@@ -39,7 +41,10 @@ export function bookingMessage(booking: Booking, reference: string, now: Date | 
     line(text.guests, messages.booking.guestCount(booking.guests)),
     line(text.date, formatBookingDate(booking.date)),
     line(text.time, time),
-    line(text.quote, quoteText(quote(booking.minutes, booking.guests, now))),
+    line(
+      text.quote,
+      quoteText(quote(booking.minutes, booking.guests, now), activeOffer(now)?.name),
+    ),
     "",
     line(text.name, booking.name),
     line(text.location, `${booking.address}, ${booking.emirate}`),

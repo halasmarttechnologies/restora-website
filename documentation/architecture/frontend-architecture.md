@@ -17,15 +17,17 @@ frontend/
 │   │       ├── layout.tsx   Shared frame: announcement bar, navbar, <main>, footer
 │   │       ├── page.tsx     Home (/)
 │   │       ├── about/page.tsx   About (/about)
-│   │       ├── contact/page.tsx Contact form (/contact)
+│   │       ├── contact/page.tsx Phone, WhatsApp chat and contact form (/contact)
+│   │       ├── corporate-wellness/page.tsx   Wellness for teams (/corporate-wellness)
 │   │       ├── services/<service>/page.tsx   One folder per service (/services/<service>)
 │   │       └── privacy/, terms/, accessibility/, faq/   Text pages on the shared PagePanel
 │   ├── actions/       Server Actions ("use server"): newsletter sign-up, contact form
 │   ├── components/    One folder per component (see below)
-│   ├── config/        Runtime configuration (site metadata, env-derived values)
+│   ├── config/        Runtime configuration (site metadata, env-derived values, feature switches)
 │   ├── constants/     Static, compile-time content (copy, links, image paths)
 │   ├── hooks/         Client hooks (use-scroll-direction)
 │   ├── lib/           Framework-free logic (email, contact-form and attachment validation)
+│   ├── styles/        Shared class strings (`PRIMARY_BUTTON`), for `<button>`, `<Link>` or `<a>`
 │   └── types/         Shared domain types (NavLink, CallToAction, FeaturedService)
 └── tests/             Mirrors src/ (components, app, actions, lib)
 ```
@@ -56,8 +58,38 @@ sections**: the group's `layout.tsx` supplies the announcement bar, the sticky n
 
 Shared building blocks (`SplitRow`, `PillLink`, `ArrowButton`, `FeaturedServices`,
 `DisclosureList`, `SocialGallery`, `AutoplayVideo`, `SectionHeading` / `SectionLabel`,
-`TextLink`, `PagePanel`, `ContentSections`) are reused across pages
-instead of copied.
+`TextLink`, `PagePanel`, `ContentSections`, `Packages`, `WhatsAppContact`) are reused across
+pages instead of copied.
+
+### Feature switches (`config/features.ts`)
+
+`FEATURES` turns finished but unlaunched parts of the site off in one place. `giftCards` is
+off: gift cards can't be bought yet, so the footer link, the service-page gift row, the FAQ
+group and the contact reason are all left out. Turn it on and every one of them returns.
+
+### Packages and pricing (`components/packages/`)
+
+`Packages` is the price list on the home page (after the featured services) and on
+`/services` (after the cards), with `id="packages"` so a link can jump to it. Each group
+("Sessions", "Packages") is a row of white `PackageCard`s: name, price, an optional note and a
+"Book now" button. Sessions come from `REGULAR_PRICES` through `quote()`, so they follow any
+running `OFFER` (usual price struck through) and "Book now" opens `/book`. Packages are listed
+in `constants/packages.ts`; their "Book now" opens WhatsApp in a new tab with the package and
+its price typed in.
+
+### Corporate wellness (`/corporate-wellness`)
+
+A `PagePanel` with a short introduction (`constants/corporate.ts`) and a `WhatsAppContact`
+card whose chat opens with a corporate enquiry typed in. "Corporate" is in the main menu after
+About, and in the footer. Add the company packages to `constants/corporate.ts` when they are
+set.
+
+### WhatsApp contact card (`components/whatsapp-contact/`)
+
+`WhatsAppContact` is a white card with Restora's number (`tel:` link, "Call or WhatsApp"),
+the opening hours (`OPENING_HOURS`) and a "Chat on WhatsApp" button that opens `wa.me` in a new
+tab with the page's `message` typed in. Used on `/contact` (above the form) and
+`/corporate-wellness`.
 
 ### Coming-soon page (`/coming-soon`)
 
@@ -112,10 +144,12 @@ taps send in their own WhatsApp, and the team confirms there.
 | `text.ts`             | Cleans typed text before it enters the message (see below)            |
 | `message.ts`          | The WhatsApp message, the `wa.me` link, the booking reference         |
 
-Rules live in **`constants/booking.ts`**: hours (every 30 min from 9 am to midnight), notice
-(2 hours), window (30 days), up to 4 people, the seven emirates, regular prices and `OFFER`.
-Set `OFFER.endsAt` to end the offer: the pages switch to regular prices by themselves (the
-structured data on the next deploy). A length with no listed price (45 min) is quoted by the
+Rules live in **`constants/booking.ts`**: hours (every 30 min from 10 am to midnight, with
+`OPENING_HOURS` as people read them), notice (2 hours), window (30 days), up to 4 people, the
+emirates served (Dubai), regular prices and `OFFER`. `OFFER` is `null` while no offer runs
+(the grand opening ended on 16 December 2026). To run one, set it to an `Offer`; give it an
+`endsAt` and the pages switch back to regular prices by themselves (the structured data on the
+next deploy). A length with no listed price (45 min) is quoted by the
 team.
 
 Dates and times are worked out in the browser (`useNow`): pages are pre-built, so the server
@@ -248,7 +282,7 @@ Sections, top to bottom (mirroring the reference product page):
    `ServiceOutcomes` (three large words), `ServiceSteps` (client carousel, one step at a time),
    `ServiceDetails` (`DisclosureList`), `ServiceAftercare` (`<ol>` with large numbers),
    `ServicePairings` (pill links to related services).
-4. `ServiceGift`: gift-card row.
+4. `ServiceGift`: gift-card row, shown only while `FEATURES.giftCards` is on.
 5. `ServiceReviews`: average rating and review cards, or an invitation to share one when there
    are none. **Only add verified reviews**; none are included yet.
 
@@ -514,9 +548,11 @@ object-cover`); the poster comes first in the DOM, so the video paints over it o
 - `Footer` (`<footer>`, outside `<main>`): off-white rounded card. Content from
   `constants/footer.ts` (`FOOTER_CONTENT`).
   - Oversized lowercase wordmark, decorative (`aria-hidden`). Sized in container units
-    (`@container` + `text-[36.8cqw]`) so it spans the footer's width at every screen size.
+    (`@container` + `text-[34.3cqw]`) so `restora.` spans the footer's width at every size.
   - Below a divider: newsletter sign-up (left, with a vertical divider on desktop) and a
     `nav` labelled "Footer" with four `FooterColumn`s (Navigate, Social, Official, Support).
+    Social lists only the accounts in `constants/social.ts` (Instagram, `@restora_ae`), which
+    also feed the business's `sameAs` in the structured data.
     Column items are links or plain text notes; external links open in a new tab with
     `rel="noopener noreferrer"`.
   - `NewsletterForm` (Client Component): labelled email field + Subscribe button using
@@ -768,3 +804,8 @@ Gyan.FFmpeg.Essentials`). H.264 plays everywhere with hardware decoding; `-an` d
   presenting invented reviews as genuine is illegal in many jurisdictions.
 - All copy and nav links are placeholders and need brand approval. Service cards show a
   duration rather than a price until pricing is confirmed.
+- **Founder photo** of Bilal and Heidi for the About page: to follow from the client.
+- **Corporate wellness** packages and details: to follow; the page has an introduction and a
+  WhatsApp enquiry until then.
+- **Packages layout**: a reference site was mentioned but not yet supplied.
+- **Late hours**: Friday to Sunday may extend to 2am once the client confirms.

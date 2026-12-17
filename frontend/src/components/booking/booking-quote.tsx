@@ -1,8 +1,14 @@
 import Image from "next/image";
 
-import { OFFER } from "@/constants/booking";
 import { messages } from "@/i18n";
-import { formatAed, formatBookingDate, formatTime, parseTime, quote } from "@/lib/booking";
+import {
+  activeOffer,
+  formatAed,
+  formatBookingDate,
+  formatTime,
+  parseTime,
+  quote,
+} from "@/lib/booking";
 import type { Service } from "@/types/service";
 
 import { PriceTag } from "./price-tag";
@@ -26,6 +32,7 @@ export interface BookingQuoteProps {
 export function BookingQuote({ service, minutes, guests, date, time, now }: BookingQuoteProps) {
   const start = parseTime(time);
   const price = minutes ? quote(minutes, guests, now) : null;
+  const offer = activeOffer(now);
 
   return (
     <section
@@ -69,10 +76,10 @@ export function BookingQuote({ service, minutes, guests, date, time, now }: Book
             <span className="uppercase">{messages.booking.total}</span>
             <PriceTag price={price} total className="text-base" />
           </p>
-          {price && price.saving > 0 && (
+          {offer && price && price.saving > 0 && (
             <p className="mt-1 text-right text-xs text-brand-black/70">
-              {messages.booking.youSave(formatAed(price.saving))} · {OFFER.name},{" "}
-              {OFFER.note.toLowerCase()}
+              {messages.booking.youSave(formatAed(price.saving))} · {offer.name},{" "}
+              {offer.note.toLowerCase()}
             </p>
           )}
         </div>

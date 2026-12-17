@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 
 import { messages } from "@/i18n";
+import { PRIMARY_BUTTON } from "@/styles/button";
 
 const HEADING_ID = "booking-sent-heading";
 
@@ -40,12 +41,7 @@ export function BookingSent({ url, reference, onEdit }: BookingSentProps) {
       <p className="text-xs tracking-[0.06em] uppercase">
         {text.reference} <span className="whitespace-nowrap">{reference}</span>
       </p>
-      <a
-        href={url}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="flex h-12 w-full items-center justify-center rounded-full bg-brand-black text-sm tracking-[0.04em] text-brand-white uppercase transition-opacity hover:opacity-85"
-      >
+      <a href={url} target="_blank" rel="noopener noreferrer" className={PRIMARY_BUTTON}>
         {text.open}
       </a>
       <button

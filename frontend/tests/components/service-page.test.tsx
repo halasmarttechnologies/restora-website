@@ -2,6 +2,7 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { ServicePage, type ServicePageProps } from "@/components/service-page";
+import { FEATURES } from "@/config/features";
 import type { Service } from "@/types/service";
 
 const service = (name: string, slug: string): Service => ({
@@ -150,12 +151,12 @@ describe("ServicePage", () => {
   describe("booking", () => {
     afterEach(() => vi.useRealTimers());
 
-    it("shows each length's price, with the usual price struck through", () => {
+    it("shows each length's price", () => {
       render(<ServicePage {...content} />);
 
       const form = screen.getByRole("form", { name: "Book Test Massage" });
       expect(within(form).getByRole("radio", { name: "60 min" })).toHaveAccessibleDescription(
-        "AED 350, Usually AED 450 per person",
+        "AED 450 per person",
       );
     });
 
@@ -263,12 +264,12 @@ describe("ServicePage", () => {
     ).toHaveAttribute("href", "/services/other-massage");
   });
 
-  it("offers the service as a gift", () => {
+  it("leaves out the gift card row while gift cards are switched off", () => {
+    expect(FEATURES.giftCards).toBe(false);
     render(<ServicePage {...content} />);
 
-    expect(
-      within(region("give the gift of rest")).getByRole("link", { name: "Buy a gift card" }),
-    ).toHaveAttribute("href", "/gift-cards");
+    expect(screen.queryByRole("region", { name: "give the gift of rest" })).toBeNull();
+    expect(screen.queryByRole("link", { name: "Buy a gift card" })).toBeNull();
   });
 
   describe("reviews", () => {

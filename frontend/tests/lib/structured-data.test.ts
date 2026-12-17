@@ -34,6 +34,10 @@ describe("businessGraph", () => {
   const [business, website] = businessGraph(now)["@graph"];
   if (!business || !website) throw new Error("business graph is incomplete");
 
+  it("names Restora's Instagram account as the same business", () => {
+    expect(business).toMatchObject({ sameAs: ["https://www.instagram.com/restora_ae/"] });
+  });
+
   it("describes Restora as a business serving Dubai", () => {
     expect(business).toMatchObject({
       "@type": "HealthAndBeautyBusiness",
@@ -45,10 +49,10 @@ describe("businessGraph", () => {
     });
   });
 
-  it("gives its hours every day from 9 am and its price range", () => {
+  it("gives its hours every day from 10 am and its price range", () => {
     expect(business).toMatchObject({
-      openingHoursSpecification: { opens: "09:00", closes: "23:59" },
-      priceRange: "AED 350–800",
+      openingHoursSpecification: { opens: "10:00", closes: "23:59" },
+      priceRange: "AED 450–800",
     });
     expect(business.openingHoursSpecification!.dayOfWeek).toHaveLength(7);
   });
@@ -73,13 +77,13 @@ describe("serviceNode", () => {
       areaServed: { name: "Dubai" },
       url: `${siteConfig.url}/services/deep-tissue`,
     });
-    expect(node.offers.map(({ price }) => price)).toEqual([350, 540, 620]);
+    expect(node.offers.map(({ price }) => price)).toEqual([450, 690, 800]);
     expect(node.offers.every(({ priceCurrency }) => priceCurrency === "AED")).toBe(true);
   });
 
   it("leaves out a length without a listed price", () => {
     expect(serviceNode(reflexology, "Reflexology.", now).offers.map(({ price }) => price)).toEqual([
-      350,
+      450,
     ]);
   });
 });

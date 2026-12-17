@@ -43,7 +43,7 @@ describe("bookingMessage", () => {
         "*Guests:* 2 people",
         "*Date:* Tuesday, 15 December 2026",
         "*Time:* 6:30 pm (UAE time)",
-        "*Quote:* AED 700 (2 × AED 350, grand opening price; usually AED 900)",
+        "*Quote:* AED 900 (2 × AED 450)",
         "",
         "*Name:* Jane Doe",
         "*Location:* Marina Gate 1, apt 1203, Dubai",
@@ -64,7 +64,8 @@ describe("bookingMessage", () => {
 
     expect(text).toContain("*Time:* Midnight, at the end of that day (UAE time)");
     expect(text).toContain("*Guests:* 1 person");
-    expect(text).toContain("*Quote:* AED 350 (grand opening price; usually AED 450)");
+    expect(text).toContain("*Quote:* AED 450");
+    expect(text).not.toContain("usually");
     expect(text).not.toContain("*Therapist:*");
     expect(text).not.toContain("*Notes:*");
   });

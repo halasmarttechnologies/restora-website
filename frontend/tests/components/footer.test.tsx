@@ -39,6 +39,23 @@ describe("Footer", () => {
     expect(within(footer).getByRole("link", { name: label })).toHaveAttribute("href", href);
   });
 
+  it("links only Restora's Instagram account under Social", () => {
+    const social = FOOTER_CONTENT.linkGroups.find(({ title }) => title === "Social");
+
+    expect(social?.items).toEqual([
+      { label: "Instagram", href: "https://www.instagram.com/restora_ae/" },
+    ]);
+  });
+
+  it("no longer offers gift cards, and gives the opening hours", () => {
+    const footer = renderFooter();
+
+    expect(within(footer).queryByRole("link", { name: "Gift cards" })).toBeNull();
+    expect(
+      within(footer).getByText("We're here daily, 10am to 12am (midnight)."),
+    ).toBeInTheDocument();
+  });
+
   it("opens external links in a new tab safely", () => {
     const footer = renderFooter();
 

@@ -30,6 +30,16 @@ describe("Navbar", () => {
     expect(logo).toHaveTextContent(`${SITE_NAME}.`);
   });
 
+  it("links to the Corporate wellness page", () => {
+    render(<Navbar />);
+    const nav = screen.getByRole("navigation", { name: "Primary" });
+
+    expect(within(nav).getAllByRole("link", { name: "Corporate" })[0]).toHaveAttribute(
+      "href",
+      "/corporate-wellness",
+    );
+  });
+
   it("links to Blogs and Contact, and no longer to Journal or Account", () => {
     render(<Navbar />);
     const nav = screen.getByRole("navigation", { name: "Primary" });

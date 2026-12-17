@@ -3,9 +3,9 @@
 import { useState } from "react";
 
 import { BookingSchedule, DurationOptions, useNow } from "@/components/booking";
-import { OFFER } from "@/constants/booking";
 import { messages } from "@/i18n";
-import { isBookable, isOfferActive, parseTime } from "@/lib/booking";
+import { activeOffer, isBookable, parseTime } from "@/lib/booking";
+import { PRIMARY_BUTTON } from "@/styles/button";
 
 import type { ServiceBookingProps } from "./service-page.types";
 
@@ -19,6 +19,7 @@ import type { ServiceBookingProps } from "./service-page.types";
  */
 export function ServiceBooking({ slug, serviceName, durations }: ServiceBookingProps) {
   const now = useNow();
+  const offer = activeOffer(now);
   const [minutes, setMinutes] = useState(durations[0]);
   const [date, setDate] = useState("");
   const [time, setTime] = useState("");
@@ -38,13 +39,13 @@ export function ServiceBooking({ slug, serviceName, durations }: ServiceBookingP
     >
       <input type="hidden" name="service" value={slug} />
 
-      {isOfferActive(now) && (
+      {offer && (
         <p className="rounded-md bg-brand-background px-3 py-2 text-xs leading-relaxed">
           <span className="uppercase">
-            {OFFER.name} · {OFFER.note}
+            {offer.name} · {offer.note}
           </span>
           <br />
-          {OFFER.summary}
+          {offer.summary}
         </p>
       )}
 
@@ -64,10 +65,7 @@ export function ServiceBooking({ slug, serviceName, durations }: ServiceBookingP
         onTimeChange={setTime}
       />
 
-      <button
-        type="submit"
-        className="h-12 w-full cursor-pointer rounded-full bg-brand-black text-sm tracking-[0.04em] text-brand-white uppercase transition-opacity hover:opacity-85"
-      >
+      <button type="submit" className={PRIMARY_BUTTON}>
         {messages.booking.bookNow}
       </button>
       <p className="-mt-3 text-center text-xs text-brand-black/60">

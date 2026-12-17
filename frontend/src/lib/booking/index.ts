@@ -4,7 +4,7 @@
  * visitor sends the message from their own WhatsApp.
  */
 export { bookingMessage, bookingReference, whatsappLink } from "./message";
-export { formatAed, isOfferActive, quote, type Quote } from "./pricing";
+export { activeOffer, formatAed, quote, type Quote } from "./pricing";
 export {
   addDays,
   bookableDates,

@@ -46,7 +46,7 @@ export const ABOUT_CONTENT: AboutProps = {
       },
       {
         title: "we fit your schedule",
-        body: "Early starts and late finishes are part of modern life. You can book daily from 9 am, with the last booking at midnight.",
+        body: "Early starts and late finishes are part of modern life. You can book daily from 10 am, with the last booking at midnight.",
       },
     ],
     imageSrc: PHOTOS.reflexology.src,
@@ -81,7 +81,7 @@ export const ABOUT_CONTENT: AboutProps = {
       "fresh linens",
       "Salt&Mūd products",
       "men and women welcome",
-      "daily from 9 am to midnight",
+      "daily from 10 am to midnight",
     ],
     action: { label: "Book on WhatsApp", href: "/book" },
     imageSrc: PHOTOS.handsAndWrists.src,

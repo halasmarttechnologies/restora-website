@@ -1,4 +1,4 @@
-import { OFFER, REGULAR_PRICES } from "@/constants/booking";
+import { OFFER, REGULAR_PRICES, type Offer } from "@/constants/booking";
 import { LOCALE } from "@/i18n";
 
 /** The price of a booking: one length of treatment for a number of people. */
@@ -16,15 +16,15 @@ export interface Quote {
   readonly offer: boolean;
 }
 
-type Offer = Pick<typeof OFFER, "prices" | "endsAt">;
-
 /**
- * Whether the offer runs at `now`. With no end date it always does. `now` is `null` before
- * the browser has read the clock (pages are pre-built); the offer is assumed to run until then.
+ * The offer running at `now`, or `null`. An offer with no end date always runs. `now` is
+ * `null` before the browser has read the clock (pages are pre-built); an offer is assumed to
+ * run until then.
  */
-export function isOfferActive(now: Date | null, offer: Offer = OFFER): boolean {
-  if (!offer.endsAt || !now) return true;
-  return now.getTime() < Date.parse(offer.endsAt);
+export function activeOffer(now: Date | null, offer: Offer | null = OFFER): Offer | null {
+  if (!offer) return null;
+  if (!offer.endsAt || !now) return offer;
+  return now.getTime() < Date.parse(offer.endsAt) ? offer : null;
 }
 
 /** The price of `minutes` for `guests` people, or `null` if that length has no listed price. */
@@ -32,12 +32,12 @@ export function quote(
   minutes: number,
   guests: number,
   now: Date | null,
-  offer: Offer = OFFER,
+  offer: Offer | null = OFFER,
 ): Quote | null {
   const regular = REGULAR_PRICES[minutes];
   if (regular === undefined) return null;
 
-  const offerPrice = isOfferActive(now, offer) ? offer.prices[minutes] : undefined;
+  const offerPrice = activeOffer(now, offer)?.prices[minutes];
   const perPerson = offerPrice ?? regular;
   return {
     perPerson,

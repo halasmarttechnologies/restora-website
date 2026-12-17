@@ -1,12 +1,13 @@
 import { SITE_ICONS, SOCIAL_PREVIEW } from "@/config/metadata";
 import { siteConfig } from "@/config/site";
-import { BOOKING_HOURS, OFFER, REGULAR_PRICES, WHATSAPP } from "@/constants/booking";
+import { BOOKING_HOURS, REGULAR_PRICES, WHATSAPP } from "@/constants/booking";
 import { HOME_SEO } from "@/constants/seo";
 import { SITE_NAME } from "@/constants/site";
+import { SOCIAL_LINKS } from "@/constants/social";
 import type { BlogPost } from "@/components/blog";
 import type { FaqGroup } from "@/components/faq";
 import { LANGUAGE } from "@/i18n";
-import { isOfferActive, quote } from "@/lib/booking";
+import { activeOffer, quote } from "@/lib/booking";
 import type { Service } from "@/types/service";
 
 /**
@@ -16,7 +17,7 @@ import type { Service } from "@/types/service";
  *
  * Pages are pre-built, and Next.js won't read the clock while it builds them, so `now` is
  * `null` by default: prices follow the configured offer, as the pages do before the browser
- * knows the time. When an offer ends (`OFFER.endsAt`), redeploy so this data drops it too.
+ * knows the time. When an offer ends (`OFFER` in constants/booking.ts), redeploy so this data drops it too.
  */
 
 const CONTEXT = "https://schema.org";
@@ -45,9 +46,9 @@ const EVERY_DAY = [
 const clock = (minutes: number) =>
   `${String(Math.floor(minutes / 60) % 24).padStart(2, "0")}:${String(minutes % 60).padStart(2, "0")}`;
 
-/** "AED 350–800": the cheapest price on offer to the most expensive regular price. */
+/** "AED 450–800": the cheapest price (an offer's, while one runs) to the most expensive regular price. */
 function priceRange(now: Date | null): string {
-  const prices = Object.values(isOfferActive(now) ? OFFER.prices : REGULAR_PRICES);
+  const prices = Object.values(activeOffer(now)?.prices ?? REGULAR_PRICES);
   return `AED ${Math.min(...prices)}–${Math.max(...Object.values(REGULAR_PRICES))}`;
 }
 
@@ -95,6 +96,7 @@ export function businessGraph(now: Date | null = null) {
         logo: absolute(SITE_ICONS.png[1].url),
         image: absolute(SOCIAL_PREVIEW.url),
         telephone: phone,
+        sameAs: SOCIAL_LINKS.map(({ href }) => href),
         priceRange: priceRange(now),
         currenciesAccepted: "AED",
         areaServed: SERVICE_AREA,

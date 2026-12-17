@@ -4,6 +4,7 @@ import type { FeatureBannerProps } from "@/components/feature-banner";
 import type { HeroProps } from "@/components/hero";
 import { PHOTOS } from "@/constants/photos";
 import { SITE_NAME } from "@/constants/site";
+import { INSTAGRAM } from "@/constants/social";
 import { VIDEOS } from "@/constants/videos";
 
 /** Approved brand copy. */
@@ -67,7 +68,7 @@ export const HOME_EDITORIAL: EditorialProps = {
 export const HOME_BRAND_STORY: BrandStoryProps = {
   gallery: {
     heading: `you + ${SITE_NAME}`,
-    action: { label: "Find us on social", href: "https://www.instagram.com/" },
+    action: { label: "Find us on social", href: INSTAGRAM.url },
     // Videos and photos alternate, opening and closing on a video.
     items: [
       { type: "video", video: VIDEOS.galleryRobe, alt: "A woman wearing a white Restora robe" },

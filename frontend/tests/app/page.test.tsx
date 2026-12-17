@@ -42,6 +42,7 @@ describe("Home page", () => {
     const { gallery, values, milestone } = HOME_BRAND_STORY;
     [
       "Featured services",
+      "packages & pricing",
       HOME_FEATURE_BANNER.heading,
       HOME_EDITORIAL.carousel.heading,
       ...HOME_EDITORIAL.stories.map(({ heading }) => heading),
