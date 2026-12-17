@@ -86,6 +86,14 @@ describe("Editorial", () => {
       ]);
     });
 
+    it("loads the slide photo at the panel's full size, like the photo beside it", () => {
+      const region = renderCarousel();
+
+      const slidePhoto = within(region).getByRole("group", { name: "1 of 2" }).querySelector("img");
+      expect(slidePhoto).toHaveAttribute("sizes", "(min-width: 1024px) 50vw, 100vw");
+      expect(slidePhoto).toHaveAttribute("alt", "");
+    });
+
     it("moves to the next slide", () => {
       const region = renderCarousel();
 
