@@ -62,16 +62,12 @@ export const PHOTOS = {
     height: 1336,
     alt: "A therapist's hands sweeping the length of a client's back during a full body massage",
   },
-  /**
-   * A pregnant client on the table, a therapist's hands at her shoulders. The one photograph
-   * here that is not Restora's own: Pexels (photo 19666196, Jonathan Borba), whose licence
-   * allows commercial use without attribution. Replace it as soon as there is a real one.
-   */
+  /** Seen from above: a pregnant client lying on her side, a therapist's hands on her back. */
   prenatal: {
-    src: "/images/treatments/prenatal-expecting.jpg",
-    width: 2000,
-    height: 1334,
-    alt: "A pregnant woman lying on a massage table while a therapist works on her shoulders",
+    src: "/images/treatments/prenatal-side-lying.jpg",
+    width: 1600,
+    height: 1600,
+    alt: "A therapist massaging the back of a pregnant woman lying on her side on a massage table",
   },
 
   /** Thumbs working into the sole of a foot. */

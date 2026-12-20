@@ -25,7 +25,7 @@ frontend/
 │   ├── components/    One folder per component (see below)
 │   ├── config/        Runtime configuration (site metadata, env-derived values, feature switches)
 │   ├── constants/     Static, compile-time content (copy, links, image paths)
-│   ├── hooks/         Client hooks (use-scroll-direction)
+│   ├── hooks/         Client hooks (use-scroll-direction, use-dismiss, use-touch-reveal)
 │   ├── lib/           Framework-free logic (email, contact-form and attachment validation)
 │   ├── styles/        Shared class strings (`PRIMARY_BUTTON`), for `<button>`, `<Link>` or `<a>`
 │   └── types/         Shared domain types (NavLink, CallToAction, FeaturedService)
@@ -508,6 +508,11 @@ object-cover`); the poster comes first in the DOM, so the video paints over it o
   - Hover / keyboard focus: the icon fades and shrinks out, the service photo (`imageSrc`)
     fades in behind a brand-black scrim, and the text turns white. Transitions are disabled
     under `prefers-reduced-motion`.
+  - Touch screens (`(hover: none)`) can't hover, so each card is wrapped in `RevealOnView`
+    (`components/reveal-on-view/`, hook `hooks/use-touch-reveal.ts`): while 60% of a card is
+    on screen it carries `data-revealed`, and the same change plays through the
+    `in-data-revealed:` variants. Swiping to the next card reveals it and returns the last one
+    to its icon. With a mouse nothing is observed and hover works as before.
   - Icons are `ICONS` in `constants/photos.ts` (`public/images/icons/`), transparent WebP in brand black
     (`#222222`). Source artwork on a coloured background is converted by mapping darkness to
     alpha and cropping to the artwork, so it sits cleanly on any brand surface.
