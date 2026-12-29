@@ -1,7 +1,15 @@
 import type { NextConfig } from "next";
 
-// A relative path: "@/" paths don't exist yet when this file loads. The file imports nothing.
+// Relative paths: "@/" paths don't exist yet when this file loads.
+import { bookingLinkProblems } from "./src/config/booking-link";
 import { BOOKING_URL } from "./src/constants/booking";
+
+// Every visitor who books is sent to BOOKING_URL to pay. If it isn't Fresha's own address (or
+// the WhatsApp number changed), stop the build: a wrong link must never reach production.
+const bookingProblems = bookingLinkProblems();
+if (bookingProblems.length > 0) {
+  throw new Error(`Booking link check failed:\n- ${bookingProblems.join("\n- ")}`);
+}
 
 const isDev = process.env.NODE_ENV === "development";
 
@@ -58,9 +66,16 @@ const securityHeaders = [
     value: "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()",
   },
   // HTTPS only: browsers ignore HSTS over plain HTTP, and it must never pin localhost.
+  // `preload` lets restora.ae join browsers' built-in HTTPS-only list (hstspreload.org); see
+  // the deployment guide before submitting, since it covers every subdomain for years.
   ...(isDev
     ? []
-    : [{ key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" }]),
+    : [
+        {
+          key: "Strict-Transport-Security",
+          value: "max-age=63072000; includeSubDomains; preload",
+        },
+      ]),
 ];
 
 /**

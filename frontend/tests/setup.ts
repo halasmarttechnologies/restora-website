@@ -16,6 +16,13 @@ HTMLDialogElement.prototype.close ??= function (this: HTMLDialogElement) {
   this.dispatchEvent(new Event("close"));
 };
 
+// Server Actions read the request headers (for the visitor's IP), which only exist in a real
+// request. Each call gets a new address, so the rate limit never trips in other tests;
+// tests/lib/form-rate-limit.test.ts pins one address to test the limit itself.
+vi.mock("next/headers", () => ({
+  headers: async () => new Headers({ "x-real-ip": crypto.randomUUID() }),
+}));
+
 afterEach(() => {
   cleanup();
 });

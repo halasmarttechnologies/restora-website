@@ -20,3 +20,10 @@ test("search engines get robots.txt and a sitemap without /book", async ({ reque
   expect(xml).toContain("/corporate-wellness</loc>");
   expect(xml).not.toContain("/book</loc>");
 });
+
+test("security.txt tells researchers how to report a vulnerability", async ({ request }) => {
+  const response = await request.get("/.well-known/security.txt");
+
+  expect(response.status()).toBe(200);
+  expect(await response.text()).toContain("Contact: ");
+});
