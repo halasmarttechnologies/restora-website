@@ -1,6 +1,6 @@
 import type { FooterContent } from "@/components/footer";
 import { FEATURES } from "@/config/features";
-import { OPENING_HOURS } from "@/constants/booking";
+import { BOOKING_URL, OPENING_HOURS } from "@/constants/booking";
 import { SITE_NAME } from "@/constants/site";
 import { SOCIAL_LINKS } from "@/constants/social";
 
@@ -23,7 +23,7 @@ export const FOOTER_CONTENT: FooterContent = {
         { label: "Corporate wellness", href: "/corporate-wellness" },
         ...(FEATURES.giftCards ? [{ label: "Gift cards", href: "/contact" }] : []),
         { label: "Blogs", href: "/blogs" },
-        { label: "Book a treatment", href: "/book" },
+        { label: "Book a treatment", href: BOOKING_URL },
       ],
     },
     {

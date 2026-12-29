@@ -1,23 +1,7 @@
 import { CONTROL_CLASS, FieldShell, fieldA11y } from "./field-shell";
-import type { SelectFieldProps, SelectGroup, SelectOption } from "./form-field.types";
+import type { SelectFieldProps } from "./form-field.types";
 
-const optionValue = (option: SelectOption) => (typeof option === "string" ? option : option.value);
-const optionLabel = (option: SelectOption) => (typeof option === "string" ? option : option.label);
-const isGroup = (entry: SelectOption | SelectGroup): entry is SelectGroup =>
-  typeof entry !== "string" && "group" in entry;
-
-function Option({ option }: { readonly option: SelectOption }) {
-  return (
-    <option value={optionValue(option)} className="text-brand-black">
-      {optionLabel(option)}
-    </option>
-  );
-}
-
-/**
- * Native `<select>` with a custom chevron; the empty first option acts as the placeholder.
- * Options may be grouped under headings (`<optgroup>`).
- */
+/** Native `<select>` with a custom chevron; the empty first option acts as the placeholder. */
 export function SelectField({
   name,
   label,
@@ -40,17 +24,11 @@ export function SelectField({
           className={`${CONTROL_CLASS} appearance-none pr-10 invalid:text-brand-black/50`}
         >
           <option value="">{required ? `${placeholder}*` : placeholder}</option>
-          {options.map((entry) =>
-            isGroup(entry) ? (
-              <optgroup key={entry.group} label={entry.group}>
-                {entry.options.map((option) => (
-                  <Option key={optionValue(option)} option={option} />
-                ))}
-              </optgroup>
-            ) : (
-              <Option key={optionValue(entry)} option={entry} />
-            ),
-          )}
+          {options.map((option) => (
+            <option key={option} value={option} className="text-brand-black">
+              {option}
+            </option>
+          ))}
         </select>
         <svg
           viewBox="0 0 12 12"

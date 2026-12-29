@@ -36,7 +36,6 @@ const ROW = {
  * Every service uses this one layout; only the content differs (see `constants/services/`).
  */
 export function ServicePage({
-  slug,
   service,
   tagline,
   specs,
@@ -53,13 +52,7 @@ export function ServicePage({
 }: ServicePageProps) {
   return (
     <>
-      <ServiceHero
-        slug={slug}
-        service={service}
-        specs={specs}
-        included={included}
-        reviews={reviews.items}
-      />
+      <ServiceHero service={service} specs={specs} included={included} reviews={reviews.items} />
       <SocialGallery {...gallery} />
 
       <SplitRow headingId={ROW.specs} imageSrc={images.specs} mediaPosition="end">

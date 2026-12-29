@@ -101,3 +101,15 @@ describe("next.config search indexing", () => {
     expect(await robotsHeader()).toBeUndefined();
   });
 });
+
+describe("next.config booking", () => {
+  it("sends old /book links to the booking page on Fresha, as a temporary redirect", async () => {
+    const redirects = (await nextConfig.redirects?.()) ?? [];
+
+    expect(redirects).toContainEqual({
+      source: "/book",
+      destination: "https://l.fresha.com/3mzb0wnqg",
+      permanent: false,
+    });
+  });
+});

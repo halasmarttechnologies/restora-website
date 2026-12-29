@@ -5,6 +5,7 @@ import { useCallback, useRef, useState, type MouseEvent } from "react";
 
 import { useDismiss, type DismissReason } from "@/hooks/use-dismiss";
 import { messages } from "@/i18n";
+import { linkTargetProps } from "@/lib/links";
 
 import { MobileServiceList } from "./mobile-service-list";
 import type { MobileMenuProps } from "./navbar.types";
@@ -64,7 +65,11 @@ export function MobileMenu({ services, allServices, links }: MobileMenuProps) {
             <ul className="text-base uppercase">
               {links.map(({ label, href }) => (
                 <li key={href} className="border-b border-brand-black/15">
-                  <Link href={href} className="block py-4 transition-opacity hover:opacity-60">
+                  <Link
+                    href={href}
+                    {...linkTargetProps(href)}
+                    className="block py-4 transition-opacity hover:opacity-60"
+                  >
                     {label}
                   </Link>
                 </li>

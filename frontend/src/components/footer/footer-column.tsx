@@ -1,8 +1,8 @@
 import Link from "next/link";
 
-import type { FooterColumnProps } from "./footer.types";
+import { linkTargetProps } from "@/lib/links";
 
-const isExternal = (href: string) => /^https?:\/\//.test(href);
+import type { FooterColumnProps } from "./footer.types";
 
 /** Column heading with a list of links and/or short notes. External links open in a new tab. */
 export function FooterColumn({ group }: FooterColumnProps) {
@@ -18,7 +18,7 @@ export function FooterColumn({ group }: FooterColumnProps) {
               <Link
                 href={item.href}
                 className="-my-1 inline-block py-1 transition-colors hover:text-brand-black"
-                {...(isExternal(item.href) && { target: "_blank", rel: "noopener noreferrer" })}
+                {...linkTargetProps(item.href)}
               >
                 {item.label}
               </Link>

@@ -13,18 +13,10 @@ export type TextFieldProps = FieldBaseProps &
 export type TextAreaFieldProps = FieldBaseProps &
   Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, "name" | "placeholder">;
 
-/** A choice in a select: a plain string (shown and sent as is) or a value with its label. */
-export type SelectOption = string | { readonly value: string; readonly label: string };
-
-/** Choices shown under a heading (`<optgroup>`), e.g. "Morning". */
-export interface SelectGroup {
-  readonly group: string;
-  readonly options: readonly SelectOption[];
-}
-
 export type SelectFieldProps = FieldBaseProps &
   Omit<SelectHTMLAttributes<HTMLSelectElement>, "name"> & {
-    readonly options: readonly (SelectOption | SelectGroup)[];
+    /** The choices, each shown and sent as written. */
+    readonly options: readonly string[];
     /** Text of the empty first option; defaults to the label. */
     readonly placeholder?: string;
   };

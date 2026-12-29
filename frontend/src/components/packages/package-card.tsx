@@ -1,15 +1,17 @@
 import Link from "next/link";
 
-import { AedPrice } from "@/components/booking";
+import { AedPrice } from "@/components/aed-price";
 import { messages } from "@/i18n";
+import { isExternal, linkTargetProps } from "@/lib/links";
 import { PRIMARY_BUTTON } from "@/styles/button";
 
 import type { PackageCardProps } from "./packages.types";
 
 /** White card: the name, the price (with any note), and "Book now" at the bottom. */
 export function PackageCard({ item }: PackageCardProps) {
-  const { name, price, usualPrice, note, href, external = false } = item;
-  const action = messages.booking.bookNow;
+  const { name, price, usualPrice, note, href } = item;
+  // Read after "Book now", so each card's button names its own item.
+  const detail = isExternal(href) ? `: ${name}, ${messages.links.newTab}` : `: ${name}`;
 
   return (
     <article className="flex h-full flex-col rounded-lg bg-brand-white p-5 sm:p-6">
@@ -23,17 +25,10 @@ export function PackageCard({ item }: PackageCardProps) {
       )}
 
       <div className="mt-auto pt-8">
-        {external ? (
-          <a href={href} target="_blank" rel="noopener noreferrer" className={PRIMARY_BUTTON}>
-            {action}
-            <span className="sr-only">{`: ${name} ${messages.whatsapp.opensWhatsApp}`}</span>
-          </a>
-        ) : (
-          <Link href={href} className={PRIMARY_BUTTON}>
-            {action}
-            <span className="sr-only">{`: ${name}`}</span>
-          </Link>
-        )}
+        <Link href={href} className={PRIMARY_BUTTON} {...linkTargetProps(href)}>
+          {messages.booking.bookNow}
+          <span className="sr-only">{detail}</span>
+        </Link>
       </div>
     </article>
   );

@@ -13,10 +13,10 @@ const HEADING_ID = "service-heading";
 /**
  * Off-white card under the navbar: the service photo on the left; on the right a white panel
  * with, top to bottom, the name (the page's <h1>), code, lengths and rating, the description,
- * quick facts, "What's included", and the booking form with the cancellation terms.
+ * quick facts, "What's included", then prices and "Book now" (Fresha) with the cancellation terms.
  * `data-light-page` switches the navbar to dark text over this light card.
  */
-export function ServiceHero({ slug, service, specs, included, reviews }: ServiceHeroProps) {
+export function ServiceHero({ service, specs, included, reviews }: ServiceHeroProps) {
   return (
     <section
       aria-labelledby={HEADING_ID}
@@ -59,7 +59,7 @@ export function ServiceHero({ slug, service, specs, included, reviews }: Service
         <ServiceFacts specs={specs} />
         <ServiceIncluded items={included} />
 
-        <ServiceBooking slug={slug} serviceName={service.name} durations={service.durations} />
+        <ServiceBooking serviceName={service.name} durations={service.durations} />
       </div>
     </section>
   );

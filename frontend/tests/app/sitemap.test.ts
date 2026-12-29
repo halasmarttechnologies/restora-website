@@ -14,7 +14,6 @@ describe("sitemap.xml", () => {
       expect.arrayContaining([
         "/",
         "/services",
-        "/book",
         "/about",
         "/corporate-wellness",
         "/blogs",
@@ -25,6 +24,10 @@ describe("sitemap.xml", () => {
       ]),
     );
     expect(new Set(paths()).size).toBe(paths().length);
+  });
+
+  it("leaves out /book, which now redirects to Fresha", () => {
+    expect(paths()).not.toContain("/book");
   });
 
   it("leaves out the coming-soon page", () => {

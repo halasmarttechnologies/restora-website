@@ -30,6 +30,16 @@ describe("Navbar", () => {
     expect(logo).toHaveTextContent(`${SITE_NAME}.`);
   });
 
+  it("opens booking on Fresha in a new tab", () => {
+    render(<Navbar />);
+    const nav = screen.getByRole("navigation", { name: "Primary" });
+
+    const book = within(nav).getAllByRole("link", { name: "Book" })[0];
+    expect(book).toHaveAttribute("href", "https://l.fresha.com/3mzb0wnqg");
+    expect(book).toHaveAttribute("target", "_blank");
+    expect(book).toHaveAttribute("rel", "noopener noreferrer");
+  });
+
   it("links to the Corporate wellness page", () => {
     render(<Navbar />);
     const nav = screen.getByRole("navigation", { name: "Primary" });

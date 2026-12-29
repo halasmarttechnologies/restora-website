@@ -16,7 +16,7 @@ export interface PageSeo {
 export const HOME_SEO: PageSeo = {
   title: "Restora | Luxury Massage at Home in Dubai",
   description:
-    "Luxury massage at home, anywhere in Dubai: deep tissue, Swedish, sports recovery, prenatal and reflexology. Our therapists come to you. Book on WhatsApp.",
+    "Luxury massage at home, anywhere in Dubai: deep tissue, Swedish, sports recovery, prenatal and reflexology. Our therapists come to you. Book online.",
 };
 
 export const PAGE_SEO = {
@@ -34,11 +34,6 @@ export const PAGE_SEO = {
     title: "Corporate Wellness in Dubai",
     description:
       "Corporate wellness for teams in Dubai: Restora brings massage to your office. Ask about packages for your company on WhatsApp at +971 55 968 5833.",
-  },
-  book: {
-    title: "Book a Massage at Home",
-    description:
-      "Book an at-home massage anywhere in Dubai: choose your treatment, date and time, see your price, and send your booking to Restora on WhatsApp.",
   },
   contact: {
     title: "Contact Restora",
@@ -75,27 +70,27 @@ export const SERVICE_SEO = {
   "deep-tissue": {
     title: "Deep Tissue Massage at Home",
     description:
-      "Deep tissue massage at home across Dubai: slow, focused pressure for chronic tension, knots and tight backs. 60 or 90 minutes. Book on WhatsApp.",
+      "Deep tissue massage at home across Dubai: slow, focused pressure for chronic tension, knots and tight backs. 60 or 90 minutes. Book online.",
   },
   "swedish-relaxation": {
     title: "Swedish Massage at Home",
     description:
-      "Swedish relaxation massage at home across Dubai: long, flowing strokes to ease stress and help you sleep. 60 or 90 minutes. Book on WhatsApp.",
+      "Swedish relaxation massage at home across Dubai: long, flowing strokes to ease stress and help you sleep. 60 or 90 minutes. Book online.",
   },
   "sports-recovery": {
     title: "Sports Recovery Massage at Home",
     description:
-      "Sports massage at home across Dubai: targeted work and assisted stretching for sore muscles, mobility and faster recovery. Book on WhatsApp.",
+      "Sports massage at home across Dubai: targeted work and assisted stretching for sore muscles, mobility and faster recovery. Book online.",
   },
   prenatal: {
     title: "Prenatal Massage at Home",
     description:
-      "Pregnancy massage at home across Dubai: a gentle, carefully positioned treatment to ease common pregnancy discomfort. 60 minutes. Book on WhatsApp.",
+      "Pregnancy massage at home across Dubai: a gentle, carefully positioned treatment to ease common pregnancy discomfort. 60 minutes. Book online.",
   },
   "signature-restora": {
     title: "Signature Full Body Massage at Home",
     description:
-      "Restora's signature full body massage at home across Dubai: deep tissue and relaxation, tailored to you. 90 or 120 minutes. Book on WhatsApp.",
+      "Restora's signature full body massage at home across Dubai: deep tissue and relaxation, tailored to you. 90 or 120 minutes. Book online.",
   },
   reflexology: {
     title: "Reflexology at Home",

@@ -1,4 +1,5 @@
 import type { BlogIndexProps, BlogPost } from "@/components/blog";
+import { BOOKING_URL } from "@/constants/booking";
 import type { CallToAction } from "@/types/call-to-action";
 
 import { BLOG_POSTS } from "./posts";
@@ -14,7 +15,7 @@ export const BLOG_INDEX: BlogIndexProps = {
 };
 
 /** Call to action at the end of every post. */
-export const BLOG_ACTION: CallToAction = { label: "Book a treatment", href: "/book" };
+export const BLOG_ACTION: CallToAction = { label: "Book a treatment", href: BOOKING_URL };
 
 /** How many other posts to suggest under a post. */
 const MORE_POSTS_COUNT = 3;

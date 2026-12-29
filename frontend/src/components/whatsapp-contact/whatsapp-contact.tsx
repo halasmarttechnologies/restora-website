@@ -1,6 +1,6 @@
 import { OPENING_HOURS, WHATSAPP } from "@/constants/booking";
 import { messages } from "@/i18n";
-import { whatsappLink } from "@/lib/booking";
+import { whatsappLink } from "@/lib/whatsapp";
 import { PRIMARY_BUTTON } from "@/styles/button";
 
 import type { WhatsAppContactProps } from "./whatsapp-contact.types";

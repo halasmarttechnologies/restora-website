@@ -19,7 +19,6 @@ const PAGES: [string, () => Promise<PageModule>][] = [
   ["/services/signature-restora", () => import("@/app/(site)/services/signature-restora/page")],
   ["/services/reflexology", () => import("@/app/(site)/services/reflexology/page")],
   ["/about", () => import("@/app/(site)/about/page")],
-  ["/book", () => import("@/app/(site)/book/page")],
   ["/contact", () => import("@/app/(site)/contact/page")],
   ["/faq", () => import("@/app/(site)/faq/page")],
   ["/blogs", () => import("@/app/(site)/blogs/page")],

@@ -144,14 +144,12 @@ Tests live in each workspace's `tests/` directory, mirroring `src/`.
 - `frontend/tests/constants/photos.test.ts`: every photo and icon is on disk at the size it
   declares and within its size budget, no file is listed twice, and no unused file sits in
   `public/images/`.
-- `frontend/tests/lib/booking/*.test.ts`: UAE time, start times, notice and the booking window
-  (`schedule`); offer and regular prices, groups, unlisted lengths, the offer's end
-  (`pricing`); link parsing that drops unknown or tampered values (`selection`); every field
-  rule and limit (`validate`); text cleaning against formatting, hidden and reversing
-  characters (`text`); the WhatsApp message, link and reference (`message`).
-- `frontend/tests/app/book-page.test.tsx`: the form pre-filled from a service page link, live
-  quote for groups, errors and focus on an incomplete booking, WhatsApp opened (new tab,
-  `noopener`) with the whole booking, the confirmation and "Change booking".
+- `frontend/tests/lib/pricing.test.ts`: regular and offer prices, groups, unlisted lengths and
+  the offer's end. `whatsapp.test.ts`: the `wa.me` link, safely encoded. `links.test.ts`: other
+  sites open in a new tab with `noopener noreferrer`, this site's links don't.
+- Booking on Fresha: `tests/app/page.test.tsx` checks that no link on the home page goes to
+  `/book` and that every Fresha link opens in a new tab; `next-config.test.ts` checks the
+  `/book` redirect; the navbar, service page and packages tests check their own "Book" links.
 - `frontend/tests/config/analytics.test.ts`: the Google tag loads only on the production site
   (not in development, not on a preview deployment), uses the configured container, and the
   Content-Security-Policy allows Google's hosts while still refusing every other origin.

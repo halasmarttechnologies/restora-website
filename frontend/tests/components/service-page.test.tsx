@@ -1,5 +1,5 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 
 import { ServicePage, type ServicePageProps } from "@/components/service-page";
 import { FEATURES } from "@/config/features";
@@ -21,7 +21,6 @@ const REVIEWS = [
 ] as const;
 
 const content: ServicePageProps = {
-  slug: "test-massage",
   service: service("Test Massage", "test-massage"),
   tagline: "Calm, tested, RESTORATIVE.",
   specs: [
@@ -125,74 +124,32 @@ describe("ServicePage", () => {
       expect(region("Test Massage")).toHaveAttribute("data-light-page");
     });
 
-    it("books the chosen duration through a plain GET form", () => {
+    it("books on Fresha, in a new tab, naming the treatment", () => {
       render(<ServicePage {...content} />);
 
-      const form = screen.getByRole("form", { name: "Book Test Massage" });
-      expect(form).toHaveAttribute("action", "/book");
-      expect(form).toHaveAttribute("method", "get");
-      expect(form.querySelector('input[type="hidden"][name="service"]')).toHaveValue(
-        "test-massage",
-      );
-
-      const group = within(form).getByRole("group", { name: "Duration" });
-      const [sixty, ninety] = within(group).getAllByRole("radio");
-      expect(sixty).toHaveAccessibleName("60 min");
-      expect(sixty).toBeChecked();
-      fireEvent.click(ninety!);
-      expect(ninety).toBeChecked();
-      expect(within(form).getByRole("button", { name: "Book now" })).toHaveAttribute(
-        "type",
-        "submit",
-      );
-    });
-  });
-
-  describe("booking", () => {
-    afterEach(() => vi.useRealTimers());
-
-    it("shows each length's price", () => {
-      render(<ServicePage {...content} />);
-
-      const form = screen.getByRole("form", { name: "Book Test Massage" });
-      expect(within(form).getByRole("radio", { name: "60 min" })).toHaveAccessibleDescription(
-        "AED 450 per person",
-      );
-    });
-
-    it("sends the chosen date and time on to /book", () => {
-      vi.useFakeTimers({ toFake: ["Date"] });
-      vi.setSystemTime(new Date("2026-12-08T12:00:00+04:00"));
-      render(<ServicePage {...content} />);
-
-      const form = screen.getByRole("form", { name: "Book Test Massage" });
-      const time = within(form).getByRole("combobox", { name: "Time" });
-      expect(time).toBeDisabled();
-
-      fireEvent.click(within(form).getByRole("radio", { name: "Thursday, 10 December 2026" }));
-      fireEvent.change(time, { target: { value: "18:30" } });
-
-      expect(Object.fromEntries(new FormData(form as HTMLFormElement))).toEqual({
-        service: "test-massage",
-        duration: "60",
-        date: "2026-12-10",
-        time: "18:30",
+      const book = within(region("Test Massage")).getByRole("link", {
+        name: "Book now: Test Massage, opens in a new tab",
       });
+      expect(book).toHaveAttribute("href", "https://l.fresha.com/3mzb0wnqg");
+      expect(book).toHaveAttribute("target", "_blank");
+      expect(book).toHaveAttribute("rel", "noopener noreferrer");
+      expect(book).toHaveAccessibleDescription(
+        "Opens our booking page on Fresha, where you choose your time. Reschedule or cancel free of charge up to 24 hours before.",
+      );
     });
 
-    it("offers today only from two hours ahead, in UAE time", () => {
-      vi.useFakeTimers({ toFake: ["Date"] });
-      vi.setSystemTime(new Date("2026-12-08T13:10:00+04:00"));
+    it("lists each length with its price per person, and no form", () => {
       render(<ServicePage {...content} />);
 
-      const form = screen.getByRole("form", { name: "Book Test Massage" });
-      fireEvent.click(within(form).getByRole("radio", { name: "Tuesday, 8 December 2026" }));
-
-      const options = within(within(form).getByRole("combobox", { name: "Time" })).getAllByRole(
-        "option",
-      );
-      expect(options[1]).toHaveTextContent("3:30 pm");
-      expect(options.at(-1)).toHaveTextContent("Midnight");
+      const hero = region("Test Massage");
+      const lengths = within(hero)
+        .getAllByRole("listitem")
+        .filter((item) => /\d+ min/.test(item.textContent ?? ""));
+      expect(lengths.map((item) => item.textContent)).toEqual([
+        "60 minAED 450 per person",
+        "90 minAED 690 per person",
+      ]);
+      expect(within(hero).queryByRole("form")).toBeNull();
     });
   });
 

@@ -1,4 +1,5 @@
 import type { AboutProps } from "@/components/about";
+import { BOOKING_URL } from "@/constants/booking";
 import { PHOTOS } from "@/constants/photos";
 import { FEATURED_SERVICES, SERVICES } from "@/constants/services";
 import { SITE_NAME } from "@/constants/site";
@@ -7,7 +8,7 @@ import { SITE_NAME } from "@/constants/site";
 export const ABOUT_CONTENT: AboutProps = {
   hero: {
     heading: "Luxury mobile massage for men and women.",
-    action: { label: "Book on WhatsApp", href: "/book" },
+    action: { label: "Book now", href: BOOKING_URL },
     imageSrc: PHOTOS.signatureRestora.src,
   },
   founderNote: {
@@ -83,7 +84,7 @@ export const ABOUT_CONTENT: AboutProps = {
       "men and women welcome",
       "daily from 10 am to midnight",
     ],
-    action: { label: "Book on WhatsApp", href: "/book" },
+    action: { label: "Book now", href: BOOKING_URL },
     imageSrc: PHOTOS.handsAndWrists.src,
   },
 };

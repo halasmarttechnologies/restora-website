@@ -3,6 +3,7 @@ import type { EditorialProps } from "@/components/editorial";
 import type { FeatureBannerProps } from "@/components/feature-banner";
 import type { HeroProps } from "@/components/hero";
 import type { MilestoneBannerProps } from "@/components/milestone-banner";
+import { BOOKING_URL } from "@/constants/booking";
 import { PHOTOS } from "@/constants/photos";
 import { SITE_NAME } from "@/constants/site";
 import { INSTAGRAM } from "@/constants/social";
@@ -19,7 +20,7 @@ export const HOME_HERO: HeroProps = {
 export const HOME_FEATURE_BANNER: FeatureBannerProps = {
   heading: "experience luxury home massage in dubai",
   body: "Travelling to a spa or wellness centre can take time away from your schedule. Restora offers a convenient alternative by bringing a luxury spa experience directly to your home.",
-  action: { label: "Book your session", href: "/book" },
+  action: { label: "Book your session", href: BOOKING_URL },
   imageSrc: PHOTOS.signatureRestora.src,
 };
 
@@ -60,7 +61,7 @@ export const HOME_EDITORIAL: EditorialProps = {
       heading: "professional massage services at your doorstep",
       body: "Instead of planning a trip to a spa, you can book a preferred treatment and arrange an appointment at your location. Our mobile massage services are available for apartments, villas, townhouses and penthouses.",
       imageSrc: PHOTOS.headAndFace.src,
-      action: { label: "Arrange your appointment", href: "/book" },
+      action: { label: "Arrange your appointment", href: BOOKING_URL },
     },
   ],
 };
@@ -159,6 +160,6 @@ export const HOME_BRAND_STORY: BrandStoryProps = {
 /** The wide photo banner that closes the home page, above the footer. */
 export const HOME_MILESTONE: MilestoneBannerProps = {
   heading: "make relaxation part of your routine",
-  action: { label: "Book your session today", href: "/book" },
+  action: { label: "Book your session today", href: BOOKING_URL },
   imageSrc: PHOTOS.swedishRelaxation.src,
 };

@@ -73,7 +73,7 @@ group and the contact reason are all left out. Turn it on and every one of them 
 `/services` (after the cards), with `id="packages"` so a link can jump to it. Each group
 ("Sessions", "Packages") is a row of white `PackageCard`s: name, price, an optional note and a
 "Book now" button. Sessions come from `REGULAR_PRICES` through `quote()`, so they follow any
-running `OFFER` (usual price struck through) and "Book now" opens `/book`. Packages are listed
+running `OFFER` (usual price struck through) and "Book now" opens Fresha. Packages are listed
 in `constants/packages.ts`; their "Book now" opens WhatsApp in a new tab with the package and
 its price typed in.
 
@@ -113,54 +113,33 @@ on/off switch and the private preview.
   every post at deploy time, `generateMetadata` uses the post's title and excerpt, and an
   unknown slug calls `notFound()` (404). **Adding a post = adding one entry to `posts.ts`.**
 
-### Booking (`/book`) and WhatsApp
+### Booking (Fresha)
 
-A booking ends as a WhatsApp message from the visitor to Restora (`WHATSAPP` in
-`constants/booking.ts`), written out in full. **Nothing is sent to or stored on our servers**:
-there is no endpoint to spam or attack, no personal data at rest and no API key. The visitor
-taps send in their own WhatsApp, and the team confirms there.
+Every booking happens on **Fresha**, Restora's booking platform: it shows the times actually
+available, takes the client's details and confirms the appointment, with reminders and
+rescheduling handled by Fresha. The website only links to it. **No booking data passes
+through our servers**, and there is no form, endpoint or API key to look after.
 
-1. **Service page** (`service-page/service-booking.tsx`, a GET form to `/book`): length (each
-   with its price per person; the usual price struck through while the offer runs), a row of
-   dates and a start time. "Book now" carries the choice in the link:
-   `/book?service=<slug>&duration=<min>&date=YYYY-MM-DD&time=HH:MM`.
-2. **`/book`** (`components/booking/`): `BookingRequest` reads the link (`useSearchParams`,
-   inside `<Suspense>` so the page stays pre-built) and checks every value against the menu
-   and the calendar (`getBookingSelection`): a tampered link can't pre-fill anything not on
-   offer. `BookingForm` shows treatment, length and people; date and time; then name,
-   emirate, address, therapist preference and notes; and `BookingQuote`, the live total.
-3. **Submit**: `validateBooking` checks it all again; if it passes, `bookingMessage` writes
-   the message, `whatsappLink` builds the `wa.me` link, and it opens in a new tab
-   (`noopener,noreferrer`). `BookingSent` then shows the reference (`RST-XXXXXX`), an "Open
-   WhatsApp" link (in case the tab was blocked) and "Change booking" (the form is hidden, not
-   removed, so what was typed is kept).
+- **`BOOKING_URL`** in `constants/booking.ts` is Fresha's short link for Restora. Every "Book"
+  button uses it: the navbar, the closing banner, the about and blog calls to action, the
+  footer, the 60/90/120 cards in Packages and pricing, and the service pages.
+- **New tab.** Links to other sites go through `linkTargetProps()` (`lib/links.ts`), used by
+  `PillLink`, `TextLink`, the navbar, the small-screen menu, the footer and the package cards:
+  `target="_blank"` with `rel="noopener noreferrer"`, so Fresha can't reach back into this page.
+- **`/book` redirects to Fresha** (`redirects()` in `next.config.ts`, temporary 307), so old
+  links, search results and bookmarks still land on the booking page. It is not in the sitemap.
+- **Service pages** (`service-page/service-booking.tsx`, a Server Component): each length with
+  its price per person (`AedPrice`, the usual price struck through while an offer runs), then
+  "Book now" with a note that it opens Fresha and the cancellation terms. The length, time and
+  therapist are chosen on Fresha.
+- **Not on Fresha, so on WhatsApp:** the 10-session package, the VIP membership and corporate
+  enquiries open a WhatsApp chat with the request typed in (`whatsappLink()` in
+  `lib/whatsapp.ts`). Questions go to the WhatsApp card on Contact.
 
-| File (`lib/booking/`) | Role                                                                  |
-| --------------------- | --------------------------------------------------------------------- |
-| `schedule.ts`         | UAE time (UTC+4), start times, notice, the booking window, formatting |
-| `pricing.ts`          | `quote()`: offer or regular price per person, total and saving        |
-| `selection.ts`        | Reads and checks a `/book` link                                       |
-| `validate.ts`         | Checks the whole form; returns a typed `Booking` or field errors      |
-| `text.ts`             | Cleans typed text before it enters the message (see below)            |
-| `message.ts`          | The WhatsApp message, the `wa.me` link, the booking reference         |
-
-Rules live in **`constants/booking.ts`**: hours (every 30 min from 10 am to midnight, with
-`OPENING_HOURS` as people read them), notice (2 hours), window (30 days), up to 4 people, the
-emirates served (Dubai), regular prices and `OFFER`. `OFFER` is `null` while no offer runs
-(the grand opening ended on 16 December 2026). To run one, set it to an `Offer`; give it an
-`endsAt` and the pages switch back to regular prices by themselves (the structured data on the
-next deploy). A length with no listed price (45 min) is quoted by the
-team.
-
-Dates and times are worked out in the browser (`useNow`): pages are pre-built, so the server
-can't know "today". Before the clock is read, the date row shows a short loading line.
-
-**Security of the message.** Everything typed is cleaned (`cleanLine` / `cleanParagraph`):
-WhatsApp formatting marks (`*`, `_`, `~` and the backtick), control characters, zero-width
-characters and bidirectional overrides are removed, whitespace is collapsed and lengths are
-limited. So a visitor can't type a bold "_Quote:_ AED 1" that passes for one of the message's
-own lines, or hide or reverse text. The price always comes from the price list, never from
-the form.
+Prices live in **`constants/booking.ts`** (`REGULAR_PRICES`, `OFFER`) and `lib/pricing.ts`
+(`quote()`, `activeOffer()`, `formatAed()`). **Keep them in step with Fresha**, where clients
+pay: the site shows the prices, Fresha charges them. `OFFER` is `null` while no offer runs
+(the grand opening ended on 16 December 2026); to run one, set it here _and_ on Fresha.
 
 ### Analytics (the Google tag)
 
@@ -200,7 +179,7 @@ itself when shared, and tells search engines what it is about.
 - **`pageMetadata()`** (`config/metadata.ts`) gives every page its title, description,
   canonical URL (`alternates.canonical`) and its own Open Graph / X preview (`og:url` is the
   page; blog posts are shared as articles with their date). The canonical makes
-  `/book?service=…`, the `restora.ae` redirect and preview deployments all count as one page.
+  the `restora.ae` redirect and preview deployments all count as one page.
 - **`/sitemap.xml`** (`app/sitemap.ts`): every page, each treatment's and post's photo (image
   search) and each post's date. **`/robots.txt`** (`app/robots.ts`) allows everything and
   links the sitemap.
@@ -276,7 +255,7 @@ Sections, top to bottom (mirroring the reference product page):
 
 1. `ServiceHero`: off-white card under the navbar (`data-light-page`, so the navbar is dark);
    photo left; white panel right with the name (`<h1>`), code, lengths, description and
-   `ServiceBooking` (length, date and time; see Booking).
+   `ServiceBooking` (prices per length and "Book now" on Fresha; see Booking).
 2. `SocialGallery` ("felt by you"), the shared photo strip from the home page.
 3. Six `SplitRow`s, alternating sides: `ServiceSpecs` (tagline + `<dl>` table),
    `ServiceOutcomes` (three large words), `ServiceSteps` (client carousel, one step at a time),
@@ -285,10 +264,6 @@ Sections, top to bottom (mirroring the reference product page):
 4. `ServiceGift`: gift-card row, shown only while `FEATURES.giftCards` is on.
 5. `ServiceReviews`: average rating and review cards, or an invitation to share one when there
    are none. **Only add verified reviews**; none are included yet.
-
-`ServiceBooking` is a `GET` form to `/book` (see Booking). Lengths and dates are radios styled
-as pills (`has-[:checked]`); without JavaScript the length still works, and dates are chosen
-on `/book`.
 
 `createServicePage(slug, content)` finds the menu entry by slug and throws if it (or any
 pairing) is missing, so a typo fails the build instead of shipping a broken page. It fills the

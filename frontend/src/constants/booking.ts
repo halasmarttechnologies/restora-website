@@ -1,10 +1,16 @@
 /**
- * Everything the booking flow depends on that the business may change: where bookings go,
- * when treatments can start, and what they cost. Change it here; the service pages, the
- * /book page and the WhatsApp message all follow.
+ * How visitors book and what treatments cost. Change it here; every "Book" button, the price
+ * lists and Google's data follow.
  */
 
-/** Restora's WhatsApp line. Bookings arrive here as a ready-to-send message. */
+/**
+ * Online booking, on Fresha: it shows the times available, takes the client's details and
+ * confirms the appointment. Every "Book" button opens it, and `/book` redirects here (see
+ * `next.config.ts`). It is Fresha's short link for Restora's booking page.
+ */
+export const BOOKING_URL = "https://l.fresha.com/3mzb0wnqg";
+
+/** Restora's WhatsApp line, for questions, packages and corporate enquiries. */
 export const WHATSAPP = {
   /** As people read it. */
   display: "+971 55 968 5833",
@@ -12,49 +18,18 @@ export const WHATSAPP = {
   number: "971559685833",
 } as const;
 
-/**
- * Bookings are made in UAE time (UTC+4, no daylight saving), wherever the visitor is: a guest
- * booking from London still picks 6 pm in the UAE.
- */
-export const UAE_UTC_OFFSET_MINUTES = 4 * 60;
-
-/** Start times, in minutes after midnight: daily from 10am, last booking at midnight. */
-export const BOOKING_HOURS = {
-  /** First start: 10:00 am. */
-  first: 10 * 60,
-  /** Last start: midnight at the end of the chosen day. */
-  last: 24 * 60,
-  /** Minutes between start times. */
-  step: 30,
-} as const;
-
-/** Opening hours as people read them. Keep in step with `BOOKING_HOURS`. */
+/** Opening hours as people read them. Keep in step with `OPENING_TIMES`. */
 export const OPENING_HOURS = "Daily, 10am to 12am (midnight)";
 
-/** A same-day booking must start at least this far ahead, so a therapist can travel. */
-export const MIN_NOTICE_MINUTES = 120;
-
-/** How many days can be booked, today included. */
-export const BOOKING_DAYS = 30;
-
-/** Most people in one booking, e.g. 2 for a couple. */
-export const MAX_GUESTS = 4;
-
 /**
- * Where the treatment takes place. Restora comes to the client, in Dubai. Add an emirate here
- * to offer it: the booking form lists these and the server accepts only these.
+ * Opening hours for Google's data, in UAE time, 24-hour clock. "23:59" is how schema.org
+ * writes "until midnight".
  */
-export const EMIRATES = ["Dubai"] as const;
-
-export const THERAPIST_PREFERENCES = [
-  "No preference",
-  "Female therapist",
-  "Male therapist",
-] as const;
+export const OPENING_TIMES = { opens: "10:00", closes: "23:59" } as const;
 
 /**
- * Prices per person in AED, by length; the same for every treatment. A length missing here
- * (e.g. 45 min) is quoted by the team on WhatsApp.
+ * Prices per person in AED, by length; the same for every treatment. Keep in step with the
+ * prices on Fresha, where visitors pay.
  */
 export const REGULAR_PRICES: Readonly<Record<number, number>> = { 60: 450, 90: 690, 120: 800 };
 
@@ -75,6 +50,6 @@ export interface Offer {
 
 /**
  * The offer running now, or `null` for regular prices everywhere. The grand opening
- * (60/90/120 min at AED 350/540/620) ended on 16 December 2026.
+ * (60/90/120 min at AED 350/540/620) ended on 16 December 2026. Set the same offer on Fresha.
  */
 export const OFFER: Offer | null = null;

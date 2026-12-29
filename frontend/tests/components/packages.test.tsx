@@ -14,9 +14,7 @@ const SAMPLE: PackagesProps = {
     },
     {
       heading: "Packages",
-      items: [
-        { name: "VIP membership", price: 10000, href: "https://wa.me/1?text=vip", external: true },
-      ],
+      items: [{ name: "VIP membership", price: 10000, href: "https://wa.me/1?text=vip" }],
     },
   ],
 };
@@ -63,7 +61,7 @@ describe("Packages", () => {
     render(<Packages {...SAMPLE} />);
 
     const link = within(card("VIP membership")).getByRole("link", {
-      name: "Book now: VIP membership (opens WhatsApp)",
+      name: "Book now: VIP membership, opens in a new tab",
     });
     expect(link).toHaveAttribute("href", "https://wa.me/1?text=vip");
     expect(link).toHaveAttribute("target", "_blank");
@@ -74,13 +72,15 @@ describe("Packages", () => {
 describe("PACKAGES_CONTENT", () => {
   const [sessions, packages] = PACKAGES_CONTENT.groups;
 
-  it("prices one session of each length at the regular price, per person", () => {
+  it("prices one session of each length at the regular price, per person, booked on Fresha", () => {
     expect(sessions?.items.map(({ name, price }) => [name, price])).toEqual([
       ["60 min", 450],
       ["90 min", 690],
       ["120 min", 800],
     ]);
-    expect(sessions?.items.every(({ href }) => href === "/book")).toBe(true);
+    expect(sessions?.items.every(({ href }) => href === "https://l.fresha.com/3mzb0wnqg")).toBe(
+      true,
+    );
   });
 
   it("lists the 10-session package and the VIP membership", () => {
