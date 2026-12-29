@@ -12,12 +12,21 @@ confirmed failing before the implementations existed.
 
 ## Tooling
 
-| Workspace | Runner | Environment | Libraries                                |
-| --------- | ------ | ----------- | ---------------------------------------- |
-| frontend  | Vitest | jsdom       | React Testing Library, jest-dom matchers |
-| backend   | Vitest | node        | none                                     |
+| Workspace | Runner     | Environment                    | Libraries                                |
+| --------- | ---------- | ------------------------------ | ---------------------------------------- |
+| frontend  | Vitest     | jsdom                          | React Testing Library, jest-dom matchers |
+| backend   | Vitest     | node                           | none                                     |
+| frontend  | Playwright | Chromium (desktop and Pixel 7) | browser tests in `frontend/e2e/`         |
 
-Tests live in each workspace's `tests/` directory, mirroring `src/`.
+Unit tests live in each workspace's `tests/` directory, mirroring `src/`. Coverage
+(`npm run test:coverage`) fails below the thresholds in each `vitest.config`.
+
+Browser tests (`frontend/e2e/`) run against a production build (`npm run build && npm run e2e`)
+or, with `E2E_BASE_URL`, against a deployed site. They check every page (status, single `<h1>`,
+no console errors, no sideways scrolling on a phone), booking on Fresha and the `/book`
+redirect, security headers, robots.txt and the sitemap. `e2e/fixtures.ts` blocks analytics
+and collects console errors. They run in CI and on the live site after each deploy (see
+[ci-cd.md](../deployment/ci-cd.md)).
 
 ## Guidelines
 
@@ -25,8 +34,8 @@ Tests live in each workspace's `tests/` directory, mirroring `src/`.
   accessibility checks.
 - Test behaviour and output, not implementation details or class names.
 - Keep business logic in plain functions or services so it can be tested without rendering UI.
-- Vitest does not support async Server Components; cover them with end-to-end tests
-  (Playwright, to be introduced when such components exist).
+- Vitest does not support async Server Components; cover them with the Playwright browser
+  tests.
 
 ## Current suite (Phase 01)
 

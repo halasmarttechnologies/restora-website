@@ -26,15 +26,20 @@ Then open http://localhost:3000.
 
 ## Scripts
 
-| Command             | Description                                     |
-| ------------------- | ----------------------------------------------- |
-| `npm run dev`       | Start the frontend dev server                   |
-| `npm run build`     | Production build of all workspaces              |
-| `npm test`          | Run all test suites                             |
-| `npm run lint`      | Lint all workspaces                             |
-| `npm run typecheck` | Type-check all workspaces                       |
-| `npm run format`    | Format with Prettier                            |
-| `npm run verify`    | Format check, lint, typecheck, test, then build |
+| Command                 | Description                                                  |
+| ----------------------- | ------------------------------------------------------------ |
+| `npm run dev`           | Start the frontend dev server                                |
+| `npm run build`         | Production build of all workspaces                           |
+| `npm test`              | Run all unit test suites                                     |
+| `npm run test:coverage` | Unit tests with coverage (fails below the thresholds)        |
+| `npm run e2e`           | Browser tests (Playwright) against the build                 |
+| `npm run lint`          | Lint all workspaces                                          |
+| `npm run typecheck`     | Type-check all workspaces                                    |
+| `npm run knip`          | Find unused files, exports and dependencies                  |
+| `npm run format`        | Format with Prettier                                         |
+| `npm run verify`        | Format check, lint, unused code, typecheck, test, then build |
+
+Changes go through pull requests: see [documentation/deployment/ci-cd.md](documentation/deployment/ci-cd.md).
 
 ## Environment
 
