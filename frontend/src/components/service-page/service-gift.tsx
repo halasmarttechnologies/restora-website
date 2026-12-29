@@ -2,6 +2,7 @@ import Image from "next/image";
 
 import { PillLink } from "@/components/pill-link";
 import { SectionHeading } from "@/components/section-heading";
+import { BODY_TEXT } from "@/styles/typography";
 
 import type { ServiceGiftProps } from "./service-page.types";
 
@@ -16,9 +17,7 @@ export function ServiceGift({ heading, body, action, imageSrc }: ServiceGiftProp
     >
       <div className="flex flex-col justify-end">
         <SectionHeading id={HEADING_ID}>{heading}</SectionHeading>
-        <p className="mt-3 max-w-md text-sm leading-relaxed text-brand-black/80 sm:text-base">
-          {body}
-        </p>
+        <p className={`mt-3 max-w-md ${BODY_TEXT} sm:text-base`}>{body}</p>
         <PillLink {...action} tone="dark" className="mt-5 self-start" />
       </div>
       <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-brand-white">

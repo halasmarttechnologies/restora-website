@@ -1,4 +1,5 @@
 import { TextLink } from "@/components/text-link";
+import { BODY_TEXT } from "@/styles/typography";
 
 import type { ContentSectionsProps } from "./content-sections.types";
 
@@ -9,7 +10,7 @@ export function ContentSections({ sections }: ContentSectionsProps) {
       {sections.map(({ heading, paragraphs, list, link }) => (
         <section key={heading}>
           <h2 className="text-lg tracking-[-0.01em] lowercase sm:text-xl">{heading}</h2>
-          <div className="mt-3 flex flex-col gap-3 text-sm leading-relaxed text-brand-black/80">
+          <div className={`mt-3 flex flex-col gap-3 ${BODY_TEXT}`}>
             {paragraphs.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}

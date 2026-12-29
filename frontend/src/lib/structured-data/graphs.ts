@@ -55,7 +55,7 @@ export interface Crumb {
 }
 
 /** The trail from the home page to this page, shown by search engines under the result. */
-export function breadcrumbs(trail: readonly Crumb[]) {
+function breadcrumbs(trail: readonly Crumb[]) {
   return {
     "@type": "BreadcrumbList",
     itemListElement: trail.map(({ name, path }, index) => ({

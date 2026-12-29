@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { STRETCHED_LINK } from "@/styles/link";
 
 import { BlogMeta } from "./blog-meta";
 import type { BlogCardProps } from "./blog.types";
@@ -20,10 +21,7 @@ export function BlogCard({ post, headingLevel: Heading = "h2" }: BlogCardProps) 
       <div className="flex flex-1 flex-col px-2 pt-4 pb-2">
         <BlogMeta post={post} />
         <Heading className="mt-2 text-lg leading-snug tracking-[-0.01em] lowercase sm:text-xl">
-          <Link
-            href={`/blogs/${post.slug}`}
-            className="after:absolute after:inset-0 after:rounded-lg focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-brand-black"
-          >
+          <Link href={`/blogs/${post.slug}`} className={STRETCHED_LINK}>
             {post.title}
           </Link>
         </Heading>

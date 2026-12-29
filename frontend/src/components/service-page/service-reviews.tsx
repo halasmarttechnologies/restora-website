@@ -1,6 +1,7 @@
 import { PillLink } from "@/components/pill-link";
 import { SectionHeading } from "@/components/section-heading";
 import { messages } from "@/i18n";
+import { BODY_TEXT } from "@/styles/typography";
 
 import { averageRating } from "./average-rating";
 import { ReviewCard } from "./review-card";
@@ -24,9 +25,7 @@ export function ServiceReviews({ heading, items }: ServiceReviewsProps) {
 
         {items.length === 0 ? (
           <>
-            <p className="mt-4 text-sm leading-relaxed text-brand-black/80">
-              {messages.reviews.empty}
-            </p>
+            <p className={`mt-4 ${BODY_TEXT}`}>{messages.reviews.empty}</p>
             <PillLink label={messages.reviews.share} href="/contact" tone="dark" className="mt-5" />
           </>
         ) : (

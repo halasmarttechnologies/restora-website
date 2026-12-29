@@ -1,6 +1,7 @@
 import Image from "next/image";
 
 import { messages } from "@/i18n";
+import { BODY_TEXT, MUTED_LABEL } from "@/styles/typography";
 
 import { RatingSummary } from "./rating-summary";
 import { ServiceFacts } from "./service-facts";
@@ -44,7 +45,7 @@ export function ServiceHero({ service, specs, included, reviews }: ServiceHeroPr
           {service.name}
         </h1>
         <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
-          <p className="flex items-center gap-3 text-xs tracking-[0.04em] text-brand-black/70 uppercase">
+          <p className={`flex items-center gap-3 ${MUTED_LABEL}`}>
             <span className="rounded-full bg-brand-black px-2.5 py-0.5 text-[11px] text-brand-white">
               {service.code}
             </span>
@@ -52,9 +53,7 @@ export function ServiceHero({ service, specs, included, reviews }: ServiceHeroPr
           </p>
           <RatingSummary reviews={reviews} />
         </div>
-        <p className="mt-5 max-w-md text-sm leading-relaxed text-brand-black/80 sm:text-base">
-          {service.description}
-        </p>
+        <p className={`mt-5 max-w-md ${BODY_TEXT} sm:text-base`}>{service.description}</p>
 
         <ServiceFacts specs={specs} />
         <ServiceIncluded items={included} />

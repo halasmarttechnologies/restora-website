@@ -7,6 +7,7 @@ import { messages } from "@/i18n";
 import { linkTargetProps } from "@/lib/links";
 import { activeOffer, quote } from "@/lib/pricing";
 import { PRIMARY_BUTTON } from "@/styles/button";
+import { MUTED_LABEL } from "@/styles/typography";
 
 import type { ServiceBookingProps } from "./service-page.types";
 
@@ -33,9 +34,7 @@ export function ServiceBooking({ serviceName, durations }: ServiceBookingProps) 
       )}
 
       <div>
-        <h2 className="text-xs tracking-[0.04em] text-brand-black/70 uppercase">
-          {messages.booking.duration}
-        </h2>
+        <h2 className={MUTED_LABEL}>{messages.booking.duration}</h2>
         <ul className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
           {durations.map((minutes) => {
             const price = quote(minutes, 1, null);
@@ -62,11 +61,12 @@ export function ServiceBooking({ serviceName, durations }: ServiceBookingProps) 
       <Link
         href={BOOKING_URL}
         {...linkTargetProps(BOOKING_URL)}
+        // The visible "Book now" starts the name, so voice control still finds it.
+        aria-label={`${messages.booking.bookNow}: ${serviceName}, ${messages.links.newTab}`}
         aria-describedby={noteId}
         className={PRIMARY_BUTTON}
       >
         {messages.booking.bookNow}
-        <span className="sr-only">{`: ${serviceName}, ${messages.links.newTab}`}</span>
       </Link>
       <p id={noteId} className="-mt-3 text-center text-xs leading-relaxed text-brand-black/60">
         {messages.booking.onFresha} {messages.booking.cancellation}

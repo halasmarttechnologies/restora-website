@@ -27,7 +27,9 @@ frontend/
 │   ├── constants/     Static, compile-time content (copy, links, image paths)
 │   ├── hooks/         Client hooks (use-scroll-direction, use-dismiss, use-touch-reveal)
 │   ├── lib/           Framework-free logic (email, contact-form and attachment validation)
-│   ├── styles/        Shared class strings (`PRIMARY_BUTTON`), for `<button>`, `<Link>` or `<a>`
+│   ├── styles/        Shared class strings: `button.ts` (`PRIMARY_BUTTON`), `typography.ts`
+│   │                  (`PAGE_TITLE`, `BODY_TEXT`, `SECTION_LABEL`, `MUTED_LABEL`), `link.ts`
+│   │                  (`STRETCHED_LINK`). Reuse them instead of repeating the classes.
 │   └── types/         Shared domain types (NavLink, CallToAction, FeaturedService)
 └── tests/             Mirrors src/ (components, app, actions, lib)
 ```
