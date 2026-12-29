@@ -13,7 +13,8 @@ lint-staged  types +   CI + CodeQL +     (protected:     Vercel        browser t
 
 ## 1. On your machine: git hooks
 
-Installed by `npm install` (husky, `prepare` script).
+Installed by `npm install` (the `prepare` script runs `.husky/install.mjs`). It skips
+Vercel and CI, which never commit, and does nothing where husky isn't installed.
 
 | Hook         | Runs                                                   | Time      |
 | ------------ | ------------------------------------------------------ | --------- |
