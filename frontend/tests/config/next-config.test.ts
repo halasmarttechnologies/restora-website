@@ -113,3 +113,11 @@ describe("next.config booking", () => {
     });
   });
 });
+
+describe("next.config HTTPS", () => {
+  it("asks browsers to use HTTPS only, for two years, subdomains included, preload-ready", async () => {
+    expect((await headersFor("/"))["Strict-Transport-Security"]).toBe(
+      "max-age=63072000; includeSubDomains; preload",
+    );
+  });
+});

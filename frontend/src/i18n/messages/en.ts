@@ -132,6 +132,7 @@ export const en = {
     hours: "Hours",
   },
   formMessages: {
+    tooManyAttempts: "Too many attempts from your connection. Please try again in a few minutes.",
     checkFields: "Please check the highlighted fields.",
     contactSent: "Thank you, your message is on its way. We'll be in touch soon.",
     newsletterJoined: "Thank you, you're on the list.",

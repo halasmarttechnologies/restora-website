@@ -59,6 +59,9 @@ Changes reach `main` only through a pull request whose **CI passed** check is gr
 checked code deploys. After each production deploy the browser tests run against the live
 site. The whole pipeline is described in [ci-cd.md](ci-cd.md).
 
+Security (payments, the booking link guard, rate limits and the account steps) is in
+[security.md](security.md).
+
 Notes:
 
 - The Content-Security-Policy allows this site's own origin plus Google Tag Manager (see
