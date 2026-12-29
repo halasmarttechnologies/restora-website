@@ -1,4 +1,5 @@
 import { PillLink } from "@/components/pill-link";
+import { BODY_TEXT } from "@/styles/typography";
 
 import type { StoryPanelProps } from "./editorial.types";
 
@@ -12,7 +13,7 @@ export function StoryPanel({ headingId, heading, body, action }: StoryPanelProps
       >
         {heading}
       </h2>
-      <p className="mt-3 text-sm leading-relaxed text-brand-black/80 sm:text-base">{body}</p>
+      <p className={`mt-3 ${BODY_TEXT} sm:text-base`}>{body}</p>
       <PillLink {...action} tone="dark" className="mt-5" />
     </div>
   );

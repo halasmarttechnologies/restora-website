@@ -66,8 +66,6 @@ export interface ReviewsContent {
 
 /** Everything one service page shows, top to bottom. Built by `createServicePage()`. */
 export interface ServicePageProps {
-  /** URL segment, e.g. "deep-tissue"; sent to the booking page. */
-  readonly slug: string;
   /** The menu entry: name, code, description, photo. */
   readonly service: Service;
   /** Headline of the specs row. */
@@ -90,7 +88,6 @@ export interface ServicePageProps {
 // heading, which labels the row's <section>.
 
 export interface ServiceHeroProps {
-  readonly slug: string;
   readonly service: Service;
   /** Shown as quick facts (except duration, which sits under the name). */
   readonly specs: readonly ServiceSpec[];
@@ -100,7 +97,7 @@ export interface ServiceHeroProps {
 }
 
 export interface ServiceBookingProps {
-  readonly slug: string;
+  /** Read after "Book now", so the button names the treatment. */
   readonly serviceName: string;
   readonly durations: readonly number[];
 }

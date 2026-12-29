@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { OFFER, type Offer } from "@/constants/booking";
-import { activeOffer, formatAed, quote } from "@/lib/booking";
+import { activeOffer, formatAed, quote } from "@/lib/pricing";
 
 const now = new Date("2026-12-08T12:00:00+04:00");
 

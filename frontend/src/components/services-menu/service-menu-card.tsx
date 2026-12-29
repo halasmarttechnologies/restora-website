@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { CASING_CLASS } from "@/types/text-casing";
+import { STRETCHED_LINK } from "@/styles/link";
 
 import type { ServiceMenuCardProps } from "./services-menu.types";
 
@@ -30,10 +31,7 @@ export function ServiceMenuCard({
         />
       </div>
       <h3 className={`mt-6 text-sm xl:text-base ${CASING_CLASS[casing]}`}>
-        <Link
-          href={href}
-          className="after:absolute after:inset-0 after:rounded-lg focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-brand-black"
-        >
+        <Link href={href} className={STRETCHED_LINK}>
           {name}
         </Link>
       </h3>

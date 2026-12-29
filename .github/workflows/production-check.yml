@@ -1,0 +1,66 @@
+# Checks the live site, www.restora.ae, with the browser tests:
+#
+# - right after Vercel finishes a production deploy (its "Vercel" status on a commit on main),
+# - every morning, to catch problems that don't come from a code change (an expired
+#   certificate, a DNS or hosting problem),
+# - or by hand from the Actions tab, optionally against another address (e.g. a preview).
+#
+# A failure here means the live site has a problem; GitHub sends a failure notification.
+name: Production check
+
+on:
+  status:
+  schedule:
+    - cron: "0 4 * * *" # 08:00 in Dubai
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "Site to check"
+        required: true
+        default: "https://www.restora.ae"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: production-check
+  cancel-in-progress: true
+
+env:
+  HUSKY: "0"
+
+jobs:
+  live:
+    name: Browser tests on the live site
+    # Only a successful Vercel deploy of main; other statuses (CI, previews) don't count.
+    if: >-
+      github.event_name != 'status' || (
+        github.event.context == 'Vercel' && github.event.state == 'success' &&
+        contains(github.event.branches.*.name, 'main')
+      )
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The tests of the deployed commit, so they match what is live.
+          ref: ${{ github.event_name == 'status' && github.event.sha || github.sha }}
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: package.json
+          cache: npm
+      - run: npm ci
+      - name: Install Chromium for Playwright
+        run: npx playwright install --with-deps chromium
+        working-directory: frontend
+      - name: Browser tests against ${{ inputs.url || 'https://www.restora.ae' }}
+        run: npm run e2e
+        env:
+          E2E_BASE_URL: ${{ inputs.url || 'https://www.restora.ae' }}
+      - name: Keep the browser test report
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: playwright-report-production
+          path: frontend/playwright-report
+          retention-days: 14

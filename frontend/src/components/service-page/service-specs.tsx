@@ -1,3 +1,4 @@
+import { MUTED_LABEL } from "@/styles/typography";
 import type { ServiceSpecsProps } from "./service-page.types";
 
 /** Tagline and a two-column table of specs (duration, pressure, …), anchored to the bottom. */
@@ -16,7 +17,7 @@ export function ServiceSpecs({ headingId, tagline, specs }: ServiceSpecsProps) {
             key={label}
             className="flex justify-between gap-6 border-t border-brand-black/15 py-3"
           >
-            <dt className="text-xs tracking-[0.04em] text-brand-black/70 uppercase">{label}</dt>
+            <dt className={MUTED_LABEL}>{label}</dt>
             <dd className="text-right">{value}</dd>
           </div>
         ))}

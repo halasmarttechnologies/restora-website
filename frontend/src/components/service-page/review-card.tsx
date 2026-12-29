@@ -1,4 +1,5 @@
 import { formatDate } from "@/i18n";
+import { BODY_TEXT } from "@/styles/typography";
 
 import type { ServiceReview } from "./service-page.types";
 import { StarRating } from "./star-rating";
@@ -16,7 +17,7 @@ export function ReviewCard({ author, rating, date, title, body }: ServiceReview)
       <div>
         <StarRating rating={rating} />
         <h3 className="mt-2 text-base">{title}</h3>
-        <p className="mt-1 text-sm leading-relaxed text-brand-black/80">{body}</p>
+        <p className={`mt-1 ${BODY_TEXT}`}>{body}</p>
       </div>
     </article>
   );

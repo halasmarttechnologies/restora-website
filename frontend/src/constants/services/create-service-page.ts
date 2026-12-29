@@ -66,7 +66,6 @@ export function createServicePage(slug: string, content: ServiceContent): Servic
   return {
     ...shared,
     ...(content.steps && { steps: { heading: shared.steps.heading, items: content.steps } }),
-    slug,
     service,
     images: rowImages(photos, service.imageSrc),
     tagline: content.tagline,

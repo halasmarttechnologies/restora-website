@@ -1,44 +1,28 @@
-"use client";
+import Link from "next/link";
+import { useId } from "react";
 
-import { useState } from "react";
-
-import { BookingSchedule, DurationOptions, useNow } from "@/components/booking";
+import { AedPrice } from "@/components/aed-price";
+import { BOOKING_URL } from "@/constants/booking";
 import { messages } from "@/i18n";
-import { activeOffer, isBookable, parseTime } from "@/lib/booking";
+import { linkTargetProps } from "@/lib/links";
+import { activeOffer, quote } from "@/lib/pricing";
 import { PRIMARY_BUTTON } from "@/styles/button";
+import { MUTED_LABEL } from "@/styles/typography";
 
 import type { ServiceBookingProps } from "./service-page.types";
 
 /**
- * Step one of booking, on the service page: length (with prices), date and start time, then
- * "Book now". A plain GET form to /book, so the choice travels in the link
- * (`/book?service=…&duration=…&date=…&time=…`) and the visitor adds their details there.
- *
- * Without JavaScript the length still works; dates need the visitor's clock, so they are
- * chosen on /book instead.
+ * The bottom of the service hero: each length with its price per person, then "Book now",
+ * which opens Restora's booking page on Fresha in a new tab. The visitor picks the length, time
+ * and therapist there, so nothing here is a form.
  */
-export function ServiceBooking({ slug, serviceName, durations }: ServiceBookingProps) {
-  const now = useNow();
-  const offer = activeOffer(now);
-  const [minutes, setMinutes] = useState(durations[0]);
-  const [date, setDate] = useState("");
-  const [time, setTime] = useState("");
-
-  const chooseDate = (next: string) => {
-    setDate(next);
-    const start = parseTime(time);
-    if (now && start !== null && !isBookable(next, start, now)) setTime("");
-  };
+export function ServiceBooking({ serviceName, durations }: ServiceBookingProps) {
+  const noteId = useId();
+  // Pages are pre-built without a clock, so a dated offer shows until the next deploy.
+  const offer = activeOffer(null);
 
   return (
-    <form
-      action="/book"
-      method="get"
-      aria-label={messages.booking.bookService(serviceName)}
-      className="mt-auto flex flex-col gap-6 pt-8"
-    >
-      <input type="hidden" name="service" value={slug} />
-
+    <div className="mt-auto flex flex-col gap-6 pt-8">
       {offer && (
         <p className="rounded-md bg-brand-background px-3 py-2 text-xs leading-relaxed">
           <span className="uppercase">
@@ -49,28 +33,44 @@ export function ServiceBooking({ slug, serviceName, durations }: ServiceBookingP
         </p>
       )}
 
-      <DurationOptions
-        name="duration"
-        durations={durations}
-        value={minutes}
-        onChange={setMinutes}
-        now={now}
-      />
+      <div>
+        <h2 className={MUTED_LABEL}>{messages.booking.duration}</h2>
+        <ul className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
+          {durations.map((minutes) => {
+            const price = quote(minutes, 1, null);
+            return (
+              <li
+                key={minutes}
+                className="flex flex-col items-center gap-0.5 rounded-xl border-[1.5px] border-brand-black/20 px-3 py-2.5 text-center"
+              >
+                <span className="text-sm">{messages.booking.minutes(minutes)}</span>
+                <span className="text-[11px] leading-tight opacity-80">
+                  {price ? (
+                    <AedPrice amount={price.perPerson} usual={price.regularPerPerson} />
+                  ) : (
+                    messages.price.onRequest
+                  )}
+                  {price && <span className="sr-only">{` ${messages.price.perPerson}`}</span>}
+                </span>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
 
-      <BookingSchedule
-        now={now}
-        date={date}
-        time={time}
-        onDateChange={chooseDate}
-        onTimeChange={setTime}
-      />
-
-      <button type="submit" className={PRIMARY_BUTTON}>
+      <Link
+        href={BOOKING_URL}
+        {...linkTargetProps(BOOKING_URL)}
+        // The visible "Book now" starts the name, so voice control still finds it.
+        aria-label={`${messages.booking.bookNow}: ${serviceName}, ${messages.links.newTab}`}
+        aria-describedby={noteId}
+        className={PRIMARY_BUTTON}
+      >
         {messages.booking.bookNow}
-      </button>
-      <p className="-mt-3 text-center text-xs text-brand-black/60">
-        {messages.booking.cancellation}
+      </Link>
+      <p id={noteId} className="-mt-3 text-center text-xs leading-relaxed text-brand-black/60">
+        {messages.booking.onFresha} {messages.booking.cancellation}
       </p>
-    </form>
+    </div>
   );
 }

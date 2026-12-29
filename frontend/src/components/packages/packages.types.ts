@@ -8,10 +8,8 @@ export interface PackageItem {
   readonly usualPrice?: number;
   /** Small print under the price, e.g. "Per person". */
   readonly note?: string;
-  /** Where "Book now" goes. */
+  /** Where "Book now" goes. Another site (Fresha, WhatsApp) opens in a new tab. */
   readonly href: string;
-  /** True for a link that leaves the site (WhatsApp); it opens in a new tab. */
-  readonly external?: boolean;
 }
 
 /** Prices shown together under a small heading ("Sessions", "Packages"). */

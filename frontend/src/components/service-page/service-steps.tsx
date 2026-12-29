@@ -5,6 +5,7 @@ import { useState } from "react";
 import { ArrowButton } from "@/components/arrow-button";
 import { SectionLabel } from "@/components/section-heading";
 import { messages } from "@/i18n";
+import { BODY_TEXT, MUTED_LABEL } from "@/styles/typography";
 
 import type { ServiceStepsProps } from "./service-page.types";
 
@@ -24,15 +25,11 @@ export function ServiceSteps({ headingId, heading, items }: ServiceStepsProps) {
           {String(index + 1).padStart(2, "0")}
         </p>
         <h3 className="mt-6 text-lg tracking-[-0.01em] lowercase sm:text-xl">{step.title}</h3>
-        <p className="mt-2 max-w-md text-sm leading-relaxed text-brand-black/80 sm:text-base">
-          {step.body}
-        </p>
+        <p className={`mt-2 max-w-md ${BODY_TEXT} sm:text-base`}>{step.body}</p>
       </div>
 
       <div className="mt-8 flex items-center justify-between border-t border-brand-black/15 pt-4">
-        <p className="text-xs tracking-[0.04em] text-brand-black/70 uppercase">
-          {messages.steps.position(index + 1, items.length)}
-        </p>
+        <p className={MUTED_LABEL}>{messages.steps.position(index + 1, items.length)}</p>
         <div className="flex gap-2">
           <ArrowButton
             label={messages.steps.previous}

@@ -1,13 +1,13 @@
 import { SITE_ICONS, SOCIAL_PREVIEW } from "@/config/metadata";
 import { siteConfig } from "@/config/site";
-import { BOOKING_HOURS, REGULAR_PRICES, WHATSAPP } from "@/constants/booking";
+import { OPENING_TIMES, REGULAR_PRICES, WHATSAPP } from "@/constants/booking";
 import { HOME_SEO } from "@/constants/seo";
 import { SITE_NAME } from "@/constants/site";
 import { SOCIAL_LINKS } from "@/constants/social";
 import type { BlogPost } from "@/components/blog";
 import type { FaqGroup } from "@/components/faq";
 import { LANGUAGE } from "@/i18n";
-import { activeOffer, quote } from "@/lib/booking";
+import { activeOffer, quote } from "@/lib/pricing";
 import type { Service } from "@/types/service";
 
 /**
@@ -43,9 +43,6 @@ const EVERY_DAY = [
   "Sunday",
 ] as const;
 
-const clock = (minutes: number) =>
-  `${String(Math.floor(minutes / 60) % 24).padStart(2, "0")}:${String(minutes % 60).padStart(2, "0")}`;
-
 /** "AED 450–800": the cheapest price (an offer's, while one runs) to the most expensive regular price. */
 function priceRange(now: Date | null): string {
   const prices = Object.values(activeOffer(now)?.prices ?? REGULAR_PRICES);
@@ -58,7 +55,7 @@ export interface Crumb {
 }
 
 /** The trail from the home page to this page, shown by search engines under the result. */
-export function breadcrumbs(trail: readonly Crumb[]) {
+function breadcrumbs(trail: readonly Crumb[]) {
   return {
     "@type": "BreadcrumbList",
     itemListElement: trail.map(({ name, path }, index) => ({
@@ -103,9 +100,7 @@ export function businessGraph(now: Date | null = null) {
         openingHoursSpecification: {
           "@type": "OpeningHoursSpecification",
           dayOfWeek: EVERY_DAY,
-          opens: clock(BOOKING_HOURS.first),
-          // Bookings start up to midnight; "23:59" is how schema.org writes "until midnight".
-          closes: "23:59",
+          ...OPENING_TIMES,
         },
         contactPoint: {
           "@type": "ContactPoint",

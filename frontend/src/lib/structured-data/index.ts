@@ -1,6 +1,5 @@
 export {
   blogPostingNode,
-  breadcrumbs,
   businessGraph,
   faqNode,
   HOME_CRUMB,

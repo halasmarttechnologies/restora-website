@@ -1,3 +1,4 @@
+import { BODY_TEXT, PAGE_TITLE } from "@/styles/typography";
 import type { PagePanelProps } from "./page-panel.types";
 
 const HEADING_ID = "page-heading";
@@ -15,14 +16,11 @@ export function PagePanel({ heading, intro = [], children }: PagePanelProps) {
       className="rounded-xl bg-brand-background px-5 pt-28 pb-16 text-brand-black sm:px-[30px] sm:pt-32 lg:pt-40 lg:pb-24"
     >
       <div className="mx-auto max-w-xl">
-        <h1
-          id={HEADING_ID}
-          className="text-[32px] leading-tight tracking-[-0.02em] lowercase sm:text-[40px]"
-        >
+        <h1 id={HEADING_ID} className={PAGE_TITLE}>
           {heading}
         </h1>
         {intro.map((paragraph) => (
-          <p key={paragraph} className="mt-4 text-sm leading-relaxed text-brand-black/80">
+          <p key={paragraph} className={`mt-4 ${BODY_TEXT}`}>
             {paragraph}
           </p>
         ))}

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { SECTION_LABEL } from "@/styles/typography";
 
 import type { Technique } from "./about.types";
 
@@ -15,7 +16,7 @@ export function TechniqueCard({ name, description, imageSrc }: Technique) {
           className="object-cover"
         />
       </div>
-      <h3 className="mt-3 text-xs tracking-[0.08em] uppercase sm:text-sm">{name}</h3>
+      <h3 className={`mt-3 ${SECTION_LABEL} sm:text-sm`}>{name}</h3>
       <p className="mt-1 text-xs leading-relaxed text-brand-black/70 sm:text-sm">{description}</p>
     </article>
   );

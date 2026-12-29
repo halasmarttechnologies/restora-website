@@ -5,6 +5,7 @@ import { useMemo, useRef, useState, type MouseEvent } from "react";
 import { PillLink } from "@/components/pill-link";
 import { messages } from "@/i18n";
 import { searchServices } from "@/lib/search";
+import { SECTION_LABEL } from "@/styles/typography";
 
 import { SearchResults } from "./search-results";
 import type { SearchDialogProps } from "./search.types";
@@ -76,7 +77,7 @@ export function SearchDialog({ services, allServices, triggerClassName = "" }: S
       >
         <div className="mx-auto flex max-h-full max-w-2xl starting:-translate-y-3 flex-col rounded-xl bg-brand-background p-5 transition duration-300 ease-out starting:opacity-0 motion-reduce:transition-none sm:p-[30px]">
           <div className="flex items-center justify-between">
-            <h2 id={TITLE_ID} className="text-xs tracking-[0.08em] uppercase">
+            <h2 id={TITLE_ID} className={SECTION_LABEL}>
               {messages.search.title}
             </h2>
             <button

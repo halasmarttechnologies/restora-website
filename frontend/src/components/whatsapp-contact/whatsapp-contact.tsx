@@ -1,11 +1,10 @@
 import { OPENING_HOURS, WHATSAPP } from "@/constants/booking";
 import { messages } from "@/i18n";
-import { whatsappLink } from "@/lib/booking";
+import { whatsappLink } from "@/lib/whatsapp";
 import { PRIMARY_BUTTON } from "@/styles/button";
+import { MUTED_LABEL } from "@/styles/typography";
 
 import type { WhatsAppContactProps } from "./whatsapp-contact.types";
-
-const LABEL = "text-xs tracking-[0.04em] text-brand-black/70 uppercase";
 
 /**
  * Restora's number (tap to call), its hours, and a button that opens a WhatsApp chat with
@@ -18,7 +17,7 @@ export function WhatsAppContact({ message, className = "" }: WhatsAppContactProp
     <div className={`rounded-lg bg-brand-white p-5 sm:p-6 ${className}`}>
       <dl className="grid gap-5 sm:grid-cols-2">
         <div>
-          <dt className={LABEL}>{text.callOrMessage}</dt>
+          <dt className={MUTED_LABEL}>{text.callOrMessage}</dt>
           <dd className="mt-1">
             <a
               href={`tel:+${WHATSAPP.number}`}
@@ -29,7 +28,7 @@ export function WhatsAppContact({ message, className = "" }: WhatsAppContactProp
           </dd>
         </div>
         <div>
-          <dt className={LABEL}>{text.hours}</dt>
+          <dt className={MUTED_LABEL}>{text.hours}</dt>
           <dd className="mt-1 text-sm leading-relaxed">{OPENING_HOURS}</dd>
         </div>
       </dl>

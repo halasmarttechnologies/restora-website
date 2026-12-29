@@ -58,6 +58,23 @@ describe("Home page", () => {
     ].forEach((name) => expect(main).toContainElement(screen.getByRole("region", { name })));
   });
 
+  it("sends every booking to Fresha, in a new tab, and nothing to the old /book page", () => {
+    const { container } = renderPage(<Home />);
+
+    expect(container.querySelectorAll('a[href="/book"]')).toHaveLength(0);
+    const fresha = [...container.querySelectorAll('a[href="https://l.fresha.com/3mzb0wnqg"]')];
+    // Hero, navbar, the 60/90/120 cards, the closing banner and the footer, at least.
+    expect(fresha.length).toBeGreaterThanOrEqual(7);
+    fresha.forEach((link) => {
+      expect(link).toHaveAttribute("target", "_blank");
+      expect(link).toHaveAttribute("rel", "noopener noreferrer");
+    });
+    expect(screen.getByRole("link", { name: HOME_MILESTONE.action.label })).toHaveAttribute(
+      "href",
+      "https://l.fresha.com/3mzb0wnqg",
+    );
+  });
+
   it("ends with packages and pricing, then the closing banner, just before the footer", () => {
     renderPage(<Home />);
 

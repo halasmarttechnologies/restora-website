@@ -1,4 +1,5 @@
 import { messages } from "@/i18n";
+import { MUTED_LABEL } from "@/styles/typography";
 
 const LABEL_ID = "service-included-label";
 
@@ -8,7 +9,7 @@ export function ServiceIncluded({ items }: { readonly items: readonly string[] }
 
   return (
     <div className="mt-6">
-      <p id={LABEL_ID} className="text-xs tracking-[0.04em] text-brand-black/70 uppercase">
+      <p id={LABEL_ID} className={MUTED_LABEL}>
         {messages.booking.included}
       </p>
       <ul aria-labelledby={LABEL_ID} className="mt-3 grid gap-2 text-sm sm:grid-cols-2">

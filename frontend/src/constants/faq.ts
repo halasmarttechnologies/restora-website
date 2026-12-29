@@ -28,7 +28,7 @@ export const FAQ_CONTENT: {
       items: [
         {
           title: "How do I book a treatment?",
-          body: "Choose a treatment, pick a date and time, and add your details on our booking page. WhatsApp then opens with your booking written out: tap send, and our team confirms it there. You can also message us on WhatsApp at +971 55 968 5833.",
+          body: "Tap Book now anywhere on the site. Our booking page on Fresha shows the times available, takes your details and confirms your appointment. You can also message us on WhatsApp at +971 55 968 5833.",
         },
         {
           title: "How early should I book?",
@@ -36,7 +36,7 @@ export const FAQ_CONTENT: {
         },
         {
           title: "Can I request a same-day session?",
-          body: "Yes, you can send a request. Our team will check availability and reply with your options.",
+          body: "Yes, if a therapist is free. Our booking page shows the times still available today.",
         },
         {
           title: "How long does each session last?",
@@ -48,7 +48,7 @@ export const FAQ_CONTENT: {
         },
         {
           title: "How do I reschedule?",
-          body: "Message us on the same WhatsApp number with your name and booking time.",
+          body: "Use your Fresha booking confirmation, or message us on WhatsApp at +971 55 968 5833 with your name and booking time.",
         },
         {
           title: "What is your cancellation policy?",

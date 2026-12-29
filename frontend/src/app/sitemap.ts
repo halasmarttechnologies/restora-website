@@ -10,7 +10,6 @@ const absolute = (path: string) => new URL(path, siteConfig.url).href;
 const PAGES = [
   "/",
   "/services",
-  "/book",
   "/about",
   "/corporate-wellness",
   "/blogs",

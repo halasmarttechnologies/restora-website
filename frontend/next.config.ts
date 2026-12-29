@@ -1,5 +1,8 @@
 import type { NextConfig } from "next";
 
+// A relative path: "@/" paths don't exist yet when this file loads. The file imports nothing.
+import { BOOKING_URL } from "./src/constants/booking";
+
 const isDev = process.env.NODE_ENV === "development";
 
 /**
@@ -105,6 +108,11 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
+  },
+  async redirects() {
+    // Booking moved to Fresha. Old links to /book (search results, shared links, bookmarks)
+    // land there. Temporary (307), so search engines keep no permanent record of the target.
+    return [{ source: "/book", destination: BOOKING_URL, permanent: false }];
   },
   async rewrites() {
     // The icons live in `public/icons/`; some tools still ask for /favicon.ico directly.

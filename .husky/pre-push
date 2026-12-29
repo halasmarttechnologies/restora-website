@@ -1,0 +1,2 @@
+# Types and unit tests before code leaves this machine (about half a minute).
+npm run typecheck && npm test

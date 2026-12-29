@@ -2,6 +2,7 @@
 
 import { ServiceFilters, ServiceMenuCard, useServiceFilter } from "@/components/services-menu";
 import { messages } from "@/i18n";
+import { BODY_TEXT, PAGE_TITLE } from "@/styles/typography";
 
 import type { ServicesOverviewProps } from "./services-overview.types";
 
@@ -22,13 +23,10 @@ export function ServicesOverview({ heading, intro, filters, services }: Services
       className="rounded-xl bg-brand-background px-3 pt-28 pb-12 text-brand-black sm:px-5 sm:pt-32 lg:px-[30px] lg:pt-40 lg:pb-20"
     >
       <div className="mx-auto max-w-xl px-2 text-center">
-        <h1
-          id={HEADING_ID}
-          className="text-[32px] leading-tight tracking-[-0.02em] lowercase sm:text-[40px]"
-        >
+        <h1 id={HEADING_ID} className={PAGE_TITLE}>
           {heading}
         </h1>
-        <p className="mt-4 text-sm leading-relaxed text-brand-black/80">{intro}</p>
+        <p className={`mt-4 ${BODY_TEXT}`}>{intro}</p>
       </div>
 
       <div className="mt-8 lg:mt-10">

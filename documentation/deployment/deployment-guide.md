@@ -53,14 +53,11 @@ Deploy either by importing the GitHub repository in the Vercel dashboard (pushes
 then deploy to production, other branches get preview URLs), or with the CLI from the repo
 root: `npx vercel link` (choose Root Directory `frontend`), then `npx vercel --prod`.
 
-### Continuous integration
+### Continuous integration and delivery
 
-`.github/workflows/checks.yml` runs `npm run verify` (formatting, lint, types, tests and a
-production build of both workspaces) on every push to `main` and every pull request.
-
-It does **not** gate the deploy: Vercel builds from the same push independently, so a red run
-tells you a problem shipped rather than stopping it. To make it a gate, work on branches and
-make this check required before merging to `main`.
+Changes reach `main` only through a pull request whose **CI passed** check is green, so only
+checked code deploys. After each production deploy the browser tests run against the live
+site. The whole pipeline is described in [ci-cd.md](ci-cd.md).
 
 Notes:
 
